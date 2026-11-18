@@ -45,8 +45,9 @@ opposite of a discrete type, such as a morphism `β : x ⟶ y` of a fibre seen a
 in `Bᵒᵖ`, has a type that the rules make that of a morphism from `y` to `x` of `B`. Proofs avoid
 such terms, as `Shared/TwistDisc` does by first making the morphisms of the discrete fibres
 identities, or are checked without the rules (`Shared/HomDisc`): only `Shared/TwistDisc`, through
-it `Applications/Yoneda`, and the `Readme`s import this file. A discrete type in a form that none of
-the rules matches, such as a Σ-type of discrete types in the category model, keeps its opposite.
+it `Applications/Yoneda` and `Applications/YonedaCorollary`, and the `Readme`s import this file. A
+discrete type in a form that none of the rules matches, such as a Σ-type of discrete types in the
+category model, keeps its opposite.
 -/
 
 universe u

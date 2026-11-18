@@ -3,12 +3,13 @@ import ComprehensionCategory.Model.OverCat.Applications.DirectedUnivalence
 import ComprehensionCategory.Model.OverCat.Applications.TwistedDirectedUnivalence
 import ComprehensionCategory.Model.OverCat.Applications.NatPi
 import ComprehensionCategory.Model.OverCat.Applications.Yoneda
+import ComprehensionCategory.Model.OverCat.Applications.YonedaCorollary
 
 /-!
 # Applications
 
 The paper's Section `applications`, synthetic category theory in Twisted Type Theory, in the
-models over `Cat`. The Yoneda corollary itself and Remark `lax-ends` are not formalized.
+models over `Cat`. Remark `lax-ends` is not formalized.
 
 * `DirectedUnivalence`: Proposition `dunivalence`. For a contravariant type `A` and a discrete type
   `B`, the function type `A → B`, the Π-type of `B` weakened, is discrete (`funDisc`). For `A` and
@@ -49,6 +50,14 @@ models over `Cat`. The Yoneda corollary itself and Remark `lax-ends` are not for
   followed by Hom-Disc. The premise is Hom-Intro at `θ*`, a term of the twisted Hom-type of the
   discrete type `F a₀`, which is its Hom-type by Twist-Disc: the lemma uses the axiom
   `emptyUnique`, through the op-Disc rules.
+* `YonedaCorollary`: the Yoneda corollary. For a small category `K`, a copresheaf `P : K ⥤ Type v`
+  and an object `a₀`, the natural transformations `hom(a₀, -) ⟶ P` are the elements of `P a₀`
+  (`yonedaCorollary`), by the paper's chain in the empty context, for `A` the category `AsSmall K`,
+  `F : A → U_s` the term of `P` and `a₀ : A` the constant term: natural transformations
+  `Hom_A(a₀, b) ⟶ F b` (`typeToCat` is fully faithful), terms of `F b` in context
+  `b : A ▹ f : Hom_A(a₀, b)` (`internal-nat-pi`), in the context of Hom-elimination, which is the
+  same coslice `a₀/A` (`cosliceIso`), terms of `F a₀` (the lemma), and its value `P a₀`. As the
+  lemma, it takes the hypothesis `hE`.
 -/
 
 universe u v
@@ -219,3 +228,23 @@ example (hE : EmptyUnique.{v + 1}) (θ : Tm(homElimCtx a₀, (app F)⦃homElimCo
   rfl
 
 end Yoneda
+
+/-! ## The Yoneda corollary -/
+
+section YonedaCorollary
+
+/-- The two contexts of the coslice `a₀/A` are isomorphic: that of `internal-nat-pi`, of the
+category model, and that of Hom-elimination. -/
+recall ComprehensionCategory.OverCat.cosliceIso {K : Cat.{v, v}} (a₀ : K) :
+    cosliceCtx a₀ ≅ homElimCtx (ptTm a₀)
+
+/-- The terms of a type in the empty context are the objects of its value. -/
+recall ComprehensionCategory.OverCat.emptyCtxTmEquiv (X : ICatLax.{v + 1, v + 1}.Ty emptyCtx) :
+    Tm(emptyCtx, X) ≃ X.obj star
+
+/-- **The Yoneda corollary**: the natural transformations `hom(a₀, -) ⟶ P` are the elements of
+`P a₀`, if empty types are unique. -/
+recall ComprehensionCategory.OverCat.yonedaCorollary {K : Cat.{v, v}} (a₀ : K) (P : K ⥤ Type v)
+    (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (Opposite.op a₀) ⟶ P) ≃ P.obj a₀
+
+end YonedaCorollary

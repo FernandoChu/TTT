@@ -83,8 +83,9 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   (`Model/OverCat/Applications/`): directed univalence, a natural isomorphism between the function
   type into a discrete type and the Hom-type of the universe, and its twisted form, a natural
   bijection between the terms of `Ā → B` and of `Hom_U(Ā, B)`, the natural transformations as the
-  terms of twisted Hom-types and of discrete types in an extended context, and the bijection of
-  the lemma before the Yoneda corollary, by Hom-Elim. The models of fibrations,
+  terms of twisted Hom-types and of discrete types in an extended context, the bijection of the
+  lemma before the Yoneda corollary, by Hom-Elim, and the Yoneda corollary, through it and
+  `internal-nat-pi`. The models of fibrations,
   the displayed categories, split (op)fibrations and discrete opfibrations with their total
   categories as comprehension, are full split comprehension categories, and the unstraightenings
   from the four category models to them are strict maps preserving the chosen lifts.

@@ -68,7 +68,9 @@ One folder uses them:
   transformations `F ⟶ G`, through the twisted function type and twisted directed univalence; and
   the lemma before the Yoneda corollary: for `A` a type in the empty context and `F : A → U_s`,
   substitution along the reflexivity is a bijection between the terms of `F b` over the context of
-  Hom-Elim based at `a₀` and those of `F a₀`, with inverse Hom-Elim, if empty types are unique.
+  Hom-Elim based at `a₀` and those of `F a₀`, with inverse Hom-Elim, if empty types are unique; and
+  the Yoneda corollary, the natural transformations `hom(a₀, -) ⟶ P` of a copresheaf `P` on a small
+  category are the elements of `P a₀`, through the lemma and `internal-nat-pi`.
 
 A result about a single model goes in its folder, a type former in the `TypeFormers/` folder of the
 model of its types, or in `Shared/` if its premises are types of another model, and a result

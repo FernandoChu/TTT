@@ -70,7 +70,8 @@ Comprehension categories as displayed categories, their type formers, and models
       of the twisted function type `Ā → B`, through twists.
     * `Applications/`: the paper's applications: directed univalence and its twisted form,
       natural transformations as terms of twisted Hom-types and of discrete types in an extended
-      context, and the bijection of the lemma before the Yoneda corollary, by Hom-Elim.
+      context, the bijection of the lemma before the Yoneda corollary, by Hom-Elim, and the
+      corollary.
     * `Maps/`: maps between the models: forgetting the discreteness, a strict map preserving
       Σ-types, unit types and opposite types, the inclusions of the category model and the
       contravariant one into the displayed model, strict maps preserving Σ-types and unit types,
