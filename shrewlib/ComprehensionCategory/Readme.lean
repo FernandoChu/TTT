@@ -68,9 +68,9 @@ Comprehension categories as displayed categories, their type formers, and models
       by the chosen lifts of the comma AWFS on `Cat`; the Π-types of the category model over the
       contravariant one, of sections over the fibres; the terms of the opposite of a Σ-type and
       of the twisted function type `Ā → B`, through twists.
-    * `Applications/`: the paper's applications: directed univalence, natural transformations as
-      terms of twisted Hom-types and of discrete types in an extended context, and the
-      bijection of the lemma before the Yoneda corollary, by Hom-Elim.
+    * `Applications/`: the paper's applications: directed univalence and its twisted form,
+      natural transformations as terms of twisted Hom-types and of discrete types in an extended
+      context, and the bijection of the lemma before the Yoneda corollary, by Hom-Elim.
     * `Maps/`: maps between the models: forgetting the discreteness, a strict map preserving
       Σ-types, unit types and opposite types, the inclusions of the category model and the
       contravariant one into the displayed model, strict maps preserving Σ-types and unit types,

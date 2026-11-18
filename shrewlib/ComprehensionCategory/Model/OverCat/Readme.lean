@@ -61,7 +61,8 @@ One folder uses them:
 
 * `Applications/`: the paper's applications to synthetic category theory, in the models: directed
   univalence, a natural isomorphism between the function type `A → B` into a discrete type and the
-  Hom-type `Hom_U(A, B)` of the universe, giving a bijection of their terms, natural in `Γ`; the
+  Hom-type `Hom_U(A, B)` of the universe, giving a bijection of their terms, natural in `Γ`, and
+  its twisted form, a natural bijection between the terms of `Ā → B` and of `Hom_U(Ā, B)`; the
   terms of the twisted Hom-type `Hom_B(f̄, g)` of two terms are the natural transformations from
   `f` to `g`; the terms of a discrete type `G` in context `Γ ▹ x : F` are the natural
   transformations `F ⟶ G`, through the twisted function type and twisted directed univalence; and

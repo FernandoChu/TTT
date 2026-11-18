@@ -81,7 +81,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   the opposite of a Σ-type, pairs of a term and a term of a twist, and those of the twisted
   function type `Ā → B`, the terms of `B` in context `Γ ▹ a : A`, both naturally in `Γ`. The paper's applications use them
   (`Model/OverCat/Applications/`): directed univalence, a natural isomorphism between the function
-  type into a discrete type and the Hom-type of the universe, the natural transformations as the
+  type into a discrete type and the Hom-type of the universe, and its twisted form, a natural
+  bijection between the terms of `Ā → B` and of `Hom_U(Ā, B)`, the natural transformations as the
   terms of twisted Hom-types and of discrete types in an extended context, and the bijection of
   the lemma before the Yoneda corollary, by Hom-Elim. The models of fibrations,
   the displayed categories, split (op)fibrations and discrete opfibrations with their total

@@ -52,7 +52,10 @@ isomorphism for `σ ⋙ A` and `σ ⋙ B`.
 As a vertical isomorphism of `IDisc` (`IDisc.isoOfNatIso`), it gives the bijection of terms
 (`Tm.mapEquiv`, `ComprehensionCategory/Term`), which is natural in `Γ` (`Tm.mapEquiv_pull`).
 
-The twisted form, `Tm_d(Γ, Hom_U(Ā, B)) ≅ Tm_d(Γ, Ā → B)`, is in `Applications/NatPi`.
+The twisted form, `Tm_d(Γ, Hom_U(Ā, B)) ≅ Tm_d(Γ, Ā → B)` for a covariant type `A`, is in
+`Applications/TwistedDirectedUnivalence`. Its Hom-type is the twisted Hom-type of
+`Applications/NatHom`, which sees the rules of `Cat/TermRules`, under which `dunivTmEquiv_pull`
+times out, so this file does not import it.
 -/
 
 universe u v

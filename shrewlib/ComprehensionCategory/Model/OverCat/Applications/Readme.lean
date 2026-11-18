@@ -1,5 +1,6 @@
 import ComprehensionCategory.Model.OverCat.Applications.NatHom
 import ComprehensionCategory.Model.OverCat.Applications.DirectedUnivalence
+import ComprehensionCategory.Model.OverCat.Applications.TwistedDirectedUnivalence
 import ComprehensionCategory.Model.OverCat.Applications.NatPi
 import ComprehensionCategory.Model.OverCat.Applications.Yoneda
 
@@ -27,10 +28,18 @@ models over `Cat`. The Yoneda corollary itself and Remark `lax-ends` are not for
 * `NatPi`: Proposition `internal-nat-pi`. For `F : Γ ⥤ Cat` and `G` into discrete categories, of
   level `v`, the terms of `G` in context `Γ ▹ x : F` are the natural transformations `F ⟶ G`
   (`natPiEquiv`), by the paper's chain: application of the twisted function type `F̄ → G`
-  (`Shared/FunTwist`), twisted directed univalence, a vertical isomorphism between the displayed
-  categories of `F̄ → G` and of `Hom_U(F̄, G)` built fibrewise (`twistedDunivEquiv`), and
-  `natEquiv` at the universe. The bijection sends `θ` to the transformation whose component at `γ`
-  sends `x` to the value of `θ` at `(γ, x)`, and it is natural in `Γ`.
+  (`Shared/FunTwist`), twisted directed univalence (`TwistedDirectedUnivalence`), and `natEquiv`
+  at the universe. The bijection sends `θ` to the transformation whose component at `γ` sends `x`
+  to the value of `θ` at `(γ, x)`, and it is natural in `Γ`.
+* `TwistedDirectedUnivalence`: the twisted form of Proposition `dunivalence`. For a type `A` and a
+  discrete type `B` of level `v`, the terms of the twisted function type `Ā → B`
+  (`Shared/FunTwist`) are those of the twisted Hom-type `Hom_U(Ā, B)` of the universe at their
+  codes (`twistedDunivEquiv`), by a vertical isomorphism between their displayed categories, built
+  fibrewise: over `γ`, both have the functors `A γ ⥤ B γ` as objects, and over `k` at most one
+  morphism, when the naturality square commutes. Both types are stable under substitution, and the
+  bijection is natural in `Γ` (`twistedDunivEquiv_pull`). It is apart from `DirectedUnivalence`,
+  since the twisted Hom-type sees the rules of `Cat/TermRules`, under which the untwisted proof of
+  naturality times out.
 * `Yoneda`: the lemma before the Yoneda corollary. For a type `A` in the empty context and terms
   `F : A → U_s` and `a₀ : A` in context `Γ`, the bijection between the terms of `F b` in context
   `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` and those of `F a₀` in context `Γ`, substitution along the
@@ -123,15 +132,34 @@ example (A : ICatLax.{u, u}.Ty Γ) : twistedHom A = twistedHomAt (var A) (var A)
 
 end NatHom
 
+/-! ## Twisted directed univalence -/
+
+section TwistedDirectedUnivalence
+
+/-- **Twisted directed univalence**: the terms of `Ā → B` are those of `Hom_U(Ā, B)`. -/
+recall ComprehensionCategory.OverCat.twistedDunivEquiv {Γ : Cat.{v + 1, v + 1}}
+    (A : Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) :
+    Tm(Γ, funTwist A B.toFunctor) ≃ Tm(Γ, twistedHomU A B)
+
+/-- `Hom_U(Ā, B)` is stable under substitution, as `Ā → B` is (`funTwist_pull`). -/
+recall ComprehensionCategory.OverCat.twistedHomU_pull {Γ Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ)
+    (A : Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) :
+    (twistedHomU A B)⦃σ⦄ = twistedHomU (σ.toFunctor ⋙ A) (SmallIDisc.pull σ B)
+
+/-- The bijection is natural in `Γ`. -/
+recall ComprehensionCategory.OverCat.twistedDunivEquiv_pull {Γ Δ : Cat.{v + 1, v + 1}}
+    (σ : Δ ⟶ Γ) {A : Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ} (t : Tm(Γ, funTwist A B.toFunctor)) :
+    (twistedDunivEquiv A B t)⦃σ⦄.castTy (twistedHomU_pull σ A B) =
+      twistedDunivEquiv (σ.toFunctor ⋙ A) (SmallIDisc.pull σ B)
+        (t⦃σ⦄.castTy (funTwist_pull σ A B.toFunctor))
+
+end TwistedDirectedUnivalence
+
 /-! ## Natural transformations as terms of a discrete type -/
 
 section NatPi
 
 variable {Γ : Cat.{v + 1, v + 1}} {F : Γ ⥤ Cat.{v, v}} {G : IDiscOb.{v, v} Γ}
-
-/-- **Twisted directed univalence**: the terms of `F̄ → G` are those of `Hom_U(F̄, G)`. -/
-recall ComprehensionCategory.OverCat.twistedDunivEquiv (F : Γ ⥤ Cat.{v, v})
-    (G : IDiscOb.{v, v} Γ) : Tm(Γ, funTwist F G.toFunctor) ≃ Tm(Γ, twistedHomU F G)
 
 /-- **The terms of `G` in context `Γ ▹ x : F` are the natural transformations `F ⟶ G`.** -/
 recall ComprehensionCategory.OverCat.natPiEquiv (F : Γ ⥤ Cat.{v, v}) (G : IDiscOb.{v, v} Γ) :
