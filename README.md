@@ -5,8 +5,8 @@ Type Theory (TTT), in a fork of Lean 4 with user-declared rewrite rules, in the 
 `{-# REWRITE #-}` pragma (Cockx, Tabareau, Winterhalter, *The Taming of the Rew*, POPL 2021).
 Tagging a theorem or axiom `h : ∀ xs, lhs = rhs` with `@[rewrite_rule]` makes `lhs ↦ rhs` part of
 definitional equality. Here the category and functor laws, among others, are rules, so that many
-coherence laws hold by `rfl`. `Papers/TTT/Readme.lean` restates the paper's numbered definitions
-and results.
+coherence laws hold by `rfl`. `TTT/Paper/Readme.lean`, the entry point, restates the paper's
+numbered definitions and results.
 
 The fork is [FernandoChu/lean4](https://github.com/FernandoChu/lean4), on the branch
 [`local-rewrite-rules`](https://github.com/FernandoChu/lean4/tree/local-rewrite-rules), based on
@@ -100,11 +100,11 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   The lifts of the diagonal through the unstraightening of a profunctor form its lax end, and for
   given pushforwards, the D2SFibs are the split fibrations in the 2-category of split opfibrations,
   the algebras of the dual comma AWFS.
-- `Papers/`: one folder per paper. `TTT/Readme.lean` restates the numbered definitions and results
-  of *Directed type theory, with a twist*, one `recall` each, in the paper's order, those that the
-  library splits into several declarations bundled with `∧` and `×` in `TTT/Statements.lean`.
-  `TTT/HomContexts.lean` proves that the context extended by a Hom-type is the twisted arrow
-  category (Example 18), and by its twist the arrow category (Proposition 31).
+- `Paper/`: the paper. `Readme.lean` restates its numbered definitions and results, one `recall`
+  each, in the paper's order, those that the library splits into several declarations bundled with
+  `∧` and `×` in `Statements.lean`. `HomContexts.lean` proves that the context extended by a
+  Hom-type is the twisted arrow category (Example 18), and by its twist the arrow category
+  (Proposition 31).
 
 ## Building
 

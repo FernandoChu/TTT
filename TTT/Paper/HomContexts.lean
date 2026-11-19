@@ -43,7 +43,7 @@ directly.
 
 universe u
 
-namespace Papers.TTT
+namespace Paper
 
 open CategoryTheory Displayed ComprehensionCategory OverCat CatModel Opfibration.Straightening
 
@@ -174,4 +174,4 @@ theorem twistHomIso_hom_codDom :
 
 end Arrow
 
-end Papers.TTT
+end Paper

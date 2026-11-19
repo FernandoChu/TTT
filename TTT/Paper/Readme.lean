@@ -1,4 +1,4 @@
-import Papers.TTT.Statements
+import Paper.Statements
 
 /-!
 # Directed type theory, with a twist
@@ -11,7 +11,7 @@ synthetic proof of the Yoneda lemma.
 
 This file restates the paper's numbered definitions and results, in its order, each with one
 `recall`, under its number in the paper. The results that the formalization splits into several
-declarations are bundled in `Papers/TTT/Statements.lean` (`Papers.TTT.proposition12`, …), with `∧`
+declarations are bundled in `Paper/Statements.lean` (`Paper.proposition12`, …), with `∧`
 for propositions, `×` for data and `×'` for both. A definition bundled from several definitions of
 the library is recalled with its value, so that the recall names them.
 
@@ -25,7 +25,7 @@ the library is recalled with its value, so that the recall names them.
   split too.
 * Section 3, D2SFibs and twisted types: Example 18, Definitions 19, 20, 23 and 25, Remarks 24 and
   28, Lemma 26, Propositions 27, 29 and 31, Example 32. Example 18 and Proposition 31, on the
-  context extensions by Hom-types, are in `Papers/TTT/HomContexts`. The category `ICat` of indexed
+  context extensions by Hom-types, are in `Paper/HomContexts`. The category `ICat` of indexed
   categories and strict transformations is `ICatStr`, D2SFibs are doubly displayed over split
   opfibrations (`SplitD2SFib`), and the fibred category of D2SFibs over `ICat` is `D2SFibICat`, the
   reindexing of `D2SFibStr`, over `SplitOpfibStr ≃ ICatStr`. Proposition 27 is stated over both.
@@ -76,7 +76,7 @@ open scoped Displayed Displayed.Opfibration.Straightening
 
 /-- **Definition 2** (comprehension category): a comprehension structure on a fibration, full
 comprehension categories, and split ones. -/
-recall Papers.TTT.definition2 :
+recall Paper.definition2 :
     ({C : Type u} → [Category.{v} C] → (D : Displayed.{v₂, u₂} C) → [Fib D] → Type _) ×'
     ({C : Type u} → [Category.{v} C] → (D : Displayed.{v₂, u₂} C) → [Fib D] →
       [Comprehension D] → Type _) ×'
@@ -85,26 +85,26 @@ recall Papers.TTT.definition2 :
 
 /-- **Definition 3** (non-split comprehension categories over `Cat`): the discrete opfibration,
 split opfibration, split fibration and functor models. -/
-recall Papers.TTT.definition3 :
+recall Paper.definition3 :
     FullComprehension DiscOpfibCat.{u, u, u, u} × FullComprehension SplitOpfibLax.{u, u, u, u} ×
       FullComprehension SplitFibLax.{u, u, u, u} × FullComprehension DisplayedCat.{u, u, u, u}
 
 /-- **Definition 4** (split comprehension categories over `Cat`): the four categories of indexed
 categories are split fibrations over `Cat`. -/
-recall Papers.TTT.definition4 :
+recall Paper.definition4 :
     SplitFib IDisc.{v₂, u₂, v₁, u₁} × SplitFib ICatLax.{v₂, u₂, v₁, u₁} ×
       SplitFib Fibration.Straightening.ICatOpLax.{v₂, u₂, v₁, u₁} ×
       SplitFib Straightening.IProf.{u₂, v₁, u₁}
 
 /-- **Remark 5**: `DispCat(A)` is isomorphic to the category of displayed categories over `A`. -/
-recall Papers.TTT.remark5 :
+recall Paper.remark5 :
     Straightening.straighten ⋙ᵥ Straightening.unstraighten =
         VertFunctor.id DisplayedCat.{u, u, v₁, u₁} ∧
       Straightening.unstraighten ⋙ᵥ Straightening.straighten =
         VertFunctor.id Straightening.IProf.{u, v₁, u₁}
 
 /-- **Proposition 6** (straightening–unstraightening): fibred equivalences over `Cat`. -/
-recall Papers.TTT.proposition6 :
+recall Paper.proposition6 :
     VertEquivalence IDisc.{v₂, u₂, v₁, u₁} DiscOpfibCat.{v₂, u₂, v₁, u₁} ×
       VertEquivalence ICatLax.{v₂, u₂, v₁, u₁} SplitOpfibLax.{v₂, u₂, v₁, u₁} ×
       VertEquivalence Fibration.Straightening.ICatOpLax.{v₂, u₂, v₁, u₁}
@@ -119,7 +119,7 @@ recall Papers.TTT.proposition6 :
 
 /-- **Definition 7**: the discrete, covariant, contravariant and displayed category models, full
 split comprehension categories whose comprehension is induced by the unstraightening. -/
-recall Papers.TTT.definition7 :
+recall Paper.definition7 :
     (SplitComprehension IDisc.{u, u, u, u} × FullComprehension IDisc.{u, u, u, u} ×
         StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} DiscOpfibCat.{u, u, u, u}) ×
       (SplitComprehension ICatLax.{u, u, u, u} × FullComprehension ICatLax.{u, u, u, u} ×
@@ -135,7 +135,7 @@ recall Papers.TTT.definition7 :
 
 /-- **Proposition 10**: the strict maps between the models, ◇-Swap, Lift-Intro, Lift-Elim and
 Lift-Ext. -/
-recall Papers.TTT.proposition10 :
+recall Paper.proposition10 :
     StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} ICatLax.{u, u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} Straightening.IProf.{u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
@@ -152,7 +152,7 @@ recall Papers.TTT.proposition10 :
         Γ ▹ M.toPre.obj A = Γ ▹ A)
 
 /-- **Proposition 11** (universes): `U_s`, `U` and `Uᵒᵖ` in the category model. -/
-recall Papers.TTT.proposition11 :
+recall Paper.proposition11 :
     HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} SmallIDisc.{v} ×'
       HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatModel.SmallICat.{v} ×'
       HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatOpModel.SmallICatOp.{v} ×'
@@ -160,7 +160,7 @@ recall Papers.TTT.proposition11 :
 
 /-- **Proposition 12** (Σ and unit types), strictly stable and strictly preserved by the strict
 inclusions. -/
-recall Papers.TTT.proposition12 :
+recall Paper.proposition12 :
     HasSigma IDisc.{u, u, u, u} ×' HasSigma ICatLax.{u, u, u, u} ×'
       HasSigma Fibration.Straightening.ICatOpLax.{u, u, u, u} ×'
       HasSigma Straightening.IProf.{u, u, u} ×'
@@ -180,7 +180,7 @@ recall ComprehensionCategory.OverCat.hasPi :
 
 /-- **Proposition 15** (opposite types): op-Inv, stability under substitution, op-Disc and the
 strict preservation by the inclusion of the discrete model. -/
-recall Papers.TTT.proposition15 :
+recall Paper.proposition15 :
     (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op (DiscreteModel.op A) = A) ∧
       (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ), CatModel.op (CatModel.op A) = A) ∧
       (∀ {Γ : Cat.{u, u}} (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ),
@@ -198,7 +198,7 @@ recall Papers.TTT.proposition15 :
 
 /-- **Proposition 17** (Hom-types): Hom-Form, stable under substitution and strictly preserved by
 the inclusion of the discrete model, and Hom-Disc. -/
-recall Papers.TTT.proposition17 :
+recall Paper.proposition17 :
     (∀ {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a : Tm(Γ, CatModel.op A))
         (b : Tm(Γ, A)), (homAt a b)⦃σ⦄ = homAt (A := A⦃σ⦄) a⦃σ⦄ b⦃σ⦄) ∧
       (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, DiscreteModel.op A)) (b : Tm(Γ, A)),
@@ -212,10 +212,10 @@ recall Papers.TTT.proposition17 :
 /-- **Example 18**: for a category `K`, a type in the empty context, the context
 `b : K ▹ a : Kᵒᵖ ▹ f : Hom_K(a, b)` is the twisted arrow category of `K`, the category of elements
 of its hom-functor. -/
-recall Papers.TTT.twistedArrowIso (K : Cat.{u, u}) :
-    (Papers.TTT.ctx₀ ▹ Papers.TTT.closedTy K ▹
-        ((Papers.TTT.closedTy K)⦃𝐩 (Papers.TTT.closedTy K)⦄)ᵒᵖ ▹
-        homFunctor (Papers.TTT.closedTy K) : Cat.{u, u}) ≅
+recall Paper.twistedArrowIso (K : Cat.{u, u}) :
+    (Paper.ctx₀ ▹ Paper.closedTy K ▹
+        ((Paper.closedTy K)⦃𝐩 (Paper.closedTy K)⦄)ᵒᵖ ▹
+        homFunctor (Paper.closedTy K) : Cat.{u, u}) ≅
       Cat.of (Functor.hom K).Elements
 
 /-- **Definition 19** (dependent profunctors): over `F : A ⥤ Cat`, the functors
@@ -235,7 +235,7 @@ recall DoubleDisplayed.SplitD2SFib {A : Type u₁} [Category.{v₁} A] {B : Disp
 /-- **Remark 24** (D2SFibs as fibrations in a 2-category): split fibrations in `Cat` are the
 algebras of the dual comma AWFS, the split opfibrations over `A` form a 2-category with comma
 objects, and the split D2SFibs with given pushforwards are the algebras on the projection in it. -/
-recall Papers.TTT.remark24 :
+recall Paper.remark24 :
     (∀ {E : Cat.{u, u}} (D : Displayed.{u, u} E), SplitFib D ≃ Fibration.RAlgStr E D) ×'
       (∀ (A : Type u₁) [Category.{v₁} A], TwoCategory.HasCommas (SplitOpfibStr₂.{u} A)) ×'
       (∀ {A : Type u₁} [Category.{v₁} A] {B : SplitOpfibStr₂.{u} A}
@@ -253,7 +253,7 @@ recall DoubleDisplayed.D2SFibMap {A : Type u₁} [Category.{v₁} A] {B : Displa
     [DoubleDisplayed.SplitD2SFib C'] : Type _
 
 /-- **Lemma 26**: D2SFibs pull back along opcartesian functors, and form a split fibration. -/
-recall Papers.TTT.lemma26 :
+recall Paper.lemma26 :
     (∀ {A : Type u₁} [Category.{v₁} A] {B : Displayed.{v₂, u₂} A} [SplitOpfib B]
         {A' : Type u₄} [Category.{v₄} A'] {B' : Displayed.{v₅, u₅} A'} [SplitOpfib B']
         {F : A ⥤ A'} (H : OpcartesianFunctor F B B') (C' : DoubleDisplayed.{v₆, u₆} B')
@@ -263,7 +263,7 @@ recall Papers.TTT.lemma26 :
 
 /-- **Proposition 27** (straightening–unstraightening for D2SFibs): a fibred equivalence over
 `ICatStr ≃ SplitOpfibStr`, and over `ICatStr` itself, as in the paper. -/
-recall Papers.TTT.proposition27 :
+recall Paper.proposition27 :
     DoubleDisplayed.EquivalenceOver
         Opfibration.Straightening.straighteningEquivStr.{v₂, u₂, v₁, u₁}
         DoubleDisplayed.DProf.{v₃, u₃, v₂, u₂, v₁, u₁}
@@ -279,7 +279,7 @@ recall Papers.TTT.proposition27 :
 families, profunctors are the dependent profunctors over constant families, and Street's
 equivalence commutes with the straightening of D2SFibs, for fixed `A` and `B` and fibred over
 `Cat × Cat`. -/
-recall Papers.TTT.remark28 :
+recall Paper.remark28 :
     (∀ {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
         (E : Displayed.{v₃, u₃} (A × B)),
         DoubleDisplayed.SplitTwoSidedFib E ≃
@@ -308,7 +308,7 @@ recall Papers.TTT.remark28 :
 
 /-- **Proposition 29** (twisted types): Twist, Twist-Weak, Twist-Disc and stability under
 substitution. -/
-recall Papers.TTT.proposition29 :
+recall Paper.proposition29 :
     (∀ {Γ : Cat.{u, u}} (B C : ICatLax.{u, u}.Ty Γ), twist (C⦃𝐩 (Bᵒᵖ)⦄) = (catToDisp C)⦃𝐩 B⦄) ∧
       (∀ {Γ : Cat.{u, u}} (B : IDisc.{u, u}.Ty Γ) (C : ICatLax.{u, u}.Ty (Γ ▹ DiscreteModel.op B)),
         twist (B := B.toFunctor) C = catToDisp C) ∧
@@ -317,11 +317,11 @@ recall Papers.TTT.proposition29 :
 
 /-- **Proposition 31**: the context of the twisted Hom-type is `Γ ▹ A^→`, and its projection to
 `Γ ▹ b : A ▹ a : A` is fibrewise `⟨cod, dom⟩`. -/
-recall Papers.TTT.proposition31 :
+recall Paper.proposition31 :
     (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ),
-        ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ Papers.TTT.arrowTy A) ×'
+        ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ Paper.arrowTy A) ×'
       (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ),
-        (Papers.TTT.twistHomIso A).hom ≫ Papers.TTT.codDom A = 𝐩 (twist (homFunctor A)))
+        (Paper.twistHomIso A).hom ≫ Paper.codDom A = 𝐩 (twist (homFunctor A)))
 
 /-- **Example 32**: `Γ ▹ a : A ⊢ Homₐ(ā, a)`, the twist of the Hom-type substituted along the
 diagonal. -/
@@ -329,7 +329,7 @@ recall ComprehensionCategory.OverCat.twistedHom_eq {Γ : Cat.{u, u}} (A : ICatLa
     twistedHom A = (twist (homFunctor A))⦃diag A⦄
 
 /-- **Proposition 33** (Hom-Intro): `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)`, stable under substitution. -/
-recall Papers.TTT.proposition33 :
+recall Paper.proposition33 :
     (∀ {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
         Tm(Γ, ((twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄)⦃a₀.sec⦄)) ×'
       (∀ {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
@@ -338,7 +338,7 @@ recall Papers.TTT.proposition33 :
 /-- **Proposition 34** (Hom-Elim and Hom-Comp): the context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` of the
 motive, the substitution `[a₀/b, refl_a₀/f]`, the eliminator `j`, its computation rule, and its
 stability under substitution. -/
-recall Papers.TTT.proposition34 :
+recall Paper.proposition34 :
     (∀ {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
         homElimCtx a₀ = (Γ ▹ A ▹ (twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄ : Cat.{u, u})) ×'
       (∀ {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
@@ -354,7 +354,7 @@ recall Papers.TTT.proposition34 :
 
 /-- **Proposition 35** (twisted function types): `Ā → B`, the twist of `Y → X` at the codes of `A`
 and `B`, has the terms of `B` in context `Γ ▹ a : A`, naturally in `Γ`. -/
-recall Papers.TTT.proposition35 :
+recall Paper.proposition35 :
     (∀ {Γ : Cat.{v + 1, v + 1}} (A B : Γ ⥤ Cat.{v, v}),
         funTwist A B =
           (twist (B := CatModel.U (funCtx₀ Γ)) (Π[funDom Γ] (funCod Γ)⦃𝐩 (funDom Γ)⦄))⦃consSec
@@ -369,7 +369,7 @@ recall Papers.TTT.proposition35 :
 
 /-- **Proposition 36** (opposites of Σ-types): `Tm(Γ, (Σ[A] B)ᵒᵖ) ≃ Σ x : Tm(Γ, Aᵒᵖ),
 Tm_d(Γ, Bᵒᵖ[x̄/a])`, from an isomorphism of contexts, naturally in `Γ`. -/
-recall Papers.TTT.proposition36 :
+recall Paper.proposition36 :
     (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) (B : ICatLax.{u, u}.Ty (Γ ▹ A)),
         Tm(Γ, (Σ[A] B)ᵒᵖ) ≃ Σ x : Tm(Γ, Aᵒᵖ), Tm(Γ, (twist (B := Aᵒᵖ) (Bᵒᵖ))⦃x.sec⦄)) ×'
       (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) (B : ICatLax.{u, u}.Ty (Γ ▹ A)),
@@ -384,7 +384,7 @@ recall Papers.TTT.proposition36 :
 /-! ## Section 5: applications -/
 
 /-- **Proposition 38** (directed univalence and its twisted form), naturally in `Γ`. -/
-recall Papers.TTT.proposition38 :
+recall Paper.proposition38 :
     (∀ {Γ : Cat.{v + 1, v + 1}} (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
         Tm(Γ, funU A B) ≃ Tm(Γ, homU A B)) ×'
       (∀ {Γ : Cat.{v + 1, v + 1}} {A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ}
@@ -408,7 +408,7 @@ recall ComprehensionCategory.OverCat.natHomEquiv {A K : Cat.{u, u}} (F G : A ⥤
 /-- **Remark 40** (lax ends): the lifts of the diagonal through the unstraightening of a profunctor
 form its lax end, which for discrete values is its end, and for `Hom_K(F-, G-)` the natural
 transformations `F ⟶ G`. -/
-recall Papers.TTT.remark40 :
+recall Paper.remark40 :
     (∀ {A : Type u₁} [Category.{v₁} A]
         (P : (∫ (DoubleDisplayed.constCat A A ⋙ opFunctor')).Total ⥤ Cat.{v₂, u₂}),
         Cat.of (DoubleDisplayed.D2SFib.Straightening.liftDisp P).Section ≅
@@ -485,7 +485,7 @@ open DoubleDisplayed.D2SFib.Straightening
 
 /-- **Proposition 49**: the unit `P ≅ Ψ(Φ(P))` and the counit `Φ(Ψ(E)) ≅ E`, by maps of D2SFibs
 inverse to each other. -/
-recall Papers.TTT.proposition49 :
+recall Paper.proposition49 :
     (∀ {A : Type u₁} [Category.{v₁} A] {F : A ⥤ Cat.{v₂, u₂}}
         (P : (∫ (F ⋙ opFunctor')).Total ⥤ Cat.{v₃, u₃}),
         P ≅ straightenObj (Unstraightening P)) ×'

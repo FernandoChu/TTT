@@ -1,14 +1,14 @@
 import ComprehensionCategory.Readme
 import DoubleDisplayed.Readme
 import Displayed.Readme
-import Papers.TTT.HomContexts
+import Paper.HomContexts
 
 /-!
 # Directed type theory, with a twist: bundled statements
 
 The statements of the paper *Directed type theory, with a twist* (Chu, North) that the
 formalization splits into several declarations, each bundled into one declaration named after its
-number in the paper, so that `Papers/TTT/Readme.lean` restates every numbered definition and
+number in the paper, so that `Paper/Readme.lean` restates every numbered definition and
 result with a single `recall`. A bundle of propositions is a conjunction `∧`, a bundle of data a
 product `×`, and a bundle of both a `×'` (`PProd`). Its components are the declarations of the
 library, in the order of the paper's statement.
@@ -21,7 +21,7 @@ on the axiom `emptyUnique`: it is needed to state Twist-Disc (Proposition 29).
 
 universe v u v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆
 
-namespace Papers.TTT
+namespace Paper
 
 open CategoryTheory Displayed ComprehensionCategory OverCat CatModel DiscreteModel
   Opfibration.Straightening Displayed.Discrete.Straightening
@@ -445,4 +445,4 @@ def proposition49 :
 
 end Appendix
 
-end Papers.TTT
+end Paper
