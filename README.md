@@ -1,10 +1,12 @@
-# ShrewLib
+# TTT
 
-Category theory and type theory in a fork of Lean 4 with user-declared rewrite rules, in the style
-of Agda's `{-# REWRITE #-}` pragma (Cockx, Tabareau, Winterhalter, *The Taming of the Rew*,
-POPL 2021, whence the name). Tagging a theorem or axiom `h : ∀ xs, lhs = rhs` with
-`@[rewrite_rule]` makes `lhs ↦ rhs` part of definitional equality. Here the category and functor
-laws, among others, are rules, so that many coherence laws hold by `rfl`.
+The formalization of *Directed type theory, with a twist* (Chu, North), which introduces Twisted
+Type Theory (TTT), in a fork of Lean 4 with user-declared rewrite rules, in the style of Agda's
+`{-# REWRITE #-}` pragma (Cockx, Tabareau, Winterhalter, *The Taming of the Rew*, POPL 2021).
+Tagging a theorem or axiom `h : ∀ xs, lhs = rhs` with `@[rewrite_rule]` makes `lhs ↦ rhs` part of
+definitional equality. Here the category and functor laws, among others, are rules, so that many
+coherence laws hold by `rfl`. `Papers/TTT/Readme.lean` restates the paper's numbered definitions
+and results.
 
 The fork is [FernandoChu/lean4](https://github.com/FernandoChu/lean4), on the branch
 [`local-rewrite-rules`](https://github.com/FernandoChu/lean4/tree/local-rewrite-rules), based on
@@ -15,7 +17,7 @@ documents where they fire, which left-hand sides are allowed, and what is not ch
 
 ## Files
 
-The development is one library with sources in `shrewlib/`. Module names and namespaces follow the
+The development is one library with sources in `TTT/`. Module names and namespaces follow the
 folders. Each folder has a `Readme.lean`, which imports the whole folder,
 summarizes its files in its module docstring and restates its main results with `recall`, so that
 the build checks them.
@@ -30,7 +32,6 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
 - `Tactic/`: `kernel_exact`, `kernel_rfl'` and `kernel_rfl`, which check definitional equalities in
   the kernel. `kernel_rfl` first makes the implicit arguments of whiskerings canonical and, if
   needed, goes through weak head normal forms.
-- `Examples/`: small examples of the rules.
 - `Logic/`: principles about Lean's types that are independent of its axioms, used as
   hypotheses rather than axioms: uniqueness of empty types (`EmptyUnique`), which holds in the
   set-theoretic model of Lean. It is also an axiom (`emptyUnique`, in `EmptyUniqueAxiom`), only so
@@ -46,9 +47,9 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   rules, so most coherence laws hold by `rfl`.
 - `TwoCategory/`: 2-categories (strict bicategories), whose laws are rules, so the coherence laws
   hold by `rfl`. `Basic` has `TwoCategory`, strict pseudofunctors and adjunctions are at the top
-  level, and there are four folders: `Constructions/` (the arrow 2-category, strict slices and
-  spans), `Limits/` (2-pullbacks, comma objects and finitely complete 2-categories), `Monad/`
-  (monads in a bicategory, strict 2-monads and their algebras, pseudo-algebras, lax idempotent
+  level, and there are four folders: `Constructions/` (the arrow 2-category and strict slices),
+  `Limits/` (2-pullbacks and comma objects), `Monad/` (strict 2-monads and their algebras,
+  pseudo-algebras, lax idempotent
   2-monads, whose algebras are left adjoints of the units, colax idempotent 2-comonads, whose
   coalgebras are right adjoints of the counits, distributive laws) and `Factorization/` (AWFSs,
   with their chosen fillers, functorial in coalgebras and algebras; in `SplitOpfib/`, the comma
@@ -56,7 +57,6 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   the split reflections, and whose 2-comonad `L` is colax idempotent, with `L`-coalgebras the
   left adjoint right inverses; it is an AWFS on `Cat`, through comma categories; in `SplitFib/`,
   its dual through the comma objects `B/f`).
-- `DoubleCategory/`: pseudo double categories, and the horizontal bicategory of globular squares.
 - `Displayed/`: categories displayed over a category, in six folders: `Displayed/` (displayed
   categories in general), `Opfibration/` (including the unstraightening of functors `A ⥤ Cat`, and
   the equivalence between split opfibration structures and algebras of the comma AWFS on `Cat`, and
@@ -67,8 +67,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   `IProf ≅ DisplayedCat` over `Cat`), `CodCatEquiv/` (the equivalence
   `DisplayedCat ≃ cod Cat` over `Cat`, taking total categories), and `Discrete/` (discrete
   opfibrations, equivalent over `Cat` to the functors into discrete categories).
-- `ComprehensionCategory/`: comprehension categories, their type formers, and models: the
-  codomain model, and four models over `Cat` (`Model/OverCat/`), all with Σ-types and unit types:
+- `ComprehensionCategory/`: comprehension categories, their type formers, and models: four
+  models over `Cat` (`Model/OverCat/`), all with Σ-types and unit types:
   the category model, with opposite types and Coquand-style universes of its types, of the
   discrete types and of the contravariant types, the contravariant category model of functors
   `Γᵒᵖ ⥤ Cat`, with opposite types, its discrete submodel of functors into discrete categories,

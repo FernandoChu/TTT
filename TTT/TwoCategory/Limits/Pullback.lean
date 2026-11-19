@@ -15,8 +15,6 @@ agreement `θ₁ ▷ f = θ₂ ▷ g` is stated without transport. So are the eq
 induced by a limit cone, `lift h k w ≫ t.fst = h`. Here they get their whiskered forms
 `t.fst ◁ f ◁ η = t.snd ◁ g ◁ η` and `θ ▷ t.fst ▷ f = θ ▷ t.snd ▷ g`, which make them confluent with
 the rules of 2-categories.
-
-Chosen pullbacks are in `TwoCategory.Limits.ChosenPullbacks`.
 -/
 
 open CategoryTheory Bicategory Limits

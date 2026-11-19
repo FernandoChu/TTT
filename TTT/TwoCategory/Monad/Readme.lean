@@ -1,4 +1,3 @@
-import TwoCategory.Monad.Bicategory
 import TwoCategory.Monad.Basic
 import TwoCategory.Monad.PseudoAlgebra
 import TwoCategory.Monad.LaxIdempotent
@@ -6,10 +5,8 @@ import TwoCategory.Monad.ColaxIdempotent
 import TwoCategory.Monad.DistributiveLaw
 
 /-!
-# Monads in bicategories and 2-monads
+# 2-monads
 
-* `Bicategory`: monads in a bicategory (`Bicategory.Monad`, as monoids in `a ⟶ a`, dually to
-  Mathlib's comonads).
 * `Basic`: strict 2-monads and 2-comonads on a 2-category, whose (co)unit and (co)multiplication
   are 2-natural; their 1-dimensional naturality is a rule, so the 2-dimensional one needs no
   transport. Their strict (co)algebras form 2-categories `Alg M` and `Coalg M`, whose laws hold by

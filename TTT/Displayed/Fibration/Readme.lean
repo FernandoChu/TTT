@@ -2,7 +2,6 @@ import Displayed.Fibration.Basic
 import Displayed.Fibration.CartesianFunctor
 import Displayed.Fibration.Codomain
 import Displayed.Fibration.DisplayedCat
-import Displayed.Fibration.DualFib
 import Displayed.Fibration.RAlgebra
 import Displayed.Fibration.RAlgebraEquiv
 import Displayed.Fibration.Sigma
@@ -29,7 +28,6 @@ in the namespace `Displayed.Fibration`.
   squares, so `cod C` is a fibration if `C` has chosen pullbacks.
 * `DisplayedCat`: `DisplayedCat` is a split fibration over `Cat`, by reindexing. Taking total
   categories sends reindexings to pullbacks, in `CodCatEquiv/Fibration`.
-* `DualFib`: the dual fibration of a split fibration.
 * `RAlgebra`: split fibrations are algebras of the dual comma AWFS on `Cat`: the projection of a
   split fibration is an `R'`-algebra, with action `(e, x, f : e ⟶ π x) ↦ pull f x`
   (`Fibration.ralg`), the split fibration is determined by it, and cartesian functors are

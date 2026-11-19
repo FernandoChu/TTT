@@ -1,6 +1,5 @@
 import TwoCategory.Constructions.Arrow
 import TwoCategory.Constructions.Slice
-import TwoCategory.Constructions.Spans.Readme
 
 /-!
 # Constructions of 2-categories
@@ -13,7 +12,6 @@ hold by `rfl`.
   are pairs of 2-cells `(α, β)` with `α ▷ g = f ◁ β`.
 * `Slice`: the strict slice 2-category `Slice b`, whose 1-cells are 1-cells over `b` and whose
   2-cells `α` satisfy `α ▷ y.hom = 𝟙 x.hom`.
-* `Spans/`: the 2-categories of spans `Span a b`, and the bicategory of spans `Spans B`.
 -/
 
 universe w v u

@@ -19,9 +19,9 @@ Strict bicategories, whose laws are rules and hold by `rfl`. Each folder has a `
 * `StrictPseudofunctor`: the whiskered forms of the laws of strict pseudofunctors, as rules.
 * `Adjunction`: adjunctions in a 2-category, whose triangle laws lose their unitors and
   associators; an adjunction is determined by its counit.
-* `Constructions/`: the arrow 2-category `Arr B`, the strict slice `Slice b`, and spans.
-* `Limits/`: 2-pullbacks, comma objects and finitely complete 2-categories.
-* `Monad/`: monads in a bicategory, strict 2-monads with their 2-categories of algebras,
+* `Constructions/`: the arrow 2-category `Arr B` and the strict slice `Slice b`.
+* `Limits/`: 2-pullbacks and comma objects.
+* `Monad/`: strict 2-monads with their 2-categories of algebras,
   pseudo-algebras, lax idempotent 2-monads, whose pseudo-, normal pseudo- and strict algebras are
   left adjoints of the units, colax idempotent 2-comonads, whose strict coalgebras are right
   adjoints of the counits, and distributive laws of a 2-comonad over a 2-monad.

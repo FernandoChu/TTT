@@ -1,5 +1,5 @@
-name = "ShrewLib"
-defaultTargets = ["ShrewLib"]
+name = "TTT"
+defaultTargets = ["TTT"]
 
 [[require]]
 name = "mathlib"
@@ -7,7 +7,7 @@ scope = "leanprover-community"
 rev = "v4.36.0-rc2"
 
 [[lean_lib]]
-name = "ShrewLib"
-srcDir = "shrewlib"
-globs = ["Rules.+", "Examples.+", "Logic.+", "CategoryTheory.+", "Profunctor", "TwoCategory.+", "DoubleCategory.+", "Displayed.+", "ComprehensionCategory.+", "DoubleDisplayed.+", "Tactic.+", "Papers.+"]
+name = "TTT"
+srcDir = "TTT"
+globs = ["Rules.+", "Logic.+", "CategoryTheory.+", "Profunctor", "TwoCategory.+", "Displayed.+", "ComprehensionCategory.+", "DoubleDisplayed.+", "Tactic.+", "Papers.+"]
 leanOptions = { pp.unicode.fun = true, relaxedAutoImplicit = false, weak.linter.mathlibStandardSet = true, maxSynthPendingDepth = 3 }

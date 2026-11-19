@@ -1,9 +1,10 @@
-# ShrewLib
+# TTT
 
-Category theory and type theory (displayed categories, fibrations, straightening, 2-categories,
-comprehension categories and their models) in a fork of Lean 4 where theorems tagged
-`@[rewrite_rule]` become part of definitional equality. `README.md` summarizes every folder. Keep
-it up to date when a folder's content changes.
+The formalization of *Directed type theory, with a twist* (Chu, North), which introduces Twisted
+Type Theory (TTT): category theory and type theory (displayed categories, fibrations,
+straightening, 2-categories, comprehension categories and their models) in a fork of Lean 4 where
+theorems tagged `@[rewrite_rule]` become part of definitional equality. `README.md` summarizes
+every folder. Keep it up to date when a folder's content changes.
 
 ## Toolchain and building
 
@@ -20,8 +21,8 @@ it up to date when a folder's content changes.
 
 ## Layout
 
-- Sources are in `shrewlib/` (`srcDir` in `lakefile.toml`). Module names have no package prefix:
-  `shrewlib/Displayed/Opfibration/Basic.lean` is `Displayed.Opfibration.Basic`. A new top-level
+- Sources are in `TTT/` (`srcDir` in `lakefile.toml`). Module names have no package prefix:
+  `TTT/Displayed/Opfibration/Basic.lean` is `Displayed.Opfibration.Basic`. A new top-level
   folder or file needs its own entry in the `globs` of `lakefile.toml`.
 - Each folder has a `Readme.lean` that imports the whole folder (directly or through its top
   files and subfolder Readmes). Its module docstring summarizes each file, and it restates the main
@@ -31,8 +32,7 @@ it up to date when a folder's content changes.
   `Displayed/Opfibration/Basic.lean` section by section (`pull`/`clift`/`pullMap` against
   `push`/`olift`/`pushMap`), and so do their `Straightening/` subfolders. Displayed and doubly
   displayed categories (`Displayed/`, `DoubleDisplayed/`) are developed in parallel.
-- `Rules/` holds the rules on Mathlib's lemmas, `Tactic/` the kernel tactics, and `Examples/`
-  small `#guard_msgs` demonstrations of the rules.
+- `Rules/` holds the rules on Mathlib's lemmas, and `Tactic/` the kernel tactics.
 
 ## Style
 
@@ -134,7 +134,7 @@ How rewrite rules work (where they fire, which left-hand sides are allowed, what
 documented in the fork, in `../lean4/src/Lean/RewriteRules.lean`. Rules are declared with
 `@[rewrite_rule]` on a theorem, or `attribute [rewrite_rule]` on a structure field (often both
 `simp` and `rewrite_rule`). The module docstring of each file lists its rules and their
-orientation. Some lessons learned in `shrewlib/`:
+orientation. Some lessons learned in `TTT/`:
 
 - Orient rules towards a normal form: composites right-associated without identities, chosen
   lifts first, functor applications pushed inside. A new rule must agree with this orientation,
@@ -180,5 +180,5 @@ orientation. Some lessons learned in `shrewlib/`:
   them. `F.map g = G.map g'`, for functors `F` and `G` on different categories that are equal on
   `g`, can take seconds, while each side compared with its value is immediate: prove it as
   `(rfl : _ = value).trans rfl`.
-- Rules on Mathlib's lemmas are declared only in `shrewlib/Rules/`, and each file imports only those
+- Rules on Mathlib's lemmas are declared only in `TTT/Rules/`, and each file imports only those
   it needs, so its imports show which foreign rules it sees.

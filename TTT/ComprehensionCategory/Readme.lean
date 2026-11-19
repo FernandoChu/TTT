@@ -5,7 +5,6 @@ import ComprehensionCategory.TypeFormers.Pi
 import ComprehensionCategory.TypeFormers.Sigma
 import ComprehensionCategory.TypeFormers.Unit
 import ComprehensionCategory.TypeFormers.Universe
-import ComprehensionCategory.Model.Codomain.Readme
 import ComprehensionCategory.Model.OverCat.Readme
 
 /-!
@@ -42,7 +41,6 @@ Comprehension categories as displayed categories, their type formers, and models
     `El D E : Tm(Γ, univ D E Γ) → E.Ty Γ` and `code D E`, natural in `Γ`. A term decodes to a type
     of any comprehension category that `E` maps to strictly (`decode`).
 * `Model/`: comprehension categories, with a `Readme.lean` in each folder.
-  * `Codomain/`: `cod C`, for a category with chosen pullbacks.
   * `OverCat/`: the models over `Cat`, one folder each, whose `TypeFormers/` folders mirror the one
     above, with type formers specific to them:
     * `Cat/`: the category model `ICatLax`, with Σ-types, unit types, opposite types and a

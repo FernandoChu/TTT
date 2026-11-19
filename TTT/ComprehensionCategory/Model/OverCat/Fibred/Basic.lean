@@ -22,7 +22,7 @@ and associative, so they are split fibrations over `Cat` (`DisplayedCat.splitFib
 `SplitOpfibLax.splitFibCat`, `SplitFibLax.splitFibCat`, `DiscOpfibCat.splitFibCat`). The
 comprehension functors send the chosen lifts to pullbacks (`DisplayedCat.isCartesianTotalMapClift`)
 and are fully faithful, as composites of fully faithful functors. So all four are full split
-comprehension categories. Only `cod Cat` is not split (`Model/Codomain`).
+comprehension categories, while `cod Cat`, with the pullbacks as chosen lifts, is not split.
 -/
 
 universe u
