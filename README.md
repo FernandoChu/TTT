@@ -42,9 +42,6 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   `opFunctor' : Cat ⥤ Cat`, which takes the opposite structure on the same objects, so that
   `opFunctor' ⋙ opFunctor' = 𝟭 Cat` by `rfl`, and the opposite of a discrete category, which is
   the category itself if empty types are unique.
-- `Profunctor.lean`: profunctors as a structure with actions `lmap`/`rmap`; composition as a
-  coend quotient; the bicategory `ProfCat`. The action laws and the naturality of 2-cells are
-  rules, so most coherence laws hold by `rfl`.
 - `TwoCategory/`: 2-categories (strict bicategories), whose laws are rules, so the coherence laws
   hold by `rfl`. `Basic` has `TwoCategory`, strict pseudofunctors and adjunctions are at the top
   level, and there are four folders: `Constructions/` (the arrow 2-category and strict slices),
@@ -64,7 +61,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   `Fibration/` (including the codomain fibration, and split fibrations as the algebras of the dual
   comma AWFS on `Cat`), `Straightening/`
   (straightening–unstraightening for displayed categories, an isomorphism
-  `IProf ≅ DisplayedCat` over `Cat`), `CodCatEquiv/` (the equivalence
+  `IProf ≅ DisplayedCat` over `Cat`, where `IProf` has the lax normal functors from `Aᵒᵖ` into
+  Mathlib's bicategory of profunctors `ProfCat`), `CodCatEquiv/` (the equivalence
   `DisplayedCat ≃ cod Cat` over `Cat`, taking total categories), and `Discrete/` (discrete
   opfibrations, equivalent over `Cat` to the functors into discrete categories).
 - `ComprehensionCategory/`: comprehension categories, their type formers, and models: four

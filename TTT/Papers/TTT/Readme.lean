@@ -17,10 +17,12 @@ the library is recalled with its value, so that the recall names them.
 
 * Section 2, the category models: Definitions 2, 3, 4 and 7, Remark 5, Propositions 6, 10, 11, 12,
   14, 15 and 17. The four models are `IDisc` (discrete), `ICatLax` (covariant), `ICatOpLax`
-  (contravariant) and `IProf` (displayed), and those of fibrations, which the paper takes as
-  non-split, are `DiscOpfibCat`, `SplitOpfibLax`, `SplitFibLax` and `DisplayedCat`, the last
-  equivalent to `cod Cat` (`DisplayedCat.codEquiv`). Here reindexing in the latter is strictly
-  functorial, so they are split too.
+  (contravariant) and `IProf` (displayed, the lax normal functors `Aᵒᵖ → Prof` into Mathlib's
+  bicategory `ProfCat`, whose 1-cells `X ⟶ Y` are the functors `X ⥤ Yᵒᵖ ⥤ Type` as in the paper),
+  and those of fibrations, which the paper takes as non-split, are `DiscOpfibCat`,
+  `SplitOpfibLax`, `SplitFibLax` and `DisplayedCat`, the last equivalent to `cod Cat`
+  (`DisplayedCat.codEquiv`). Here reindexing in the latter is strictly functorial, so they are
+  split too.
 * Section 3, D2SFibs and twisted types: Example 18, Definitions 19, 20, 23 and 25, Remarks 24 and
   28, Lemma 26, Propositions 27, 29 and 31, Example 32. Example 18 and Proposition 31, on the
   context extensions by Hom-types, are in `Papers/TTT/HomContexts`. The category `ICat` of indexed

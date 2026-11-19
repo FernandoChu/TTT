@@ -51,8 +51,8 @@ def definition3 :
 
 /-- **Definition 4** (split comprehension categories over `Cat`): the categories of indexed discrete
 categories, of indexed categories with lax transformations, of contravariant indexed categories
-with oplax transformations, and of lax normal functors into profunctors, split fibrations over
-`Cat`. -/
+with oplax transformations, and of lax normal functors from `Aᵒᵖ` into profunctors, split
+fibrations over `Cat`. -/
 def definition4 :
     SplitFib IDisc.{v₂, u₂, v₁, u₁} × SplitFib ICatLax.{v₂, u₂, v₁, u₁} ×
       SplitFib Fibration.Straightening.ICatOpLax.{v₂, u₂, v₁, u₁} ×

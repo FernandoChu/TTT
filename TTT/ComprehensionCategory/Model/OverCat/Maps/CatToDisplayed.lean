@@ -75,15 +75,23 @@ theorem catToDispFunctor_obj {Γ : Cat.{u, u}} (C : ICatLax.{u, u}.Ty Γ) :
     catToDispFunctor.obj C = catToDisp C :=
   rfl
 
+/-- The pre-strict map underlying `catToDispComprehensionMap`. It is a separate definition: the
+axioms of the strict map, `obj_pull` in particular, time out when they are checked against the
+literal of the pre-strict map, while they hold by `rfl` against this constant. -/
+def catToDispPre :
+    PreStrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u}
+      Straightening.IProf.{u, u, u} where
+  toDispFunctor := catToDispFunctor
+  isCartesianMap H :=
+    DisplayedModel.comprFullyFaithful.isCartesianOfMap (isCartesianComprMap ICatLax H)
+  compr_obj _ := rfl
+
 /-- **The inclusion of the category model into the displayed model is a strict map of
 comprehension categories**: the comprehension functors commute on the nose. -/
 def catToDispComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u}
       Straightening.IProf.{u, u, u} where
-  toPre.toDispFunctor := catToDispFunctor
-  toPre.isCartesianMap H :=
-    DisplayedModel.comprFullyFaithful.isCartesianOfMap (isCartesianComprMap ICatLax H)
-  toPre.compr_obj _ := rfl
+  toPre := catToDispPre
 
 /-- **Lift-Intro and Lift-Elim**: the terms of `C` are those of `catToDisp C`. -/
 def tmEquivCatToDisp {Γ : Cat.{u, u}} (C : ICatLax.{u, u}.Ty Γ) :

@@ -19,7 +19,7 @@ identity: `unstraightenObj (straightenObj D)` is `D` (`unstraightenObj_straighte
 the identity only propositionally (`straightenObj_unstraightenObj`). The lax normal functor
 `straightenObj (unstraightenObj F)` has the elements and composition constraints of `F`, but its
 fibers are those of `unstraightenObj F`, composed by the composition constraint of `F` rather than
-in `F c`, and they act on the elements by it too. These agree with `F` by `mul_eq_comp`,
+in `F (op c)`, and they act on the elements by it too. These agree with `F` by `mul_eq_comp`,
 `lmap_eq_mul` and `rmap_eq_mul`, but not definitionally, so the proof goes through
 `LaxNormal.ext`, which compares the data on heterogeneously equal arguments. On morphisms, a
 transformation is sent to one with the same components (`ReprHom.hext`). Consequently:
@@ -113,25 +113,25 @@ theorem straightenObj_unstraightenObj {A : Cat.{v₁, u₁}} (F : LaxNormal A) :
     obtain rfl := eq_of_heq hk
     obtain rfl := eq_of_heq hk'
     exact heq_of_eq (mul_eq_comp h h')
-  · intro a b f x x' y y' hx hy
+  · intro c c' f x x' y y' hx hy
     obtain rfl := eq_of_heq hx
     obtain rfl := eq_of_heq hy
     rfl
-  · intro a b f x₁ x₂ x₁' x₂' y y' k k' s s' h₁ h₂ hy hk hs
+  · intro c c' f x₁ x₂ x₁' x₂' y y' k k' s s' h₁ h₂ hy hk hs
     obtain rfl := eq_of_heq h₁
     obtain rfl := eq_of_heq h₂
     obtain rfl := eq_of_heq hy
     obtain rfl := eq_of_heq hk
     obtain rfl := eq_of_heq hs
-    exact heq_of_eq (lmap_eq_mul (F := F) f.as k s).symm
-  · intro a b f x x' y₁ y₂ y₁' y₂' k k' s s' hx h₁ h₂ hk hs
+    exact heq_of_eq (lmap_eq_mul (F := F) f k s).symm
+  · intro c c' f x x' y₁ y₂ y₁' y₂' k k' s s' hx h₁ h₂ hk hs
     obtain rfl := eq_of_heq hx
     obtain rfl := eq_of_heq h₁
     obtain rfl := eq_of_heq h₂
     obtain rfl := eq_of_heq hk
     obtain rfl := eq_of_heq hs
-    exact heq_of_eq (rmap_eq_mul (F := F) f.as k s).symm
-  · intro a b c f g x x' y y' z z' s s' t t' hx hy hz hs ht
+    exact heq_of_eq (rmap_eq_mul (F := F) f k s).symm
+  · intro c c' c'' f g x x' y y' z z' s s' t t' hx hy hz hs ht
     obtain rfl := eq_of_heq hx
     obtain rfl := eq_of_heq hy
     obtain rfl := eq_of_heq hz

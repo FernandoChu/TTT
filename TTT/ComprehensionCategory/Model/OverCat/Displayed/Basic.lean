@@ -6,9 +6,9 @@ import Displayed.Straightening.Equivalence
 # The displayed category model
 
 The *displayed category model* is the comprehension category `IProf` over `Cat`, whose
-types in context `Γ` are the lax normal functors from `Γ` to the bicategory of profunctors, that
-is, the categories displayed over `Γ` in Bénabou's sense. Its comprehension functor is the composite
-equivalence over `Cat`
+types in context `Γ` are the lax normal functors from `Γᵒᵖ` to the bicategory of profunctors
+(Mathlib's `ProfCat`), that is, the categories displayed over `Γ` in Bénabou's sense. Its
+comprehension functor is the composite equivalence over `Cat`
 
 ```
   IProf ≃ DisplayedCat ≃ cod Cat

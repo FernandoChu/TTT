@@ -4,24 +4,25 @@ import Displayed.Displayed.DisplayedCat
 /-!
 # Unstraightening of a lax normal functor into `ProfCat`
 
-A lax normal functor `F : StrictlyUnitaryLaxFunctor (LocallyDiscrete C) ProfCat` out of a category
-`C`, viewed as the locally discrete bicategory `LocallyDiscrete C`, unstraightens to a category
-`unstraightenObj F` displayed over `C`:
+A lax normal functor `F : StrictlyUnitaryLaxFunctor (LocallyDiscrete Cᵒᵖ) ProfCat` out of the
+opposite of a category `C`, viewed as the locally discrete bicategory `LocallyDiscrete Cᵒᵖ`,
+unstraightens to a category `unstraightenObj F` displayed over `C`:
 
-* the objects over `c` are the objects of `F c`;
-* the morphisms over `f : c ⟶ c'` from `x` to `y` are the elements `u : F f x y`;
+* the objects over `c` are the objects of `F (op c)`;
+* the morphisms over `f : c ⟶ c'` from `x` to `y` are the elements `u : Elem F f x y` of the
+  profunctor `F f.op : F (op c') ⟶ F (op c)` at `(y, x)`;
 * the identity of `x` is `𝟙 x`;
 * the composite of `u` over `f` and `v` over `g` is `mul u v`, where `mul` is the composition
-  constraint `F.mapComp f g` of `F` on elements.
+  constraint `F.mapComp g.op f.op` of `F` on elements.
 
 The rewrite rules below make the structure of `F` computational:
 
 * normality, `F (𝟙 c) = 𝟙 (F c)`, and its unit `F.mapId c = eqToHom _` hold definitionally, so
-  `F (𝟙 c) x y` *is* `x ⟶ y` and the unit of `F` is the identity;
-* `F.map₂` preserves identities definitionally; since the 2-cells of `LocallyDiscrete C` are
+  `Elem F (𝟙 c) x y` *is* `x ⟶ y` and the unit of `F` is the identity;
+* `F.map₂` preserves identities definitionally; since the 2-cells of `LocallyDiscrete Cᵒᵖ` are
   `eqToHom`s between definitionally equal 1-cells, `F` sends them all to identities;
-* composition of 1-cells in `LocallyDiscrete C` computes in `C`, so together with the category
-  rules of `Profunctor` the bases of composites such as `(f ≫ g) ≫ h` and `f ≫ g ≫ h`, or
+* composition of 1-cells in `LocallyDiscrete Cᵒᵖ` computes in `Cᵒᵖ`, hence in `C`, so together
+  with the category rules the bases of composites such as `(f ≫ g) ≫ h` and `f ≫ g ≫ h`, or
   `𝟙 c ≫ f` and `f`, agree definitionally.
 
 As a result the laws of the displayed category are exactly the unit and associativity laws of `F`
@@ -33,7 +34,7 @@ Finally, `unstraighten : VertFunctor IProf DisplayedCat` sends `F : LaxNormal A`
 functor over `u` with the same components. Its laws hold by `rfl`.
 -/
 
-open CategoryTheory Bicategory Profunctor
+open CategoryTheory Bicategory Opposite
 
 open scoped Displayed
 
@@ -44,10 +45,10 @@ namespace Displayed.Straightening
 /-- **The unstraightening of a lax normal functor** `F` from `C` to `ProfCat`, displayed over
 `C`. -/
 def unstraightenObj {C : Type u₁} [Category.{v₁} C]
-    (F : StrictlyUnitaryLaxFunctor (LocallyDiscrete C) ProfCat.{u}) :
+    (F : StrictlyUnitaryLaxFunctor (LocallyDiscrete Cᵒᵖ) ProfCat.{u, u}) :
     Displayed.{u, u} C where
-  Ob c := F.obj ⟨c⟩
-  Hom f x y := (prof F f).obj x y
+  Ob c := F.obj ⟨op c⟩
+  Hom f x y := Elem F f x y
   id x := 𝟙 x
   comp u v := mul u v
   id_comp u := id_mul _ u

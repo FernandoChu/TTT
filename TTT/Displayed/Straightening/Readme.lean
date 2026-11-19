@@ -5,9 +5,10 @@ import Displayed.Straightening.Equivalence
 
 In this folder we compare two categories displayed over `Cat`:
 
-* `IProf`: which has as objects over a category `A`, the lax normal functors from `A` to the
-  bicategory of profunctors; a morphism over `u : A ⟶ B` from `F` to `G` is a lax transformation
-  from `F` to `G` restricted along `u`, whose components are representable profunctors;
+* `IProf`: which has as objects over a category `A`, the lax normal functors from `Aᵒᵖ` to the
+  bicategory of profunctors, Mathlib's `ProfCat`, whose 1-cells `X ⟶ Y` are the functors
+  `X ⥤ Yᵒᵖ ⥤ Type`; a morphism over `u : A ⟶ B` from `F` to `G` is a lax transformation from `F`
+  to `G` restricted along `u`, whose components are representable profunctors;
 * `DisplayedCat` (`Displayed/Displayed/DisplayedCat.lean`): the displayed categories over `A`, and
   the displayed functors over `u`.
 
@@ -24,8 +25,9 @@ The files give its ingredients:
 * `IProf`: the domain of the unstraightening functor.
 * `Unstraighten`: the functor `unstraighten`, sending `F` to the displayed category of the elements
   of the profunctors `F f`, whose total category is a Grothendieck construction on profunctors.
-* `Straighten`: the functor `straighten`, sending `D` to the lax normal functor `a ↦ D.Fiber a`,
-  with the profunctors of the morphisms of `D` over each `f`.
+* `Straighten`: the functor `straighten`, sending `D` to the lax normal functor
+  `op a ↦ D.Fiber a`, with the profunctors `(y, x) ↦ (x ⟶[f] y)` of the morphisms of `D` over each
+  `f`.
 * `Equivalence`: the unit and counit, the equivalence `straighteningEquiv`, and the isomorphism.
   The counit is the identity: `unstraightenObj (straightenObj D)` is `D` by `rfl`. The unit is the
   identity propositionally: `straightenObj (unstraightenObj F) = F`.

@@ -48,15 +48,33 @@ theorem catOpToDispFunctor_obj {Γ : Cat.{u, u}} (C : ICatOpLax.{u, u}.Ty Γ) :
     catOpToDispFunctor.obj C = catOpToDisp C :=
   rfl
 
+/-- The pre-strict map underlying `catOpToDispComprehensionMap`, a separate definition as
+`catToDispPre`. -/
+def catOpToDispPre :
+    PreStrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
+      Straightening.IProf.{u, u, u} where
+  toDispFunctor := catOpToDispFunctor
+  isCartesianMap H :=
+    DisplayedModel.comprFullyFaithful.isCartesianOfMap (isCartesianComprMap ICatOpLax H)
+  compr_obj _ := rfl
+
+/-- `catOpToDispPre` preserves substitution, by `rfl`. -/
+theorem catOpToDispPre_obj_pull {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatOpLax.{u, u, u, u}.Ty Γ) :
+    catOpToDispPre.obj (Fib.pull σ A) = Fib.pull σ (catOpToDispPre.obj A) :=
+  rfl
+
 /-- **The inclusion of the contravariant category model into the displayed model is a strict map
-of comprehension categories**: the comprehension functors commute on the nose. -/
+of comprehension categories**: the comprehension functors commute on the nose. The chosen lifts
+are compared on their components (`ReprHom.hext`), which are identities on both sides: `rfl`
+compares them as wholes, with their domains, and times out. -/
 def catOpToDispComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
       Straightening.IProf.{u, u, u} where
-  toPre.toDispFunctor := catOpToDispFunctor
-  toPre.isCartesianMap H :=
-    DisplayedModel.comprFullyFaithful.isCartesianOfMap (isCartesianComprMap ICatOpLax H)
-  toPre.compr_obj _ := rfl
+  toPre := catOpToDispPre
+  obj_pull := catOpToDispPre_obj_pull
+  map_clift σ A :=
+    Straightening.ReprHom.hext (catOpToDispPre_obj_pull σ A) rfl (fun _ _ h => h)
+      (fun _ _ _ _ h => h)
 
 /-- **Lift-Intro and Lift-Elim**: the terms of `C` are those of `catOpToDisp C`. -/
 def tmEquivCatOpToDisp {Γ : Cat.{u, u}} (C : ICatOpLax.{u, u}.Ty Γ) :

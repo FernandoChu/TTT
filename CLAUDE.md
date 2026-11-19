@@ -55,7 +55,9 @@ every folder. Keep it up to date when a folder's content changes.
   split (op)fibrations and D2SFibs, of (op)cartesian functors and maps of D2SFibs, …) default to
   `by intros; rfl`: omit them in instances. In a literal nested in another structure the default
   can be much slower than the term `rfl` (the `LaxTrans` literals of `unitIso` in
-  `Opfibration/Straightening/Equivalence.lean` time out), and there the proof is given.
+  `Opfibration/Straightening/Equivalence.lean` time out), and there the proof is given. When even
+  the term is slow against a nested literal, make the nested structure a separate definition
+  (`catToDispPre` in `OverCat/Maps/CatToDisplayed.lean`).
 - `set_option maxHeartbeats` is a last resort. The two uses in `D2SFib/Straightening` have a
   comment on why the computation is long. Prefer the kernel tactics below.
 - Commit messages name the mathematical content ("Opposite types: HasOp with (Aᵒᵖ)ᵒᵖ = A and
@@ -70,7 +72,7 @@ The categories displayed over `Cat` of indexed categories and of (op)fibrations 
   displayed categories (split or only cloven). On the indexed side, `I⟨target⟩`: `ICat` (functors
   `A ⥤ Cat`), `ICatOp` (contravariant ones, `Aᵒᵖ ⥤ Cat`; `Op` is not the pointwise opposite
   `F ⋙ opFunctor'`), `IDisc` (functors into discrete categories) and `IProf` (lax normal functors
-  into profunctors).
+  from `Aᵒᵖ` into profunctors, Mathlib's `ProfCat`).
 - Morphisms: the fibred side defines the suffix, `Lax` (any displayed functor), `Ps` (displayed
   functors preserving (op)cartesian morphisms) or `Str` (displayed functors sending chosen lifts
   to chosen lifts, `OpcartesianFunctor` and `CartesianFunctor`). The indexed side takes the suffix

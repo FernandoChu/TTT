@@ -7,8 +7,8 @@ import ComprehensionCategory.Model.OverCat.Displayed.TypeFormers.Unit
 # The displayed category model
 
 In this folder we define the displayed category model: the comprehension category `IProf`
-over `Cat`, whose types in context `Γ` are the lax normal functors from `Γ` to profunctors, the
-categories displayed over `Γ` in Bénabou's sense. Its comprehension functor is the composite
+over `Cat`, whose types in context `Γ` are the lax normal functors from `Γᵒᵖ` to profunctors,
+the categories displayed over `Γ` in Bénabou's sense. Its comprehension functor is the composite
 equivalence `IProf ≃ DisplayedCat ≃ cod Cat` over `Cat`, so the context extension `Γ ▹ F` is
 the total category of the unstraightening of `F`. It is full and split: a split replacement of the
 codomain comprehension category `cod Cat`. It has Σ-types: `Σ[F] G` is the straightening of the

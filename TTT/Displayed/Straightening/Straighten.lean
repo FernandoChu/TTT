@@ -5,74 +5,94 @@ import Displayed.Displayed.DisplayedCat
 # Straightening of a displayed category
 
 `straighten : VertFunctor DisplayedCat IProf` sends `D` over `A` to the lax normal functor of
-its fibres, `a ↦ D.Fiber a`, with `dispProf D f` the profunctor of the morphisms of `D` over `f` and
-the displayed composition as the composition constraint (`dispMul`). A displayed functor over `u`
-is sent to the transformation with the same components.
+its fibres, `op a ↦ D.Fiber a`, with `dispProf D f : D.Fiber a' ⟶ D.Fiber a` the profunctor
+`(y, x) ↦ (x ⟶[f] y)` of the morphisms of `D` over `f : a ⟶ a'`, and the displayed composition as
+the composition constraint (`dispMul`). A displayed functor over `u` is sent to the transformation
+with the same components.
 
-Its normality holds by `rfl`, since the profunctor of the morphisms over `𝟙 a` is the hom-profunctor
-of the fiber, and so does its functoriality.
+Its normality holds by `rfl`, since the profunctor of the morphisms over `𝟙 a` is the
+hom-profunctor of the fiber, Mathlib's `Profunctor.id` (`dispProf_id`), and so does its
+functoriality. Its laws hold by `rfl` on the classes of the coends.
 -/
 
 universe u v₁ u₁
 
 namespace Displayed.Straightening
 
-open CategoryTheory Bicategory Displayed
+open CategoryTheory Bicategory Opposite Displayed
 
-open scoped Displayed Profunctor
+open scoped Displayed
 
 section Straighten
 
 variable {A : Cat.{v₁, u₁}} (D : Displayed.{u, u} A)
 
-/-- The profunctor `D.Fiber a ⇸ D.Fiber a'` of the morphisms over `f`, on which the vertical
-morphisms act by displayed composition. -/
-def dispProf {a a' : A} (f : a ⟶ a') : D.Fiber a ⇸ D.Fiber a' where
-  obj x y := x ⟶[f] y
-  lmap k s := k ≫ᵈ s
-  rmap k s := s ≫ᵈ k
-  lmap_id := by intros; rfl
-  lmap_comp := by intros; rfl
-  rmap_id := by intros; rfl
-  rmap_comp := by intros; rfl
-  rmap_lmap _ _ _ := rfl
+/-- The profunctor `D.Fiber a' ⟶ D.Fiber a` of the morphisms over `f : a ⟶ a'`,
+`(y, x) ↦ (x ⟶[f] y)`, on which the vertical morphisms act by displayed composition. -/
+def dispProf {a a' : A} (f : a ⟶ a') : Profunctor.{u} (D.Fiber a') (D.Fiber a) where
+  obj y :=
+    { obj x := x.unop ⟶[f] y
+      map k := TypeCat.ofHom fun s => k.unop ≫ᵈ s
+      map_id _ := rfl
+      map_comp _ _ := rfl }
+  map k :=
+    { app _ := TypeCat.ofHom fun s => s ≫ᵈ k
+      naturality _ _ _ := rfl }
+  map_id _ := rfl
+  map_comp _ _ := rfl
 
-/-- The composition constraint `Profunctor.comp (dispProf D f) (dispProf D g) ⟶ dispProf D (f ≫ g)`:
-displayed composition. -/
+/-- Over an identity, `dispProf` is the identity profunctor of the fiber, on the nose. -/
+theorem dispProf_id (a : A) : dispProf D (𝟙 a) = Profunctor.id :=
+  rfl
+
+/-- The composition constraint `(dispProf D g).comp (dispProf D f) ⟶ dispProf D (f ≫ g)`:
+displayed composition, on the class of `(t, s)`. -/
 def dispMul {a a' a'' : A} (f : a ⟶ a') (g : a' ⟶ a'') :
-    Profunctor.Hom (Profunctor.comp (dispProf D f) (dispProf D g)) (dispProf D (f ≫ g)) where
-  app _ _ := Profunctor.CompObj.lift (fun _ s t => s ≫ᵈ t) (fun _ _ _ => rfl)
-  app_lmap := by intros; rename_i x; induction x using Profunctor.CompObj.ind; rfl
-  app_rmap := by intros; rename_i x; induction x using Profunctor.CompObj.ind; rfl
+    (dispProf D g).comp (dispProf D f) ⟶ dispProf D (f ≫ g) where
+  app _ :=
+    { app _ := TypeCat.ofHom (Quot.lift (fun t => t.2.2 ≫ᵈ t.2.1) (by
+        rintro _ _ ⟨_, _, _⟩; rfl))
+      naturality _ _ _ := by
+        ext t
+        induction t using Quot.ind
+        rfl }
+  naturality _ _ _ := by
+    ext _ t
+    induction t using Quot.ind
+    rfl
 
 /-- **The straightening of `D`**: the lax normal functor of its fibres. -/
 def straightenObj : LaxNormal A where
-  obj a := ProfCat.of (D.Fiber a.as)
-  map f := dispProf D f.as
-  map₂ η := eqToHom (congrArg (fun k => dispProf D k.as) (LocallyDiscrete.eq_of_hom η))
+  obj a := ProfCat.of (D.Fiber a.as.unop)
+  map f := dispProf D f.as.unop
+  map₂ η := eqToHom (congrArg (fun k => dispProf D k.as.unop) (LocallyDiscrete.eq_of_hom η))
   map₂_id _ := rfl
   map₂_comp η θ := by
     obtain rfl := LocallyDiscrete.eq_of_hom η
     obtain rfl := LocallyDiscrete.eq_of_hom θ
     rfl
   mapId _ := 𝟙 _
-  mapComp f g := dispMul D f.as g.as
+  mapComp f g := dispMul D g.as.unop f.as.unop
   mapComp_naturality_left η g := by
     obtain rfl := LocallyDiscrete.eq_of_hom η
-    refine Profunctor.hom_ext fun _ _ x => ?_
-    induction x using Profunctor.CompObj.ind
+    ext _ _ t
+    induction t using Quot.ind
     rfl
   mapComp_naturality_right f _ _ η := by
     obtain rfl := LocallyDiscrete.eq_of_hom η
-    refine Profunctor.hom_ext fun _ _ x => ?_
-    induction x using Profunctor.CompObj.ind
+    ext _ _ t
+    induction t using Quot.ind
     rfl
   map₂_associator f g h := by
-    refine Profunctor.hom_ext fun _ _ x => ?_
-    induction x using Profunctor.CompObj.ind with
-    | h _ x _ => induction x using Profunctor.CompObj.ind; rfl
-  map₂_leftUnitor f := Profunctor.hom_ext fun _ _ _ => rfl
-  map₂_rightUnitor f := Profunctor.hom_ext fun _ _ _ => rfl
+    ext _ _ t
+    induction t using Quot.ind with
+    | mk t => obtain ⟨_, t, _⟩ := t; induction t using Quot.ind; rfl
+  map₂_leftUnitor f := by
+    apply NatTrans.ext; funext; apply NatTrans.ext; funext; ext
+    rfl
+  map₂_rightUnitor f := by
+    apply NatTrans.ext; funext; apply NatTrans.ext; funext; ext
+    rfl
   map_id _ := rfl
   mapId_eq_eqToHom _ := rfl
 
