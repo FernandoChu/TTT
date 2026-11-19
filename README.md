@@ -54,12 +54,15 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   with their chosen fillers, functorial in coalgebras and algebras; in `Comma/`, the comma
   factorization `f = Lf ≫ Rf` is an AWFS whose 2-monad `R` is lax idempotent, with `R`-algebras
   the split reflections, and whose 2-comonad `L` is colax idempotent, with `L`-coalgebras the
-  left adjoint right inverses; it is an AWFS on `Cat`, through comma categories).
+  left adjoint right inverses; it is an AWFS on `Cat`, through comma categories; in `DualComma/`,
+  its dual through the comma objects `B/f`).
 - `DoubleCategory/`: pseudo double categories, and the horizontal bicategory of globular squares.
 - `Displayed/`: categories displayed over a category, in six folders: `Displayed/` (displayed
   categories in general), `Opfibration/` (including the unstraightening of functors `A ⥤ Cat`, and
-  the equivalence between split opfibration structures and algebras of the comma AWFS on `Cat`),
-  `Fibration/` (including the codomain fibration), `Straightening/`
+  the equivalence between split opfibration structures and algebras of the comma AWFS on `Cat`, and
+  the 2-category of split opfibrations over `A`, with comma objects),
+  `Fibration/` (including the codomain fibration, and split fibrations as the algebras of the dual
+  comma AWFS on `Cat`), `Straightening/`
   (straightening–unstraightening for displayed categories, an isomorphism
   `IProf ≅ DisplayedCat` over `Cat`), `CodCatEquiv/` (the equivalence
   `DisplayedCat ≃ cod Cat` over `Cat`, taking total categories), and `Discrete/` (discrete
@@ -92,7 +95,18 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
 - `DoubleDisplayed/`: categories doubly displayed over a displayed category, their functors,
   equivalences and fibrations, and dependent 2-sided fibrations with their straightening: an
   equivalence between dependent profunctors over `ICatStr` and D2SFibs over `SplitOpfibStr`, over
-  the straightening–unstraightening equivalence `ICatStr ≃ SplitOpfibStr`.
+  the straightening–unstraightening equivalence `ICatStr ≃ SplitOpfibStr`, and its restriction to
+  one indexed category. Street's split two-sided fibrations are the D2SFibs over constant families,
+  and Street's equivalence between them and profunctors is that restriction, over a constant family;
+  fibred over `Cat × Cat`, it commutes with the inclusions into dependent profunctors and D2SFibs.
+  The lifts of the diagonal through the unstraightening of a profunctor form its lax end, and for
+  given pushforwards, the D2SFibs are the split fibrations in the 2-category of split opfibrations,
+  the algebras of the dual comma AWFS.
+- `Papers/`: one folder per paper. `TTT/Readme.lean` restates the numbered definitions and results
+  of *Directed type theory, with a twist*, one `recall` each, in the paper's order, those that the
+  library splits into several declarations bundled with `∧` and `×` in `TTT/Statements.lean`.
+  `TTT/HomContexts.lean` proves that the context extended by a Hom-type is the twisted arrow
+  category (Example 18), and by its twist the arrow category (Proposition 31).
 
 ## Building
 

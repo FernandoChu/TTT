@@ -45,6 +45,13 @@ structure VertEquivalence (D : Displayed.{v₂, u₂} A) (E : Displayed.{v₃, u
   /-- The counit. -/
   counitIso : inverse ⋙ᵥ functor ≅ VertFunctor.id E
 
+/-- The identity equivalence of a displayed category. -/
+def VertEquivalence.refl (D : Displayed.{v₂, u₂} A) : VertEquivalence D D where
+  functor := VertFunctor.id D
+  inverse := VertFunctor.id D
+  unitIso := Iso.refl _
+  counitIso := Iso.refl _
+
 section FullyFaithful
 
 variable {D : Displayed.{v₂, u₂} A} {E : Displayed.{v₃, u₃} A}

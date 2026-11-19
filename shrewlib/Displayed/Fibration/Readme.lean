@@ -3,6 +3,8 @@ import Displayed.Fibration.CartesianFunctor
 import Displayed.Fibration.Codomain
 import Displayed.Fibration.DisplayedCat
 import Displayed.Fibration.DualFib
+import Displayed.Fibration.RAlgebra
+import Displayed.Fibration.RAlgebraEquiv
 import Displayed.Fibration.Sigma
 import Displayed.Fibration.SplitFibLax
 import Displayed.Fibration.Straightening.Readme
@@ -10,9 +12,10 @@ import Displayed.Fibration.Straightening.Readme
 /-!
 # Fibrations
 
-The exact dual of `Opfibration/`, whose `Readme.lean` explains the design. `Opfibration/RAlgebra`
-and `Opfibration/RAlgebraEquiv` (split opfibrations as algebras of the comma AWFS on `Cat`) have no
-dual here.
+The exact dual of `Opfibration/`, whose `Readme.lean` explains the design. The duals of
+`Opfibration/RAlgebra` and `Opfibration/RAlgebraEquiv` are stated for the dual comma AWFS, which
+factors through the comma objects `B/f` (`TwoCategory/Factorization/DualComma`), and their names are
+in the namespace `Displayed.Fibration`.
 
 * `Basic`: cartesian morphisms (`IsCartesian`), displayed functors preserving them
   (`DispFunctor.PreservesCartesian`), and cloven fibrations (`Fib`), with chosen
@@ -27,6 +30,12 @@ dual here.
 * `DisplayedCat`: `DisplayedCat` is a split fibration over `Cat`, by reindexing. Taking total
   categories sends reindexings to pullbacks, in `CodCatEquiv/Fibration`.
 * `DualFib`: the dual fibration of a split fibration.
+* `RAlgebra`: split fibrations are algebras of the dual comma AWFS on `Cat`: the projection of a
+  split fibration is an `R'`-algebra, with action `(e, x, f : e ⟶ π x) ↦ pull f x`
+  (`Fibration.ralg`), the split fibration is determined by it, and cartesian functors are
+  morphisms of `R'`-algebras.
+* `RAlgebraEquiv`: conversely, every `R'`-algebra structure on the projection of `D` comes from a
+  split fibration structure on `D`, an equivalence (`Fibration.splitFibEquiv`).
 * `Sigma`: fibrations compose, and so do split fibrations.
 * `SplitFibLax`: the split fibrations and displayed functors between them, a category displayed
   over `Cat`. The reindexing of a split fibration is a split fibration, so `SplitFibLax` is a
@@ -68,3 +77,7 @@ recall Displayed.cod.isCartesianOfIsLimit {C : Type u} [Category.{v} C] {a a' : 
 
 /-- With chosen pullbacks, `cod C` is a fibration. -/
 recall Displayed.cod.fib {C : Type u} [Category.{v} C] [ChosenPullbacks C] : Fib (cod C)
+
+/-- **Split fibrations are the algebras of the dual comma AWFS on `Cat`.** -/
+recall Displayed.Fibration.splitFibEquiv {E : Cat.{u, u}} (D : Displayed.{u, u} E) :
+    SplitFib D ≃ Displayed.Fibration.RAlgStr E D

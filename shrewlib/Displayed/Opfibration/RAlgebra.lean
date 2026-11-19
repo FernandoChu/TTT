@@ -47,8 +47,8 @@ adjoint right inverse `f ⊣ r` with counit `ε` (`Arr.Lari`), where `S` is a se
 reindexing of `D` along `f` (`sectionSq`), sends `e` to `push ε_e (S (r e))` by `rfl`
 (`lift_sectionSq_obj`): the AWFS lift is the transport of `S` along the counit.
 
-This file has no dual in `Fibration/`: split fibrations are the algebras of the dual AWFS, through
-the comma objects `B/f`, which is not formalized.
+Its dual is `Fibration/RAlgebra`: split fibrations are the algebras of the dual comma AWFS, through
+the comma objects `B/f` (`TwoCategory/Factorization/DualComma`).
 -/
 
 universe u

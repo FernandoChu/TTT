@@ -1,6 +1,7 @@
 import TwoCategory.Factorization.AWFS
 import TwoCategory.Factorization.Lifting
 import TwoCategory.Factorization.Comma.Readme
+import TwoCategory.Factorization.DualComma.Readme
 
 /-!
 # AWFSs in a 2-category
@@ -18,6 +19,8 @@ import TwoCategory.Factorization.Comma.Readme
 * `Comma/`: the main example. In a 2-category with comma objects, every 1-cell factors as
   `f = Lf ≫ Rf` through `f/B`, the comma object of `f` and `𝟙 B`; this is an AWFS whose 2-monad `R`
   is lax idempotent, and `R`-algebras are split reflections.
+* `DualComma/`: its dual, through `B/f`, the comma object of `𝟙 B` and `f`, an AWFS whose
+  `R'`-algebras in `Cat` are the split fibrations.
 -/
 
 universe w v u

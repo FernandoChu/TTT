@@ -1,8 +1,15 @@
 import DoubleDisplayed.D2SFib.Basic
+import DoubleDisplayed.D2SFib.Push
 import DoubleDisplayed.D2SFib.Map
 import DoubleDisplayed.D2SFib.Category
 import DoubleDisplayed.D2SFib.D2SFibStr
 import DoubleDisplayed.D2SFib.Straightening.Readme
+import DoubleDisplayed.D2SFib.TwoSided
+import DoubleDisplayed.D2SFib.TwoSidedEquiv
+import DoubleDisplayed.D2SFib.TwoSidedFibred
+import DoubleDisplayed.D2SFib.LaxEnd
+import DoubleDisplayed.D2SFib.RAlgebra
+import DoubleDisplayed.D2SFib.RAlgebraEquiv
 
 /-!
 # Dependent 2-sided fibrations
@@ -21,6 +28,7 @@ The files are:
 
 * `Basic`: cloven (`D2SFib`), pre-split (`PreSplitD2SFib`) and split (`SplitD2SFib`) D2SFibs,
   like the (op)fibrations of `Displayed/`.
+* `Push`: the split opfibration half of a D2SFib (`SplitD2SPush`), its chosen opcartesian lifts.
 * `Map`: maps of D2SFibs over an opcartesian functor `H : B ⟶ B'` (`D2SFibMap`), which preserve
   the chosen lifts, and the reindexing of a D2SFib along `H`.
 * `Category`: the category `D2SFibCat B` of split D2SFibs, whose morphisms are the maps of
@@ -30,4 +38,75 @@ The files are:
 * `Straightening/`: the dependent profunctors over all indexed categories, doubly displayed over
   `ICatStr`, a split fibration by precomposition (`DProf`), and the equivalence between `DProf`
   and `D2SFibStr`, over the equivalence `ICatStr ≃ SplitOpfibStr`.
+* `TwoSided`: Street's split two-sided fibrations, on categories displayed over `A × B`
+  (`SplitTwoSidedFib`), are the split D2SFibs over the constant family `∫ (constCat A B)`
+  (`splitD2SFibEquiv`): the fibrewise cartesian lifts of a D2SFib are cartesian for the projection
+  to `B`, by factoring through the opcartesian lifts first. Profunctors `A × Bᵒᵖ ⥤ Cat` are the
+  dependent profunctors over `constCat A B` (`prodOpIso`), and their unstraightenings are split
+  two-sided fibrations.
+* `TwoSidedEquiv`: Street's equivalence between profunctors and split two-sided fibrations
+  (`streetEquiv`), whose functor is the two-sided Grothendieck construction: the straightening of
+  D2SFibs over `constCat A B`, through the equivalence between split two-sided fibrations and split
+  D2SFibs over `∫ (constCat A B)` (`twoSidedEquiv`), with which it forms a commutative square
+  (`streetEquiv_square`), on the nose.
+* `TwoSidedFibred`: the same, fibred over `Cat × Cat`: the profunctors (`Prof`) and the split
+  two-sided fibrations with the maps over `F × G` (`TwoSidedFibStr`) are equivalent over
+  `Cat × Cat` (`streetEquivFibred`), and the equivalence commutes with the inclusions into `DProf`
+  and the D2SFibs over `ICat` (`streetFunctor_comp_twoSidedIncl`).
+* `LaxEnd`: for a profunctor `P : A ⋉ Aᵒᵖ ⥤ Cat`, the lifts of the diagonal through the
+  unstraightening of `P` form its lax end, an isomorphism of categories (`liftsIsoLaxEnd`); when
+  `P` has discrete values, its lax end is its end, and for `Hom_K(F-, G-)` the natural
+  transformations `F ⟶ G` (`liftsHomEquiv`).
+* `RAlgebra`: D2SFibs are split fibrations in the 2-category `SplitOpfibStr₂ A` of split
+  opfibrations over `A`: the total of a split D2SFib is a split opfibration over `A`, and its
+  projection to `B` is an algebra of the 2-monad of the dual comma AWFS (`ralg`), whose action
+  `(b, ⟨b', x⟩, β) ↦ ⟨b, pull β x⟩` determines the chosen pullbacks and cartesian lifts.
+* `RAlgebraEquiv`: conversely, for given pushforwards, the split D2SFib structures are the
+  algebras on the projection (`splitD2SFibEquivRAlg`), by restricting an algebra to the fibres of
+  `B`, where it is a split fibration (`Displayed.Fibration.splitFibEquiv`).
 -/
+
+universe v₁ u₁ v₂ u₂ v₃ u₃ u
+
+open CategoryTheory Displayed
+
+open scoped Displayed.Opfibration.Straightening
+
+/-! ## Main results -/
+
+/-- **Street's split two-sided fibrations are the split D2SFibs over constant families.** -/
+recall DoubleDisplayed.splitD2SFibEquiv {A : Type u₁} [Category.{v₁} A] {B : Type u₂}
+    [Category.{v₂} B] (E : Displayed.{v₃, u₃} (A × B)) :
+    DoubleDisplayed.SplitTwoSidedFib E ≃ DoubleDisplayed.SplitD2SFib (DoubleDisplayed.ofProd E)
+
+/-- **The lifts of the diagonal through the unstraightening of a profunctor are its lax end.** -/
+recall DoubleDisplayed.D2SFib.Straightening.liftsIsoLaxEnd {A : Type u₁} [Category.{v₁} A]
+    (P : (∫ (DoubleDisplayed.constCat A A ⋙ opFunctor')).Total ⥤ Cat.{v₂, u₂}) :
+    Cat.of (DoubleDisplayed.D2SFib.Straightening.liftDisp P).Section ≅
+      Cat.of (DoubleDisplayed.D2SFib.Straightening.LaxEnd P)
+
+/-- **D2SFibs are split fibrations in the 2-category of split opfibrations**: algebras of the dual
+comma AWFS on it. -/
+recall DoubleDisplayed.D2SFib.ralg {A : Type u₁} [Category.{v₁} A] {B : SplitOpfibStr₂.{u} A}
+    (C : DoubleDisplayed.{u, u} B.D) [DoubleDisplayed.SplitD2SFib C] :
+    TwoCategory.DualComma.RAlg (SplitOpfibStr₂.{u} A)
+
+/-- **Street's equivalence between profunctors and split two-sided fibrations.** -/
+recall DoubleDisplayed.streetEquiv (A : Type u₁) [Category.{v₁} A] (B : Type u₂)
+    [Category.{v₂} B] :
+    (A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) ≌ DoubleDisplayed.TwoSidedFibCat.{v₃, u₃} A B
+
+/-- **D2SFibs are the fibrations in the 2-category of split opfibrations**: for given
+pushforwards, the split D2SFib structures are the algebras of the dual comma AWFS on the
+projection. -/
+recall DoubleDisplayed.D2SFib.splitD2SFibEquivRAlg {A : Type u₁} [Category.{v₁} A]
+    {B : SplitOpfibStr₂.{u} A} (C : DoubleDisplayed.{u, u} B.D)
+    [p : DoubleDisplayed.SplitD2SPush C] :
+    {s : DoubleDisplayed.SplitD2SFib C //
+        @DoubleDisplayed.SplitD2SFib.toSplitD2SPush _ _ _ _ C s = p} ≃
+      DoubleDisplayed.D2SFib.RAlgStr₂ C
+
+/-- **Street's equivalence, fibred over `Cat × Cat`.** -/
+recall DoubleDisplayed.streetEquivFibred :
+    Displayed.VertEquivalence DoubleDisplayed.Prof.{v₃, u₃, v₂, u₂, v₁, u₁}
+      DoubleDisplayed.TwoSidedFibStr.{v₃, u₃, v₂, u₂, v₁, u₁}

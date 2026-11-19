@@ -6,6 +6,7 @@ import Displayed.Opfibration.SplitOpfibLax
 import Displayed.Opfibration.SplitOpfibStr
 import Displayed.Opfibration.RAlgebra
 import Displayed.Opfibration.RAlgebraEquiv
+import Displayed.Opfibration.TwoCategory
 import Displayed.Opfibration.Straightening.Readme
 
 /-!
@@ -31,8 +32,14 @@ import Displayed.Opfibration.Straightening.Readme
 * `RAlgebraEquiv`: conversely, every `R`-algebra structure on the projection of `D` comes from a
   split opfibration structure on `D`, an equivalence (`splitOpfibEquiv`).
 
-`Fibration/` is the exact dual, except for `RAlgebra` and `RAlgebraEquiv`, whose dual (split
-fibrations as algebras of the AWFS through the comma objects `B/f`) is not formalized.
+* `TwoCategory`: the 2-category `SplitOpfibStr₂ A` of split opfibrations over `A`, opcartesian
+  functors over `𝟭 A` and vertical natural transformations, whose laws hold by `rfl`. It has comma
+  objects, computed fibrewise, with the universal property by `rfl` (`SplitOpfibStr₂.hasCommas`), so
+  the comma AWFS and its dual apply to it. A vertical transformation between opcartesian functors
+  commutes with the pushforwards, as a rule (`VertNatTrans.app_push`).
+
+`Fibration/` is the exact dual. The duals of `RAlgebra` and `RAlgebraEquiv` are stated for the
+dual comma AWFS, through the comma objects `B/f`.
 -/
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
@@ -70,3 +77,7 @@ opfibration over `A`. -/
 recall Displayed.sigmaSplitOpfib {A : Type u₁} [Category.{v₁} A] {D : Displayed.{v₂, u₂} A}
     {E : Displayed.{v₃, u₃} D.Total} [SplitOpfib D] [SplitOpfib E] :
     SplitOpfib (D.sigmaDisp E)
+
+/-- **The split opfibrations over `A` form a 2-category with comma objects.** -/
+recall Displayed.SplitOpfibStr₂.hasCommas {A : Type u₁} [Category.{v₁} A] :
+    TwoCategory.HasCommas (SplitOpfibStr₂.{u₂} A)
