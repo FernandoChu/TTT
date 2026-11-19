@@ -1,4 +1,4 @@
-import TwoCategory.Factorization.Comma.AWFS
+import TwoCategory.Factorization.SplitOpfib.AWFS
 import TwoCategory.Constructions.Slice
 import TwoCategory.Monad.LaxIdempotent
 
@@ -6,7 +6,7 @@ import TwoCategory.Monad.LaxIdempotent
 # `R` is lax idempotent; `R`-algebras are split reflections of `Lf` over the codomain
 
 Let `f : A ⟶ B` be a 1-cell of a 2-category with comma objects, factored as `f = Lf ≫ Rf` through
-`f/B` (`TwoCategory.Factorization.Comma.Basic`).
+`f/B` (`TwoCategory.Factorization.SplitOpfib.Basic`).
 
 ## `R` is lax idempotent
 

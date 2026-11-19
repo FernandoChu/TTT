@@ -105,11 +105,11 @@ def compFun : Comma (𝟭 E) (Comma.fst (𝟭 E) D.π) ⥤ Comma (𝟭 E) D.π w
     rw [← Category.assoc, h₂, Category.assoc, h₁, Category.assoc]⟩
 
 /-- `L' π` of the dual comma factorization is `lFun`. -/
-theorem lMap_toFunctor : (DualComma.lMap D.πArr).toFunctor = lFun D := by
+theorem lMap_toFunctor : (SplitFib.lMap D.πArr).toFunctor = lFun D := by
   kernel_rfl'
 
 /-- The multiplication of `R'` at `π` is `compFun`. -/
-theorem compMap_toFunctor : (DualComma.compMap D.πArr).toFunctor = compFun D := by
+theorem compMap_toFunctor : (SplitFib.compMap D.πArr).toFunctor = compFun D := by
   kernel_rfl'
 
 variable (D) in
@@ -132,7 +132,7 @@ theorem act_right : a.act.right = 𝟙 E := by
   kernel_exact congrArg Arr.Hom.right a.unit
 
 /-- An action is a retraction of `L' π`, by the unit law. -/
-theorem lMap_comp_act_left : DualComma.lMap D.πArr ≫ a.act.left = 𝟙 _ := by
+theorem lMap_comp_act_left : SplitFib.lMap D.πArr ≫ a.act.left = 𝟙 _ := by
   kernel_exact congrArg Arr.Hom.left a.unit
 
 /-- The action, as a functor `E/π ⥤ D.Total`. -/
@@ -143,17 +143,17 @@ def L : Comma (𝟭 E) D.π ⥤ D.Total :=
 theorem L_fst : a.L ⋙ D.π = Comma.fst (𝟭 E) D.π :=
   ((Cat.Hom.comp_toFunctor a.act.left D.πArr.hom).symm.trans
     (congrArg Cat.Hom.toFunctor a.act.w)).trans ((Cat.Hom.comp_toFunctor _ _).trans
-      (congrArg ((DualComma.rMonad.T.obj D.πArr).hom.toFunctor ⋙ ·)
+      (congrArg ((SplitFib.rMonad.T.obj D.πArr).hom.toFunctor ⋙ ·)
         (congrArg Cat.Hom.toFunctor a.act_right)))
 
 /-- The action is a retraction of `L' π`, as functors. -/
 theorem L_unit : lFun D ⋙ a.L = 𝟭 D.Total :=
   (congrArg (· ⋙ a.L) lMap_toFunctor.symm).trans
-    ((Cat.Hom.comp_toFunctor (DualComma.lMap D.πArr) a.act.left).symm.trans
+    ((Cat.Hom.comp_toFunctor (SplitFib.lMap D.πArr) a.act.left).symm.trans
       (congrArg Cat.Hom.toFunctor a.lMap_comp_act_left))
 
 /-- The action, with its codomain component replaced by the identity, which it is. -/
-def nAct : DualComma.rMonad.T.obj D.πArr ⟶ D.πArr :=
+def nAct : SplitFib.rMonad.T.obj D.πArr ⟶ D.πArr :=
   ⟨a.act.left, 𝟙 E, by rw [← a.act_right]⟩
 
 /-- An action is its normalization. -/
@@ -163,12 +163,12 @@ theorem act_eq : a.act = a.nAct :=
 /-- **`R'` applied to an action is `actComma`**, by the universal property of `E/π`: their
 composites with the legs agree by `rfl`, and their 2-cells, `g` and `g ≫ eqToHom _` at
 `(e, c, g)`, up to the transport along `(L c).1 = c.left`. -/
-theorem commaMap_nAct : DualComma.commaMap a.nAct = (actComma a.L a.L_fst).toCatHom := by
-  have hl : DualComma.commaMap a.nAct ≫ (HasCommas.commaCone (𝟙 D.πArr.cod) D.πArr.hom).left =
+theorem commaMap_nAct : SplitFib.commaMap a.nAct = (actComma a.L a.L_fst).toCatHom := by
+  have hl : SplitFib.commaMap a.nAct ≫ (HasCommas.commaCone (𝟙 D.πArr.cod) D.πArr.hom).left =
       (actComma a.L a.L_fst).toCatHom ≫
         (HasCommas.commaCone (𝟙 D.πArr.cod) D.πArr.hom).left := by
     kernel_rfl'
-  have hr : DualComma.commaMap a.nAct ≫ (HasCommas.commaCone (𝟙 D.πArr.cod) D.πArr.hom).right =
+  have hr : SplitFib.commaMap a.nAct ≫ (HasCommas.commaCone (𝟙 D.πArr.cod) D.πArr.hom).right =
       (actComma a.L a.L_fst).toCatHom ≫
         (HasCommas.commaCone (𝟙 D.πArr.cod) D.πArr.hom).right := by
     kernel_rfl'
@@ -179,7 +179,7 @@ theorem commaMap_nAct : DualComma.commaMap a.nAct = (actComma a.L a.L_fst).toCat
 
 /-- The associativity law of an action, with `R' act` computed by `actComma`. -/
 theorem L_assoc : compFun D ⋙ a.L = actComma a.L a.L_fst ⋙ a.L := by
-  have h : DualComma.compMap D.πArr ≫ a.act.left = DualComma.commaMap a.nAct ≫ a.act.left := by
+  have h : SplitFib.compMap D.πArr ≫ a.act.left = SplitFib.commaMap a.nAct ≫ a.act.left := by
     have e := a.assoc
     rw [a.act_eq] at e
     kernel_exact congrArg Arr.Hom.left e

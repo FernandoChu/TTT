@@ -1,12 +1,12 @@
 import Displayed.Fibration.CartesianFunctor
 import Displayed.Opfibration.RAlgebra
-import TwoCategory.Factorization.DualComma.Cat
+import TwoCategory.Factorization.SplitFib.Cat
 
 /-!
 # Split fibrations are algebras of the dual comma AWFS on `Cat`
 
 The dual of `Opfibration/RAlgebra`. The dual comma AWFS on `Cat.{u, u}`
-(`TwoCategory.Factorization.DualComma.Cat`) factors a functor `π : T ⥤ E` through the comma
+(`TwoCategory.Factorization.SplitFib.Cat`) factors a functor `π : T ⥤ E` through the comma
 category `E/π = Comma (𝟭 E) π` of the triples `(e, x, f : e ⟶ π x)`. An action of its 2-monad `R'`
 on `π` is a functor `E/π ⥤ T` over `E`, which pulls `x` back along `f`.
 
@@ -110,41 +110,41 @@ def actFunctor : Comma (𝟭 E) D.π ⥤ D.Total where
   map_comp := actMap_comp D
 
 /-- The action, the square `(act, 𝟙) : R' π ⟶ π` of `Arr Cat`. -/
-def actHom : DualComma.rMonad.T.obj D.πArr ⟶ D.πArr :=
+def actHom : SplitFib.rMonad.T.obj D.πArr ⟶ D.πArr :=
   ⟨(actFunctor D).toCatHom, 𝟙 E, rfl⟩
 
 /-- The unit law of the action: `pull (𝟙 _) x = x` and `clift (𝟙 _) x = 𝟙`. -/
-theorem actHom_unit : DualComma.rMonad.η D.πArr ≫ actHom D = 𝟙 D.πArr :=
+theorem actHom_unit : SplitFib.rMonad.η D.πArr ≫ actHom D = 𝟙 D.πArr :=
   Arr.Hom.ext (by kernel_rfl') (by kernel_rfl')
 
 /-- The associativity law of the action: `pull (g ≫ f) x = pull g (pull f x)`, and the
 corresponding equation of morphisms, by the uniqueness of factorizations through chosen lifts. -/
-theorem actHom_assoc : DualComma.rMonad.μ D.πArr ≫ actHom D =
-    DualComma.rMonad.T.map (actHom D) ≫ actHom D := by
+theorem actHom_assoc : SplitFib.rMonad.μ D.πArr ≫ actHom D =
+    SplitFib.rMonad.T.map (actHom D) ≫ actHom D := by
   refine Arr.Hom.ext (Cat.Hom.ext (Functor.hext (fun _ => rfl) fun X Y Ψ => ?_)) rfl
-  let Ψ₁ := (DualComma.rMonad.μ D.πArr).left.toFunctor.map Ψ
-  let Ψ₂ := (DualComma.rMonad.T.map (actHom D)).left.toFunctor.map Ψ
+  let Ψ₁ := (SplitFib.rMonad.μ D.πArr).left.toFunctor.map Ψ
+  let Ψ₂ := (SplitFib.rMonad.T.map (actHom D)).left.toFunctor.map Ψ
   change actMap D Ψ₁ ≍ actMap D Ψ₂
   refine heq_of_eq (actObj_hom_ext D rfl ((actMap_comp_clift_heq D Ψ₁).trans ?_))
   have h₁ := comp_heq_of_heq_right Ψ.right.w (D.clift X.hom (actObj D X.right).2)
     (actMap_comp_clift_heq D Ψ.right)
   have h₂ := comp_heq_of_heq_left Ψ.w (actMap_comp_clift_heq D Ψ₂)
     (D.clift Y.right.hom Y.right.right.2)
-  have k₁ : D.clift ((DualComma.rMonad.μ D.πArr).left.toFunctor.obj X).hom
-        ((DualComma.rMonad.μ D.πArr).left.toFunctor.obj X).right.snd ≫ᵈ Ψ₁.right.fiber ≍
+  have k₁ : D.clift ((SplitFib.rMonad.μ D.πArr).left.toFunctor.obj X).hom
+        ((SplitFib.rMonad.μ D.πArr).left.toFunctor.obj X).right.snd ≫ᵈ Ψ₁.right.fiber ≍
       D.clift X.hom (actObj D X.right).2 ≫ᵈ
         ((actMap D Ψ.right).fiber ≫ᵈ D.clift Y.right.hom Y.right.right.2) := by
     kernel_exact h₁.symm
   have k₂ : D.clift X.hom (actObj D X.right).2 ≫ᵈ
         ((actMap D Ψ.right).fiber ≫ᵈ D.clift Y.right.hom Y.right.right.2) ≍
-      (actMap D Ψ₂).fiber ≫ᵈ D.clift ((DualComma.rMonad.μ D.πArr).left.toFunctor.obj Y).hom
-        ((DualComma.rMonad.μ D.πArr).left.toFunctor.obj Y).right.snd := by
+      (actMap D Ψ₂).fiber ≫ᵈ D.clift ((SplitFib.rMonad.μ D.πArr).left.toFunctor.obj Y).hom
+        ((SplitFib.rMonad.μ D.πArr).left.toFunctor.obj Y).right.snd := by
     kernel_exact h₂.symm
   exact k₁.trans k₂
 
 /-- **The `R'`-algebra of a split fibration**, on the projection of its total category: the
 action sends `(e, x, f : e ⟶ π x)` to `pull f x`. -/
-def ralg : DualComma.RAlg Cat.{u, u} where
+def ralg : SplitFib.RAlg Cat.{u, u} where
   obj := D.πArr
   act := actHom D
   unit := actHom_unit D
@@ -158,13 +158,13 @@ satisfying the unit and associativity laws, that is the `R'`-algebras whose unde
 `π`. -/
 structure RAlgStr (D : Displayed.{u, u} E) where
   /-- The action. -/
-  act : DualComma.rMonad.T.obj D.πArr ⟶ D.πArr
-  unit : DualComma.rMonad.η D.πArr ≫ act = 𝟙 D.πArr
-  assoc : DualComma.rMonad.μ D.πArr ≫ act = DualComma.rMonad.T.map act ≫ act
+  act : SplitFib.rMonad.T.obj D.πArr ⟶ D.πArr
+  unit : SplitFib.rMonad.η D.πArr ≫ act = 𝟙 D.πArr
+  assoc : SplitFib.rMonad.μ D.πArr ≫ act = SplitFib.rMonad.T.map act ≫ act
 
 variable {D} in
 /-- The `R'`-algebra of an `R'`-algebra structure on the projection. -/
-def RAlgStr.toRAlg (a : RAlgStr E D) : DualComma.RAlg Cat.{u, u} :=
+def RAlgStr.toRAlg (a : RAlgStr E D) : SplitFib.RAlg Cat.{u, u} :=
   ⟨D.πArr, a.act, a.unit, a.assoc⟩
 
 omit [SplitFib D] in
@@ -234,7 +234,7 @@ def CartesianFunctor.ralgHom : ralg D ⟶ ralg D' where
   hom := CartesianFunctor.πArrHom H
   w := by
     refine Arr.Hom.ext (Cat.Hom.ext (Functor.hext (fun _ => rfl) fun c c' φ => ?_)) rfl
-    let φ' := (DualComma.rMonad.T.map (CartesianFunctor.πArrHom H)).left.toFunctor.map φ
+    let φ' := (SplitFib.rMonad.T.map (CartesianFunctor.πArrHom H)).left.toFunctor.map φ
     change H.toDispFunctor.total.map (actMap D φ) ≍ actMap D' φ'
     refine heq_of_eq (actObj_hom_ext D' (F := H.toDispFunctor.total.map (actMap D φ))
       (G := actMap D' φ') rfl ?_)

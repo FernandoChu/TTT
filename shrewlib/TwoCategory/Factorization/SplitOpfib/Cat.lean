@@ -1,5 +1,5 @@
-import TwoCategory.Factorization.Comma.Algebras
-import TwoCategory.Factorization.Comma.Coalgebras
+import TwoCategory.Factorization.SplitOpfib.Algebras
+import TwoCategory.Factorization.SplitOpfib.Coalgebras
 import TwoCategory.Factorization.Lifting
 
 /-!
@@ -7,8 +7,9 @@ import TwoCategory.Factorization.Lifting
 
 Mathlib's comma categories are comma objects in `Cat.{u, u}` (`Comma.isComma`, in
 `TwoCategory.Limits.Comma`), so `Cat.{u, u}` has chosen comma objects (`Cat.hasCommas`) and the
-comma factorization is an AWFS on it (`catAWFS`): a functor `f : A ⥤ B` factors through the comma
-category `f/B = Comma f (𝟭 B)`, whose objects are the triples `(a, b, φ : f a ⟶ b)`, as
+comma factorization is an AWFS on it (`Cat.splitOpfibAWFS`): a functor `f : A ⥤ B` factors
+through the comma category `f/B = Comma f (𝟭 B)`, whose objects are the triples
+`(a, b, φ : f a ⟶ b)`, as
 
 * `Lf : A ⥤ f/B`, `a ↦ (a, f a, 𝟙)`, and
 * `Rf : f/B ⥤ B`, `(a, b, φ) ↦ b`,
@@ -33,10 +34,11 @@ instance Cat.hasCommas : HasCommas Cat.{u, u} where
   commaCone f g := Comma.commaCone f.toFunctor g.toFunctor
   isComma f g := Comma.isComma f.toFunctor g.toFunctor
 
-/-- **The comma AWFS on `Cat`**, whose `L`-coalgebras are the LARIs (`lcoalgEquiv`) and whose
-`R`-algebras are the split opfibrations (`Displayed.Opfibration.RAlgebra`). -/
-abbrev catAWFS : AWFS Cat.{u, u} :=
-  commaAWFS Cat.{u, u}
+/-- **The AWFS of split opfibrations on `Cat`**, the comma AWFS, whose `L`-coalgebras are the
+LARIs (`lcoalgEquiv`) and whose `R`-algebras are the split opfibrations
+(`Displayed.Opfibration.RAlgebraEquiv`). -/
+abbrev Cat.splitOpfibAWFS : AWFS Cat.{u, u} :=
+  TwoCategory.splitOpfibAWFS Cat.{u, u}
 
 namespace Arr
 

@@ -1,12 +1,12 @@
-import TwoCategory.Factorization.DualComma.AWFS
-import TwoCategory.Factorization.Comma.Cat
+import TwoCategory.Factorization.SplitFib.AWFS
+import TwoCategory.Factorization.SplitOpfib.Cat
 
 /-!
 # The dual comma AWFS on `Cat`
 
-The dual of `TwoCategory.Factorization.Comma.Cat`. `Cat.{u, u}` has comma objects, Mathlib's comma
-categories (`Cat.hasCommas`), so the dual comma factorization is an AWFS on it
-(`DualComma.catAWFS`): a functor `f : A ⥤ B` factors through the comma category
+The dual of `TwoCategory.Factorization.SplitOpfib.Cat`. `Cat.{u, u}` has comma objects, Mathlib's
+comma categories (`Cat.hasCommas`), so the dual comma factorization is an AWFS on it
+(`Cat.splitFibAWFS`): a functor `f : A ⥤ B` factors through the comma category
 `B/f = Comma (𝟭 B) f`, whose objects are the triples `(b, a, β : b ⟶ f a)`, as
 
 * `L'f : A ⥤ B/f`, `a ↦ (f a, a, 𝟙)`, and
@@ -21,12 +21,14 @@ open CategoryTheory Bicategory
 
 universe u
 
-namespace CategoryTheory.TwoCategory.DualComma
+namespace CategoryTheory.TwoCategory
 
-/-- **The dual comma AWFS on `Cat`**, whose `R'`-algebras are the split fibrations
-(`Displayed.Fibration.RAlgebra`). -/
-abbrev catAWFS : AWFS Cat.{u, u} :=
-  commaAWFS Cat.{u, u}
+/-- **The AWFS of split fibrations on `Cat`**, the dual comma AWFS, whose `R'`-algebras are the
+split fibrations (`Displayed.Fibration.RAlgebraEquiv`). -/
+abbrev Cat.splitFibAWFS : AWFS Cat.{u, u} :=
+  TwoCategory.splitFibAWFS Cat.{u, u}
+
+namespace SplitFib
 
 variable (f : Arr Cat.{u, u})
 
@@ -71,4 +73,6 @@ theorem commaMap_obj_right (x : Comma (𝟭 f.cod) f.hom.toFunctor) :
     ((commaMap m).toFunctor.obj x).right = m.left.toFunctor.obj x.right :=
   rfl
 
-end CategoryTheory.TwoCategory.DualComma
+end SplitFib
+
+end CategoryTheory.TwoCategory

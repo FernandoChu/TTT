@@ -53,8 +53,8 @@ Hom-type is `homElimCtx a₀⦃σ⦄`, and the morphisms `𝐪` of the comprehen
 
 ## The proof, through the AWFS
 
-As in the paper, Hom-Elim is the chosen lift of the comma AWFS on `Cat` (`TwoCategory.catAWFS`,
-`TwoCategory.AWFS.lift`):
+As in the paper, Hom-Elim is the chosen lift of the comma AWFS on `Cat`, the AWFS of split
+opfibrations (`TwoCategory.Cat.splitOpfibAWFS`, `TwoCategory.AWFS.lift`):
 
 * `r` is a left adjoint right inverse (`homElimLari`), with right adjoint the projection
   `F : homElimCtx a₀ ⟶ Γ`, `(γ, b, f) ↦ γ` (`homElimRet`), identity unit, and counit
@@ -187,13 +187,14 @@ def homElimSq (d : Tm(Γ, D⦃homElimR a₀⦄)) : homElimRArr a₀ ⟶ (∫ D).
 chosen lift of the square `(d ≫ 𝐪(r, D), 𝟙)` of the AWFS on `Cat` from the coalgebra of the LARI
 `r` to the algebra of the split opfibration `∫ D`. -/
 def homElim (d : Tm(Γ, D⦃homElimR a₀⦄)) : Tm(homElimCtx a₀, D) where
-  sec := AWFS.lift (A := catAWFS) (homElimLari a₀).toLCoalg (∫ D).ralg (homElimSq D d)
-  sec_proj := AWFS.lift_comp_hom (A := catAWFS) (homElimLari a₀).toLCoalg (∫ D).ralg (homElimSq D d)
+  sec := AWFS.lift (A := Cat.splitOpfibAWFS) (homElimLari a₀).toLCoalg (∫ D).ralg (homElimSq D d)
+  sec_proj := AWFS.lift_comp_hom (A := Cat.splitOpfibAWFS) (homElimLari a₀).toLCoalg (∫ D).ralg
+    (homElimSq D d)
 
 /-- **Hom-computation**: `j(refl_a₀, d) ≡ d`, the upper triangle of the chosen lift. -/
 theorem homComp (d : Tm(Γ, D⦃homElimR a₀⦄)) : (homElim D d)⦃homElimR a₀⦄ = d :=
   (Tm.pull_unique (homElimR a₀) (homElim D d) d
-    (AWFS.hom_comp_lift (A := catAWFS) (homElimLari a₀).toLCoalg (∫ D).ralg
+    (AWFS.hom_comp_lift (A := Cat.splitOpfibAWFS) (homElimLari a₀).toLCoalg (∫ D).ralg
       (homElimSq D d)).symm).symm
 
 end Elim
@@ -286,8 +287,8 @@ is that of the substituted motive `D⦃σ⁺⦄` and premise `d⦃σ⦄`. -/
 theorem homElim_pull (d : Tm(Γ, D⦃homElimR a₀⦄)) :
     (homElim D d)⦃homElimCtxMap σ a₀⦄ = homElim (D⦃homElimCtxMap σ a₀⦄) d⦃σ⦄ := by
   refine (Tm.pull_unique (homElimCtxMap σ a₀) (homElim D d) _ ?_).symm
-  kernel_exact (AWFS.coalgHom_comp_lift_eq (A := catAWFS) (homElimLari a₀).toLCoalg (∫ D).ralg
-    (homElimSq D d) (homElimLariHom σ a₀).toLCoalgHom (homElimAlgHom σ D)
+  kernel_exact (AWFS.coalgHom_comp_lift_eq (A := Cat.splitOpfibAWFS) (homElimLari a₀).toLCoalg
+    (∫ D).ralg (homElimSq D d) (homElimLariHom σ a₀).toLCoalgHom (homElimAlgHom σ D)
     (homElimSq (D⦃homElimCtxMap σ a₀⦄) d⦃σ⦄) (homElimSq_pull σ D d)).symm
 
 end Pull

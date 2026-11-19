@@ -89,7 +89,7 @@ recall DoubleDisplayed.D2SFib.Straightening.liftsIsoLaxEnd {A : Type u₁} [Cate
 comma AWFS on it. -/
 recall DoubleDisplayed.D2SFib.ralg {A : Type u₁} [Category.{v₁} A] {B : SplitOpfibStr₂.{u} A}
     (C : DoubleDisplayed.{u, u} B.D) [DoubleDisplayed.SplitD2SFib C] :
-    TwoCategory.DualComma.RAlg (SplitOpfibStr₂.{u} A)
+    TwoCategory.SplitFib.RAlg (SplitOpfibStr₂.{u} A)
 
 /-- **Street's equivalence between profunctors and split two-sided fibrations.** -/
 recall DoubleDisplayed.streetEquiv (A : Type u₁) [Category.{v₁} A] (B : Type u₂)

@@ -47,7 +47,7 @@ Differences from the paper:
 
 * Remark 24 (D2SFibs are the fibrations in the 2-category of split opfibrations over `A`): a split
   fibration in a 2-category is an algebra of the dual comma AWFS, through the comma objects `B/f`
-  (`TwoCategory/Factorization/DualComma`), whose algebras in `Cat` are the split fibrations
+  (`TwoCategory/Factorization/SplitFib`), whose algebras in `Cat` are the split fibrations
   (`Displayed/Fibration/RAlgebraEquiv`). The split opfibrations over `A` form a 2-category
   `SplitOpfibStr₂ A` with comma objects, and for given pushforwards, the split D2SFib structures
   are the algebras on the projection to `B` (`DoubleDisplayed/D2SFib/RAlgebraEquiv`).

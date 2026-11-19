@@ -1,12 +1,12 @@
-import TwoCategory.Factorization.Comma.AWFS
+import TwoCategory.Factorization.SplitOpfib.AWFS
 import TwoCategory.Monad.ColaxIdempotent
 
 /-!
 # `L` is colax idempotent; `L`-coalgebras are LARIs
 
 Let `f : A ⟶ B` be a 1-cell of a 2-category with comma objects, factored as `f = Lf ≫ Rf` through
-`f/B` (`TwoCategory.Factorization.Comma.Basic`), with legs `q_f : f/B ⟶ A` and `Rf : f/B ⟶ B` and
-universal 2-cell `ν_f : q_f ≫ f ⟶ Rf`. This file is dual to `Comma/Algebras.lean`.
+`f/B` (`TwoCategory.Factorization.SplitOpfib.Basic`), with legs `q_f : f/B ⟶ A` and
+`Rf : f/B ⟶ B` and universal 2-cell `ν_f : q_f ≫ f ⟶ Rf`. This file is dual to `Algebras.lean`.
 
 ## `L` is colax idempotent
 

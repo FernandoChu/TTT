@@ -1,6 +1,6 @@
 import DoubleDisplayed.D2SFib.Push
 import Displayed.Opfibration.TwoCategory
-import TwoCategory.Factorization.DualComma.AWFS
+import TwoCategory.Factorization.SplitFib.AWFS
 import Tactic.KernelTactic
 
 /-!
@@ -8,7 +8,7 @@ import Tactic.KernelTactic
 
 The paper's remark that D2SFibs are the fibrations in the 2-category of split opfibrations over
 `A`, with the opcartesian functors as 1-cells. A split fibration in a 2-category with comma objects
-is an algebra of the 2-monad `R'` of the dual comma AWFS (`TwoCategory.Factorization.DualComma`),
+is an algebra of the 2-monad `R'` of the dual comma AWFS (`TwoCategory.Factorization.SplitFib`),
 whose algebras in `Cat` are the split fibrations (`Displayed.Fibration.splitFibEquiv`). Here the
 2-category is `SplitOpfibStr₂ A` (`Displayed/Opfibration/TwoCategory`), whose comma objects are
 computed fibrewise.
@@ -188,7 +188,7 @@ variable (C : DoubleDisplayed.{u, u} B.D) [SplitD2SFib C]
 
 /-- The objects of the comma object `B/q`: triples `(b, ⟨b', x⟩, β : b ⟶ b')`. -/
 abbrev CommaOb (a : A) :=
-  (DualComma.commaObj (qArr C)).D.Ob a
+  (SplitFib.commaObj (qArr C)).D.Ob a
 
 /-- The action on objects: `(b, ⟨b', x⟩, β) ↦ ⟨b, pull β x⟩`. -/
 def actObj {a : A} (c : CommaOb C a) : C.total.Ob a :=
@@ -233,7 +233,7 @@ theorem actMap_comp {a a' a'' : A} {α : a ⟶ a'} {α' : a' ⟶ a''} {c : Comma
 
 /-- **The action `act : B/q ⟶ C.total`**, a 1-cell of `SplitOpfibStr₂ A`: it preserves the chosen
 lifts, on objects by the interchange rule `push_pull`, and on lifts by `pushLift_pullLift`. -/
-def act : DualComma.commaObj (qArr C) ⟶ totalObj C where
+def act : SplitFib.commaObj (qArr C) ⟶ totalObj C where
   toPre :=
     { obj c := actObj C c
       map φ := actMap C φ
@@ -243,20 +243,20 @@ def act : DualComma.commaObj (qArr C) ⟶ totalObj C where
     (heq_of_eq (SplitD2SFib.pushLift_pullLift (C := C) α c.hom c.right.2)))
 
 /-- The action, the square `(act, 𝟙) : R' q ⟶ q` of `Arr (SplitOpfibStr₂ A)`. -/
-def actHom : DualComma.rMonad.T.obj (qArr C) ⟶ qArr C :=
+def actHom : SplitFib.rMonad.T.obj (qArr C) ⟶ qArr C :=
   ⟨act C, 𝟙 B, rfl⟩
 
 /-- The unit law of the action: `pull (𝟙 b) x = x` and `pullLift (𝟙 b) x = 𝟙`. -/
-theorem actHom_unit : DualComma.rMonad.η (qArr C) ≫ actHom C = 𝟙 (qArr C) := by
+theorem actHom_unit : SplitFib.rMonad.η (qArr C) ≫ actHom C = 𝟙 (qArr C) := by
   refine Arr.Hom.ext (OpcartesianFunctor.ext (DispFunctor.ext (fun _ => rfl) fun φ => ?_)) rfl
   exact heq_of_eq (actObj_hom_ext C rfl
-    (by kernel_exact actMap_comp_pullLift C ((DualComma.lMap (qArr C)).toPre.map φ)))
+    (by kernel_exact actMap_comp_pullLift C ((SplitFib.lMap (qArr C)).toPre.map φ)))
 
 /-- The associativity law of the action on morphisms, on explicit components: for a morphism `Ψ`
 of `B/R'q`, the action at `μ Ψ` is the action at `R' act Ψ`. -/
 theorem actMap_assoc {a a' : A} {α : a ⟶ a'}
-    {X : SplitOpfibStr₂.CommaOb (𝟙 B) (DualComma.cone (qArr C)).left a}
-    {Y : SplitOpfibStr₂.CommaOb (𝟙 B) (DualComma.cone (qArr C)).left a'}
+    {X : SplitOpfibStr₂.CommaOb (𝟙 B) (SplitFib.cone (qArr C)).left a}
+    {Y : SplitOpfibStr₂.CommaOb (𝟙 B) (SplitFib.cone (qArr C)).left a'}
     (Ψ : SplitOpfibStr₂.CommaHom α X Y) :
     actMap C (c := ⟨X.left, X.right.right, X.hom ≫ᵈ X.right.hom⟩)
         (c' := ⟨Y.left, Y.right.right, Y.hom ≫ᵈ Y.right.hom⟩)
@@ -275,8 +275,8 @@ theorem actMap_assoc {a a' : A} {α : a ⟶ a'}
 
 /-- The associativity law of the action: `pull (γ ≫ β) x = pull γ (pull β x)`, and the
 corresponding equation of morphisms, by the uniqueness of factorizations. -/
-theorem actHom_assoc : DualComma.rMonad.μ (qArr C) ≫ actHom C =
-    DualComma.rMonad.T.map (actHom C) ≫ actHom C := by
+theorem actHom_assoc : SplitFib.rMonad.μ (qArr C) ≫ actHom C =
+    SplitFib.rMonad.T.map (actHom C) ≫ actHom C := by
   refine Arr.Hom.ext (OpcartesianFunctor.ext (DispFunctor.ext (fun _ => by kernel_rfl')
     fun Ψ => ?_)) rfl
   kernel_exact heq_of_eq (actMap_assoc C Ψ)
@@ -284,7 +284,7 @@ theorem actHom_assoc : DualComma.rMonad.μ (qArr C) ≫ actHom C =
 /-- **A split D2SFib is a split fibration in the 2-category of split opfibrations over `A`**: the
 projection `q : C.total ⟶ B` is an algebra of the 2-monad `R'` of the dual comma AWFS on
 `SplitOpfibStr₂ A`, with action `(b, ⟨b', x⟩, β) ↦ ⟨b, pull β x⟩`. -/
-def ralg : DualComma.RAlg (SplitOpfibStr₂.{u} A) where
+def ralg : SplitFib.RAlg (SplitOpfibStr₂.{u} A) where
   obj := qArr C
   act := actHom C
   unit := actHom_unit C
@@ -302,7 +302,7 @@ theorem pull_eq_act {a : A} {b b' : B.D.Ob a} (β : b ⟶[𝟙 a] b') (x : C.Ob 
 
 /-- The morphism `(β, 𝟙) : (b, ⟨b', x⟩, β) ⟶ (b', ⟨b', x⟩, 𝟙)` of `B/q`, over `𝟙 a`. -/
 def counitHom {a : A} {b b' : B.D.Ob a} (β : b ⟶[𝟙 a] b') (x : C.Ob b') :
-    (DualComma.commaObj (qArr C)).D.Hom (𝟙 a) (⟨b, ⟨b', x⟩, β⟩ : CommaOb C a)
+    (SplitFib.commaObj (qArr C)).D.Hom (𝟙 a) (⟨b, ⟨b', x⟩, β⟩ : CommaOb C a)
       (⟨b', ⟨b', x⟩, 𝟙ᵈ b'⟩ : CommaOb C a) :=
   ⟨β, 𝟙ᵈ _, rfl⟩
 

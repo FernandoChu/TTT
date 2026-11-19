@@ -1,7 +1,7 @@
 import TwoCategory.Factorization.AWFS
 import TwoCategory.Factorization.Lifting
-import TwoCategory.Factorization.Comma.Readme
-import TwoCategory.Factorization.DualComma.Readme
+import TwoCategory.Factorization.SplitOpfib.Readme
+import TwoCategory.Factorization.SplitFib.Readme
 
 /-!
 # AWFSs in a 2-category
@@ -16,10 +16,11 @@ import TwoCategory.Factorization.DualComma.Readme
   components of the coaction `(𝟙, s)` and of the action `(p, 𝟙)` with the middle map of the
   factorization of `m`. Both triangles commute, and the fillers are functorial in morphisms of
   coalgebras and of algebras.
-* `Comma/`: the main example. In a 2-category with comma objects, every 1-cell factors as
-  `f = Lf ≫ Rf` through `f/B`, the comma object of `f` and `𝟙 B`; this is an AWFS whose 2-monad `R`
-  is lax idempotent, and `R`-algebras are split reflections.
-* `DualComma/`: its dual, through `B/f`, the comma object of `𝟙 B` and `f`, an AWFS whose
+* `SplitOpfib/`: the main example, the AWFS of split opfibrations. In a 2-category with comma
+  objects, every 1-cell factors as `f = Lf ≫ Rf` through `f/B`, the comma object of `f` and `𝟙 B`;
+  this is an AWFS whose 2-monad `R` is lax idempotent, and `R`-algebras are split reflections, the
+  split opfibrations in `Cat`.
+* `SplitFib/`: its dual, through `B/f`, the comma object of `𝟙 B` and `f`, an AWFS whose
   `R'`-algebras in `Cat` are the split fibrations.
 -/
 
@@ -29,9 +30,9 @@ open CategoryTheory TwoCategory
 
 /-! ## Main results -/
 
-/-- The comma factorization is an AWFS. -/
+/-- The comma factorization is an AWFS, the AWFS of split opfibrations. -/
 example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] : AWFS B :=
-  commaAWFS B
+  splitOpfibAWFS B
 
 section Lifting
 

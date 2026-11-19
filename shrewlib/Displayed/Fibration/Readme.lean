@@ -14,7 +14,7 @@ import Displayed.Fibration.Straightening.Readme
 
 The exact dual of `Opfibration/`, whose `Readme.lean` explains the design. The duals of
 `Opfibration/RAlgebra` and `Opfibration/RAlgebraEquiv` are stated for the dual comma AWFS, which
-factors through the comma objects `B/f` (`TwoCategory/Factorization/DualComma`), and their names are
+factors through the comma objects `B/f` (`TwoCategory/Factorization/SplitFib`), and their names are
 in the namespace `Displayed.Fibration`.
 
 * `Basic`: cartesian morphisms (`IsCartesian`), displayed functors preserving them

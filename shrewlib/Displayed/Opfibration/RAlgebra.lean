@@ -1,11 +1,11 @@
 import Displayed.Opfibration.OpcartesianFunctor
 import Displayed.Displayed.Section
-import TwoCategory.Factorization.Comma.Cat
+import TwoCategory.Factorization.SplitOpfib.Cat
 
 /-!
 # Split opfibrations are algebras of the comma AWFS on `Cat`
 
-The comma AWFS on `Cat.{u, u}` (`TwoCategory.Factorization.Comma.Cat`) factors a functor
+The comma AWFS on `Cat.{u, u}` (`TwoCategory.Factorization.SplitOpfib.Cat`) factors a functor
 `π : T ⥤ E` through the comma category `π/E = Comma π (𝟭 E)` of the triples `(x, e, f : π x ⟶ e)`.
 An action of its 2-monad `R` on `π` is a functor `π/E ⥤ T` over `E`, which pushes `x` forward
 along `f`.
@@ -48,7 +48,7 @@ reindexing of `D` along `f` (`sectionSq`), sends `e` to `push ε_e (S (r e))` by
 (`lift_sectionSq_obj`): the AWFS lift is the transport of `S` along the counit.
 
 Its dual is `Fibration/RAlgebra`: split fibrations are the algebras of the dual comma AWFS, through
-the comma objects `B/f` (`TwoCategory/Factorization/DualComma`).
+the comma objects `B/f` (`TwoCategory/Factorization/SplitFib`).
 -/
 
 universe u
@@ -340,7 +340,7 @@ def sectionSq : f ⟶ D.πArr :=
 /-- **The chosen lift against a LARI is the transport along its counit**: the chosen lift of the
 square `(S, 𝟙)` sends `e` to `push ε_e (S (r e))`, by `rfl`. -/
 theorem lift_sectionSq_obj (e : f.cod) :
-    (AWFS.lift (A := catAWFS) l.toLCoalg D.ralg (D.sectionSq S)).toFunctor.obj e =
+    (AWFS.lift (A := Cat.splitOpfibAWFS) l.toLCoalg D.ralg (D.sectionSq S)).toFunctor.obj e =
       ⟨e, D.push (l.counit.toNatTrans.app e) (S.obj (l.toRetraction.r.toFunctor.obj e))⟩ :=
   rfl
 

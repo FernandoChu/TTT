@@ -26,7 +26,7 @@ Strict bicategories, whose laws are rules and hold by `rfl`. Each folder has a `
   left adjoints of the units, colax idempotent 2-comonads, whose strict coalgebras are right
   adjoints of the counits, and distributive laws of a 2-comonad over a 2-monad.
 * `Factorization/`: AWFSs, with their chosen diagonal fillers, functorial in coalgebras and
-  algebras, and in `Comma/` the comma factorization `f = Lf ≫ Rf` through `f/B`, an AWFS whose
+  algebras, and in `SplitOpfib/` the comma factorization `f = Lf ≫ Rf` through `f/B`, an AWFS whose
   2-monad `R` is lax idempotent and whose 2-comonad `L` is colax idempotent, with coalgebras the
   left adjoint right inverses; on `Cat`, through comma categories.
 -/

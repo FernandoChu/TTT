@@ -5,8 +5,8 @@ import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 /-!
 # The dual comma factorization in a 2-category
 
-The dual of `TwoCategory.Factorization.Comma.Basic`, through the comma objects `B/f` rather than
-`f/B`. In a 2-category `B` with comma objects, every 1-cell `f : A ⟶ B` factors as
+The dual of `TwoCategory.Factorization.SplitOpfib.Basic`, through the comma objects `B/f` rather
+than `f/B`. In a 2-category `B` with comma objects, every 1-cell `f : A ⟶ B` factors as
 `f = L'f ≫ R'f : A ⟶ B/f ⟶ B`, through the comma object `B/f` of `𝟙 B` and `f`, with legs
 `R'f : B/f ⟶ B` and `q'_f : B/f ⟶ A` and universal 2-cell `ν'_f : R'f ⟶ q'_f ≫ f`:
 ```
@@ -35,14 +35,15 @@ strictly functorial and preserve whiskerings, which are rules. So `L'` and `R'` 
 * `R'` sends `f` to `R'f`, `m` to the square `(commaMap m, m.right)` and `α` to
   `(commaMap₂ α, α.right)`.
 
-The names are those of `Comma.Basic`, in the namespace `DualComma`.
+The names are those of `SplitOpfib.Basic`, in the namespace `SplitFib`, except for the AWFS
+(`splitFibAWFS`).
 -/
 
 open CategoryTheory Bicategory
 
 universe w v u
 
-namespace CategoryTheory.TwoCategory.DualComma
+namespace CategoryTheory.TwoCategory.SplitFib
 
 variable {B : Type u} [TwoCategory.{w, v} B] [HasCommas B]
 
@@ -183,4 +184,4 @@ end
 theorem L_obj_hom_comp_R_obj_hom (f : Arr B) : (L.obj f).hom ≫ (R.obj f).hom = f.hom :=
   rfl
 
-end CategoryTheory.TwoCategory.DualComma
+end CategoryTheory.TwoCategory.SplitFib

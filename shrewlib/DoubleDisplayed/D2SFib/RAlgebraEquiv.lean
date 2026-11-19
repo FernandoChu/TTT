@@ -11,7 +11,7 @@ displayed over a split opfibration `B` over `A`, with a split opfibration half (
 its total is a split opfibration over `A` and the projection `q : C.total ⟶ B` is a 1-cell of
 `SplitOpfibStr₂ A`. Then **the split D2SFib structures on `C` with these pushforwards are the
 `R'`-algebra structures on `q`** (`splitD2SFibEquivRAlg`), for the dual comma AWFS
-(`TwoCategory/Factorization/DualComma`).
+(`TwoCategory/Factorization/SplitFib`).
 
 ## From an algebra to a D2SFib
 
@@ -106,15 +106,15 @@ def totalFrom (a : A) : (fiberDisp C a).Total ⥤ (totalObj C).D.Fiber a where
 /-- The comma category of the projection of `fiberDisp C a` is the fibre of the comma object
 `B/q`: the same objects, and morphisms with the same components. -/
 def commaTo (a : A) :
-    ↑(DualComma.commaObj (fiberDisp C a).πArr) ⥤ (DualComma.commaObj (qArr C)).D.Fiber a where
+    ↑(SplitFib.commaObj (fiberDisp C a).πArr) ⥤ (SplitFib.commaObj (qArr C)).D.Fiber a where
   obj c := ⟨c.left, (totalFrom C a).obj c.right, c.hom⟩
   map φ := ⟨φ.left, (totalFrom C a).map φ.right, φ.w⟩
 
 /-- The comma category of the projection of the comma category of `fiberDisp C a` is the fibre of
 the comma object `B/R'q`. -/
 def comma₂To (a : A) :
-    ↑(DualComma.commaObj (DualComma.rMonad.T.obj (fiberDisp C a).πArr)) ⥤
-      (DualComma.commaObj (DualComma.rMonad.T.obj (qArr C))).D.Fiber a where
+    ↑(SplitFib.commaObj (SplitFib.rMonad.T.obj (fiberDisp C a).πArr)) ⥤
+      (SplitFib.commaObj (SplitFib.rMonad.T.obj (qArr C))).D.Fiber a where
   obj X := ⟨X.left, (commaTo C a).obj X.right, X.hom⟩
   map Ψ := ⟨Ψ.left, (commaTo C a).map Ψ.right, Ψ.w⟩
 
@@ -122,18 +122,18 @@ def comma₂To (a : A) :
 the projection of `fiberDisp C a`, through `commaTo` and `comma₂To`. -/
 
 theorem lMap_commaTo (a : A) :
-    DualComma.lMap (fiberDisp C a).πArr ≫ (commaTo C a).toCatHom =
-      (totalFrom C a).toCatHom ≫ fib (DualComma.lMap (qArr C)) a := by
+    SplitFib.lMap (fiberDisp C a).πArr ≫ (commaTo C a).toCatHom =
+      (totalFrom C a).toCatHom ≫ fib (SplitFib.lMap (qArr C)) a := by
   kernel_rfl'
 
 theorem compMap_commaTo (a : A) :
-    DualComma.compMap (fiberDisp C a).πArr ≫ (commaTo C a).toCatHom =
-      (comma₂To C a).toCatHom ≫ fib (DualComma.compMap (qArr C)) a := by
+    SplitFib.compMap (fiberDisp C a).πArr ≫ (commaTo C a).toCatHom =
+      (comma₂To C a).toCatHom ≫ fib (SplitFib.compMap (qArr C)) a := by
   kernel_rfl'
 
 theorem cone_left_commaTo (a : A) :
-    (commaTo C a).toCatHom ≫ fib (DualComma.cone (qArr C)).left a =
-      (DualComma.cone (fiberDisp C a).πArr).left := by
+    (commaTo C a).toCatHom ≫ fib (SplitFib.cone (qArr C)).left a =
+      (SplitFib.cone (fiberDisp C a).πArr).left := by
   kernel_rfl'
 
 theorem totalTo_π (a : A) :
@@ -152,16 +152,16 @@ variable {B : SplitOpfibStr₂.{u} A} (C : DoubleDisplayed.{u, u} B.D) [SplitD2S
 for the dual comma AWFS: the actions `R' q ⟶ q` satisfying the unit and associativity laws. -/
 structure RAlgStr₂ where
   /-- The action. -/
-  act : DualComma.rMonad.T.obj (qArr C) ⟶ qArr C
-  unit : DualComma.rMonad.η (qArr C) ≫ act = 𝟙 (qArr C)
-  assoc : DualComma.rMonad.μ (qArr C) ≫ act = DualComma.rMonad.T.map act ≫ act
+  act : SplitFib.rMonad.T.obj (qArr C) ⟶ qArr C
+  unit : SplitFib.rMonad.η (qArr C) ≫ act = 𝟙 (qArr C)
+  assoc : SplitFib.rMonad.μ (qArr C) ≫ act = SplitFib.rMonad.T.map act ≫ act
 
 variable {C}
 
 /-- A square `R' q ⟶ q` restricted over `a`, a square `R' π ⟶ π` of `Arr Cat` for the projection
 `π` of `fiberDisp C a`. -/
-def sqFib (m : DualComma.rMonad.T.obj (qArr C) ⟶ qArr C) (a : A) :
-    DualComma.rMonad.T.obj (fiberDisp C a).πArr ⟶ (fiberDisp C a).πArr where
+def sqFib (m : SplitFib.rMonad.T.obj (qArr C) ⟶ qArr C) (a : A) :
+    SplitFib.rMonad.T.obj (fiberDisp C a).πArr ⟶ (fiberDisp C a).πArr where
   left := (commaTo C a).toCatHom ≫ fib m.left a ≫ (totalTo C a).toCatHom
   right := fib m.right a
   w := by
@@ -172,9 +172,9 @@ def sqFib (m : DualComma.rMonad.T.obj (qArr C) ⟶ qArr C) (a : A) :
             (congrArg (· ≫ fib m.right a) (cone_left_commaTo C a)))))
 
 /-- `R'` applied to the restriction of a square is the restriction of `R'` applied to it. -/
-theorem commaMap_sqFib_commaTo (m : DualComma.rMonad.T.obj (qArr C) ⟶ qArr C) (a : A) :
-    DualComma.commaMap (sqFib m a) ≫ (commaTo C a).toCatHom =
-      (comma₂To C a).toCatHom ≫ fib (DualComma.commaMap m) a := by
+theorem commaMap_sqFib_commaTo (m : SplitFib.rMonad.T.obj (qArr C) ⟶ qArr C) (a : A) :
+    SplitFib.commaMap (sqFib m a) ≫ (commaTo C a).toCatHom =
+      (comma₂To C a).toCatHom ≫ fib (SplitFib.commaMap m) a := by
   kernel_rfl'
 
 namespace RAlgStr₂
@@ -283,7 +283,7 @@ variable {B : SplitOpfibStr₂.{u} A} {C : DoubleDisplayed.{u, u} B.D} [SplitD2S
 
 /-- The objects `(b, ⟨b', x⟩, β)` of the comma object `B/q` over `a`. -/
 abbrev QOb (C : DoubleDisplayed.{u, u} B.D) [SplitD2SPush C] (a : A) :=
-  (DualComma.commaObj (qArr C)).D.Ob a
+  (SplitFib.commaObj (qArr C)).D.Ob a
 
 namespace RAlgStr₂
 
@@ -364,7 +364,7 @@ theorem pullLift_comp_heq {a : A} {b b' b'' : B.D.Ob a} (β : b ⟶[𝟙 a] b') 
 
 /-- The morphism `(β, 𝟙) : (b, ⟨b', x⟩, β) ⟶ (b', ⟨b', x⟩, 𝟙)` of `B/q`, over `𝟙 a`. -/
 def qCounit {a : A} {b b' : B.D.Ob a} (β : b ⟶[𝟙 a] b') (x : C.Ob b') :
-    (DualComma.commaObj (qArr C)).D.Hom (𝟙 a) (⟨b, ⟨b', x⟩, β⟩ : QOb C a)
+    (SplitFib.commaObj (qArr C)).D.Hom (𝟙 a) (⟨b, ⟨b', x⟩, β⟩ : QOb C a)
       (⟨b', ⟨b', x⟩, 𝟙ᵈ b'⟩ : QOb C a) :=
   ⟨β, 𝟙ᵈ _, rfl⟩
 
@@ -388,13 +388,13 @@ theorem pullLift_heq_act {a : A} {b b' : B.D.Ob a} (β : b ⟶[𝟙 a] b') (x : 
 interchange rule of `B`. -/
 theorem qCounit_olift {a a' : A} (α : a ⟶ a') {b b' : B.D.Ob a} (β : b ⟶[𝟙 a] b')
     (x : C.Ob b') :
-    @Eq ((DualComma.commaObj (qArr C)).D.Hom α (⟨b, ⟨b', x⟩, β⟩ : QOb C a)
-        (Opfib.push (D := (DualComma.commaObj (qArr C)).D) α (⟨b', ⟨b', x⟩, 𝟙ᵈ b'⟩ : QOb C a)))
-      ((DualComma.commaObj (qArr C)).D.comp (f := 𝟙 a) (g := α) (qCounit β x)
-        (Opfib.olift (D := (DualComma.commaObj (qArr C)).D) α
+    @Eq ((SplitFib.commaObj (qArr C)).D.Hom α (⟨b, ⟨b', x⟩, β⟩ : QOb C a)
+        (Opfib.push (D := (SplitFib.commaObj (qArr C)).D) α (⟨b', ⟨b', x⟩, 𝟙ᵈ b'⟩ : QOb C a)))
+      ((SplitFib.commaObj (qArr C)).D.comp (f := 𝟙 a) (g := α) (qCounit β x)
+        (Opfib.olift (D := (SplitFib.commaObj (qArr C)).D) α
           (⟨b', ⟨b', x⟩, 𝟙ᵈ b'⟩ : QOb C a)))
-      ((DualComma.commaObj (qArr C)).D.comp (f := α) (g := 𝟙 a')
-        (Opfib.olift (D := (DualComma.commaObj (qArr C)).D) α (⟨b, ⟨b', x⟩, β⟩ : QOb C a))
+      ((SplitFib.commaObj (qArr C)).D.comp (f := α) (g := 𝟙 a')
+        (Opfib.olift (D := (SplitFib.commaObj (qArr C)).D) α (⟨b, ⟨b', x⟩, β⟩ : QOb C a))
         (qCounit (B.D.pushMap α β) (D2SPush.push α x))) :=
   rfl
 
@@ -447,17 +447,17 @@ theorem pushLift_pullLift {a a' : A} (α : a ⟶ a') {b b' : B.D.Ob a} (β : b �
           ⟨B.D.push α b₀, @D2SFib.push _ _ _ _ C r.d2sFib' _ _ α _ y⟩) ≍
         Opfib.olift (D := C.total) α (⟨b₀, y⟩ : C.total.Ob a) :=
     fun _ => HEq.rfl
-  have h₁ : T₁ ≍ L.map ((DualComma.commaObj (qArr C)).D.comp (f := 𝟙 a) (g := α)
-      (qCounit β x) (Opfib.olift (D := (DualComma.commaObj (qArr C)).D) α e)) := by
+  have h₁ : T₁ ≍ L.map ((SplitFib.commaObj (qArr C)).D.comp (f := 𝟙 a) (g := α)
+      (qCounit β x) (Opfib.olift (D := (SplitFib.commaObj (qArr C)).D) α e)) := by
     have hZ : (⟨B.D.push α b', D2SPush.push α x⟩ : C.total.Ob a') =
-        L.obj (Opfib.push (D := (DualComma.commaObj (qArr C)).D) α e) := by
+        L.obj (Opfib.push (D := (SplitFib.commaObj (qArr C)).D) α e) := by
       kernel_exact congrArg (Opfib.push (D := C.total) α) he.symm
-    have t1 : L.map ((DualComma.commaObj (qArr C)).D.comp (f := 𝟙 a) (g := α)
-        (qCounit β x) (Opfib.olift (D := (DualComma.commaObj (qArr C)).D) α e)) =
+    have t1 : L.map ((SplitFib.commaObj (qArr C)).D.comp (f := 𝟙 a) (g := α)
+        (qCounit β x) (Opfib.olift (D := (SplitFib.commaObj (qArr C)).D) α e)) =
         C.total.comp (f := 𝟙 a) (g := α) (L.map (qCounit β x))
-          (L.map (Opfib.olift (D := (DualComma.commaObj (qArr C)).D) α e)) := by
+          (L.map (Opfib.olift (D := (SplitFib.commaObj (qArr C)).D) α e)) := by
       kernel_rfl'
-    have t2 : L.map (Opfib.olift (D := (DualComma.commaObj (qArr C)).D) α e) ≍
+    have t2 : L.map (Opfib.olift (D := (SplitFib.commaObj (qArr C)).D) α e) ≍
         Opfib.olift (D := C.total) α (L.obj e) := by
       kernel_rfl'
     have h := total_comp_hcongr hc.symm he.symm hZ
@@ -465,11 +465,11 @@ theorem pushLift_pullLift {a a' : A} (α : a ⟶ a') {b b' : B.D.Ob a} (β : b �
     exact h.trans ((total_comp_hcongr rfl rfl rfl HEq.rfl t2.symm).trans (heq_of_eq t1.symm))
   have hY : (⟨B.D.push α b, @D2SFib.push _ _ _ _ C r.d2sFib' _ _ α _
       (@D2SFib.pull _ _ _ _ C r.d2sFib' _ _ _ β x)⟩ : C.total.Ob a') =
-      L.obj (Opfib.push (D := (DualComma.commaObj (qArr C)).D) α c) := by
+      L.obj (Opfib.push (D := (SplitFib.commaObj (qArr C)).D) α c) := by
     kernel_exact (congrArg (Sigma.mk (B.D.push α b)) (r.push_pull α β x).symm).trans
       (congrArg (Opfib.push (D := C.total) α) hc.symm)
-  have h₂ : T₂ ≍ L.map ((DualComma.commaObj (qArr C)).D.comp (f := α) (g := 𝟙 a')
-      (Opfib.olift (D := (DualComma.commaObj (qArr C)).D) α c)
+  have h₂ : T₂ ≍ L.map ((SplitFib.commaObj (qArr C)).D.comp (f := α) (g := 𝟙 a')
+      (Opfib.olift (D := (SplitFib.commaObj (qArr C)).D) α c)
       (qCounit (B.D.pushMap α β) (D2SPush.push α x))) := by
     kernel_exact total_comp_hcongr hc.symm hY he'.symm
       ((gen (@D2SFib.pull _ _ _ _ C r.d2sFib' _ _ _ β x)).trans
@@ -587,7 +587,7 @@ variable (r : RAlgStr₂ C)
 
 /-- The comma category of the projection of `fiberDisp C a`, from the fibre of `B/q`. -/
 def commaFrom (a : A) :
-    (DualComma.commaObj (qArr C)).D.Fiber a ⥤ ↑(DualComma.commaObj (fiberDisp C a).πArr) where
+    (SplitFib.commaObj (qArr C)).D.Fiber a ⥤ ↑(SplitFib.commaObj (fiberDisp C a).πArr) where
   obj c := ⟨c.left, (totalTo C a).obj c.right, c.hom⟩
   map ψ := ⟨ψ.left, (totalTo C a).map ψ.right, ψ.w⟩
 

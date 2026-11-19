@@ -51,10 +51,10 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   (monads in a bicategory, strict 2-monads and their algebras, pseudo-algebras, lax idempotent
   2-monads, whose algebras are left adjoints of the units, colax idempotent 2-comonads, whose
   coalgebras are right adjoints of the counits, distributive laws) and `Factorization/` (AWFSs,
-  with their chosen fillers, functorial in coalgebras and algebras; in `Comma/`, the comma
+  with their chosen fillers, functorial in coalgebras and algebras; in `SplitOpfib/`, the comma
   factorization `f = Lf ≫ Rf` is an AWFS whose 2-monad `R` is lax idempotent, with `R`-algebras
   the split reflections, and whose 2-comonad `L` is colax idempotent, with `L`-coalgebras the
-  left adjoint right inverses; it is an AWFS on `Cat`, through comma categories; in `DualComma/`,
+  left adjoint right inverses; it is an AWFS on `Cat`, through comma categories; in `SplitFib/`,
   its dual through the comma objects `B/f`).
 - `DoubleCategory/`: pseudo double categories, and the horizontal bicategory of globular squares.
 - `Displayed/`: categories displayed over a category, in six folders: `Displayed/` (displayed

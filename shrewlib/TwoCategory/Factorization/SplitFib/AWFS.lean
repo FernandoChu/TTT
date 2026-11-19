@@ -1,12 +1,12 @@
-import TwoCategory.Factorization.DualComma.Basic
-import TwoCategory.Factorization.Comma.AWFS
+import TwoCategory.Factorization.SplitFib.Basic
+import TwoCategory.Factorization.SplitOpfib.AWFS
 
 /-!
 # The dual comma factorization is an AWFS
 
-The dual of `TwoCategory.Factorization.Comma.AWFS`. In a 2-category `B` with comma objects, the
-factorization `f = L'f ≫ R'f` through `B/f` (`TwoCategory.Factorization.DualComma.Basic`) is an AWFS
-(`DualComma.commaAWFS`): `R'` is a 2-monad and `L'` a 2-comonad on the arrow 2-category `Arr B`,
+The dual of `TwoCategory.Factorization.SplitOpfib.AWFS`. In a 2-category `B` with comma objects, the
+factorization `f = L'f ≫ R'f` through `B/f` (`TwoCategory.Factorization.SplitFib.Basic`) is an AWFS
+(`splitFibAWFS`): `R'` is a 2-monad and `L'` a 2-comonad on the arrow 2-category `Arr B`,
 whose unit and counit are the squares of the factorization, and the square formed by the
 comultiplication of `L'` and the multiplication of `R'` is a distributive law of `L'` over `R'`:
 
@@ -20,19 +20,19 @@ comultiplication of `L'` and the multiplication of `R'` is a distributive law of
 
 These are the constructions of the comma AWFS of the 2-category with the 2-cells of `B` reversed,
 whose comma object of `f` and `𝟙 B` is `B/f`: so the 2-cells `τ'_f` and the composites in `π'_f` go
-the other way, and the equations are those of `Comma.AWFS` with their 2-cells reversed. As there,
-they reduce by the universal property of comma objects (`comma_ext`, `comma_ext₂`) to equations
-that hold by `rfl`, checked in the kernel.
+the other way, and the equations are those of `SplitOpfib.AWFS` with their 2-cells reversed. As
+there, they reduce by the universal property of comma objects (`comma_ext`, `comma_ext₂`) to
+equations that hold by `rfl`, checked in the kernel.
 
-The 2-categories of strict algebras of `R'` and coalgebras of `L'` are `DualComma.RAlg B` and
-`DualComma.LCoalg B`.
+The 2-categories of strict algebras of `R'` and coalgebras of `L'` are `SplitFib.RAlg B` and
+`SplitFib.LCoalg B`.
 -/
 
 open CategoryTheory Bicategory
 
 universe w v u
 
-namespace CategoryTheory.TwoCategory.DualComma
+namespace CategoryTheory.TwoCategory.SplitFib
 
 variable {B : Type u} [TwoCategory.{w, v} B] [HasCommas B]
 
@@ -164,7 +164,7 @@ theorem coassocMap_coassoc :
 
 /-! ## The 2-monad `R'` and the 2-comonad `L'`
 
-As in `Comma.AWFS`, their 1-dimensional data are separate definitions. -/
+As in `SplitOpfib.AWFS`, their 1-dimensional data are separate definitions. -/
 
 /-- The 1-dimensional data of the 2-monad `R'`. -/
 def rPreMonad : PreTwoMonad (Arr B) where
@@ -267,21 +267,25 @@ def distributiveLaw : DistributiveLaw (lComonad (B := B)) rMonad where
   toPreDistributiveLaw := preDistributiveLaw
   naturality₂ α := Arr.Hom₂.ext (coassocMap_naturality₂ α) (compMap_naturality₂ α).symm
 
+end CategoryTheory.TwoCategory.SplitFib
+
 /-! ## The AWFS -/
 
-variable (B)
+namespace CategoryTheory.TwoCategory
+
+variable (B : Type u) [TwoCategory.{w, v} B] [HasCommas B]
 
 /-- The 2-comonad `L'` and the 2-monad `R'`, as the data of an AWFS. -/
-def commaAWFSData : AWFSData B where
-  L := lComonad
-  R := rMonad
+def splitFibAWFSData : AWFSData B where
+  L := SplitFib.lComonad
+  R := SplitFib.rMonad
   L_obj_dom _ := rfl
   R_obj_cod _ := rfl
   L_obj_cod _ := rfl
 
 /-- The 1-dimensional part of the AWFS of the dual comma factorization. -/
-def commaPreAWFS : PreAWFS B where
-  toAWFSData := commaAWFSData B
+def splitFibPreAWFS : PreAWFS B where
+  toAWFSData := splitFibAWFSData B
   fac _ := rfl
   L_map_left _ := rfl
   R_map_right _ := rfl
@@ -290,15 +294,15 @@ def commaPreAWFS : PreAWFS B where
   ε_right _ := rfl
   η_left _ := rfl
   η_right _ := rfl
-  dist := distributiveLaw
+  dist := SplitFib.distributiveLaw
   dist_left _ := rfl
   dist_right _ := rfl
 
-/-- **The dual comma factorization is an AWFS.** -/
-def commaAWFS : AWFS B where
-  toPreAWFS := commaPreAWFS B
+/-- **The AWFS of split fibrations**: the dual comma factorization is an AWFS. -/
+def splitFibAWFS : AWFS B where
+  toPreAWFS := splitFibPreAWFS B
   L_map₂_left _ := rfl
   R_map₂_right _ := rfl
   L_map₂_right _ := rfl
 
-end CategoryTheory.TwoCategory.DualComma
+end CategoryTheory.TwoCategory

@@ -1,11 +1,11 @@
-import TwoCategory.Factorization.Comma.Basic
+import TwoCategory.Factorization.SplitOpfib.Basic
 import TwoCategory.Factorization.AWFS
 
 /-!
 # The comma factorization is an AWFS
 
 In a 2-category `B` with comma objects, the factorization `f = Lf ≫ Rf` through `f/B`
-(`TwoCategory.Factorization.Comma.Basic`) is an AWFS (`commaAWFS`, see
+(`TwoCategory.Factorization.SplitOpfib.Basic`) is an AWFS (`splitOpfibAWFS`, see
 `TwoCategory.Factorization.AWFS`): `R` is a 2-monad and `L` a 2-comonad on the arrow 2-category
 `Arr B`, whose unit and counit are the squares of the factorization, and the square formed by the
 comultiplication of `L` and the multiplication of `R` is a distributive law of `L` over `R`:
@@ -308,7 +308,7 @@ distributive law hold by `rfl`. -/
 variable (B)
 
 /-- The 2-comonad `L` and the 2-monad `R`, as the data of an AWFS. -/
-def commaAWFSData : AWFSData B where
+def splitOpfibAWFSData : AWFSData B where
   L := lComonad
   R := rMonad
   L_obj_dom _ := rfl
@@ -316,8 +316,8 @@ def commaAWFSData : AWFSData B where
   L_obj_cod _ := rfl
 
 /-- The 1-dimensional part of the AWFS of the comma factorization. -/
-def commaPreAWFS : PreAWFS B where
-  toAWFSData := commaAWFSData B
+def splitOpfibPreAWFS : PreAWFS B where
+  toAWFSData := splitOpfibAWFSData B
   fac _ := rfl
   L_map_left _ := rfl
   R_map_right _ := rfl
@@ -330,9 +330,9 @@ def commaPreAWFS : PreAWFS B where
   dist_left _ := rfl
   dist_right _ := rfl
 
-/-- The comma factorization is an AWFS. -/
-def commaAWFS : AWFS B where
-  toPreAWFS := commaPreAWFS B
+/-- **The AWFS of split opfibrations**: the comma factorization is an AWFS. -/
+def splitOpfibAWFS : AWFS B where
+  toPreAWFS := splitOpfibPreAWFS B
   L_map₂_left _ := rfl
   R_map₂_right _ := rfl
   L_map₂_right _ := rfl

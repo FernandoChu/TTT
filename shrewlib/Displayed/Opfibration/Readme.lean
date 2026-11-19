@@ -25,8 +25,9 @@ import Displayed.Opfibration.Straightening.Readme
 * `Straightening/`: functors `A ⥤ Cat` and their unstraightenings, equivalences with the split
   opfibrations over `Cat`, with lax and with strict morphisms (see its `Readme.lean`).
 * `RAlgebra`: split opfibrations are algebras of the comma AWFS on `Cat`
-  (`TwoCategory/Factorization/Comma`): the projection of a split opfibration is an `R`-algebra, with
-  action `(x, e, f : π x ⟶ e) ↦ push f x`, and opcartesian functors are morphisms of `R`-algebras.
+  (`TwoCategory/Factorization/SplitOpfib`): the projection of a split opfibration is an
+  `R`-algebra, with action `(x, e, f : π x ⟶ e) ↦ push f x`, and opcartesian functors are morphisms
+  of `R`-algebras.
   The chosen lift of the AWFS against a left adjoint right inverse `f ⊣ r` with counit `ε` is the
   transport `e ↦ push ε_e (S (r e))`, by `rfl`.
 * `RAlgebraEquiv`: conversely, every `R`-algebra structure on the projection of `D` comes from a
