@@ -80,7 +80,8 @@ their conclusion a type of another, in a context of the first.
   substitution.
 * `HomElim`: Hom-Elim and Hom-Comp, based at a term `a₀` of `A`. For a
   motive `D` of the category model in context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)`, the category `a₀/A`,
-  whose Hom-type is the twisted one substituted along `[a₀/a]`, a term `d` of
+  whose Hom-type is the twisted one substituted along `[a₀/a]`, and which is, as in the paper, the
+  pullback of `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`, by Proposition 31, a term `d` of
   `D[a₀/b, refl_a₀/f]` in context `Γ` gives the term `j(f, d)` of `D`, with `j(refl_a₀, d) ≡ d`,
   stable under substitution. As in the paper, `j` is the chosen lift of the comma AWFS on `Cat`
   from the left adjoint right inverse `r : γ ↦ (γ, a₀ γ, 𝟙)`, an `L`-coalgebra whose right adjoint
@@ -335,6 +336,12 @@ recall ComprehensionCategory.OverCat.homElim (D : ICatLax.{u, u}.Ty (homElimCtx 
 displayed model. -/
 example : homElimCtx a₀ = (Γ ▹ A ▹ (twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄ : Cat.{u, u}) :=
   rfl
+
+/-- **Substituting `a₀` in Proposition 31**: the context of the motive is `a₀/A`, the pullback of
+`⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ b : A ▹ a : A` along `[a₀/a]`. -/
+recall ComprehensionCategory.OverCat.homElimCtx_isPullback {Γ : Cat.{u, u}}
+    {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)) :
+    IsPullback (homElimArrow a₀) (homElimCod a₀) (codDom A) (a₀⦃𝐩 A⦄).sec
 
 /-- The premise is a term of `D[a₀/b, refl_a₀/f]`: `r` is the extension of the section of `a₀` by
 the term `refl_a₀` of Hom-Intro. -/

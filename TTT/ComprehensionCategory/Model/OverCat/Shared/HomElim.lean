@@ -1,5 +1,6 @@
 import ComprehensionCategory.Model.OverCat.Shared.HomIntro
 import Displayed.Opfibration.RAlgebra
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!
 # Hom-elimination
@@ -26,21 +27,27 @@ of the rules are those of the internal language, built from the comprehension st
 * The type `Γ ▹ b : A ⊢ Homₐ(ā₀, b)` is the twist of the Hom-type
   `Γ ▹ b : A ▹ a : A ⊢ Homₐ(ā, b)` (`Shared/Twist`, `Shared/HomIntro`) substituted along
   it. The context `homElimCtx a₀` that it extends, in the displayed model, is the category
-  `a₀/A` of the paper. Its objects are the tuples `(γ, b, f : a₀ γ ⟶ b)`, and its morphisms the
-  tuples `(θ, β, e)` with `e` a proof of `A θ f ≫ β = a₀ θ ≫ f'`. Its projections are
-  `homElimCod a₀` to `Γ ▹ A`, that of the Hom-type, and `homElimRet a₀ = homElimCod a₀ ≫ 𝐩 A` to
-  `Γ`.
+  `a₀/A` of the paper, obtained as there by substituting `a₀` in Proposition 31
+  (`Shared/TwistHom`): it is the pullback of the fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A`
+  along `[a₀/a]` (`homElimCtx_isPullback`), the substitution square of `[a₀/a]` pasted with the
+  isomorphism of Proposition 31, through `homElimArrow a₀ : (γ, b, f) ↦ (γ, f)`. So its objects
+  are the tuples `(γ, b, f : a₀ γ ⟶ b)`, and its morphisms the tuples `(θ, β, e)` with `e` a proof
+  of `A θ f ≫ β = a₀ θ ≫ f'`, the commutative square of their image in `Γ ▹ A^→`, a morphism of
+  arrows with components `a₀ θ` and `β` (`homElimCtx_w`). Its projections are `homElimCod a₀` to
+  `Γ ▹ A`, that of the Hom-type, and `homElimRet a₀ = homElimCod a₀ ≫ 𝐩 A` to `Γ`.
 * The substitution `[a₀/b, refl_a₀/f]` is `r = homElimR a₀ = consSec a₀.sec (reflAt a₀)`, the
   extension of the section of `a₀` by the term `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)` of Hom-Intro
   (`reflAt`, `Shared/HomIntro`), whose type is the Hom-type above substituted along the section of
-  `a₀`. It is `γ ↦ (γ, a₀ γ, 𝟙)`. So the premise `d : D[a₀/b, refl_a₀/f]` is a term of
+  `a₀`. It is `γ ↦ (γ, a₀ γ, 𝟙)`, and in `Γ ▹ A^→` the section `γ ↦ (γ, 𝟙 (a₀ γ))` of Hom-Intro
+  (`homElimR_homElimArrow`). So the premise `d : D[a₀/b, refl_a₀/f]` is a term of
   `D⦃homElimR a₀⦄`.
 
 These compute by the rules of `OverCat/Cat/TermRules`: the first component of `a₀.sec γ` is `γ`
 (`Tm.sec_obj_fst`, `Tm.sec_map_base`), and the section of a substituted term is that of the
 reindexed section (`Tm.pull_sec`). So the values `a₀ γ : A γ`, those of the section
 `Tm.toSection a₀`, need no transport, the objects and morphisms of `homElimCtx a₀` are the tuples
-above by `rfl`, and `homElimCtx a₀⦃σ⦄` is the category of the reindexed section.
+above by `rfl`, as they are through Proposition 31, and `homElimCtx a₀⦃σ⦄` is the category of the
+reindexed section.
 
 The Hom-type based at `a₀` is stable under substitution: along `𝐪(σ, A)`, it is that of `A⦃σ⦄`
 based at `a₀⦃σ⦄` (`homElimTy_pull`). This holds by `rfl` in the kernel, but it is slow to find out,
@@ -61,7 +68,7 @@ opfibrations (`TwoCategory.Cat.splitOpfibAWFS`, `TwoCategory.AWFS.lift`):
   `ε : F ≫ r ⟶ 𝟙` with components `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ (γ, b, f)` (`homElimCounit`). So `r` is
   an `L`-coalgebra
   (`Arr.Lari.toLCoalg`). Its naturality is the equation `A θ f ≫ β = a₀ θ ≫ f'` of the morphisms of
-  `homElimCtx a₀`, and the triangle identities hold componentwise by `rfl`.
+  `homElimCtx a₀` (`homElimCtx_w`), and the triangle identities hold componentwise by `rfl`.
 * `D` is a type of the category model, so `∫ D` is a split opfibration, and its projection `𝐩 D`
   an `R`-algebra (`Displayed.ralg`).
 * `homElim D d` is the chosen lift of the square `(d ≫ 𝐪(r, D), 𝟙) : r ⟶ 𝐩 D` (`homElimSq`). The
@@ -114,6 +121,32 @@ abbrev homElimCtx : Cat.{u, u} :=
 def homElimCod : homElimCtx a₀ ⟶ Γ ▹ A :=
   𝐩 ((twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄)
 
+/-- **The context of Hom-elimination in `Γ ▹ A^→`**, `(γ, b, f) ↦ (γ, f : a₀ γ ⟶ b)`: the
+substitution `𝐪([a₀/a], Homₐ(ā, b))` into the context of the twisted Hom-type, followed by the
+isomorphism of Proposition 31. -/
+def homElimArrow : homElimCtx a₀ ⟶ Γ ▹ arrowTy A :=
+  𝐪((a₀⦃𝐩 A⦄).sec, twist (homFunctor A)) ≫ (twistHomIso A).hom
+
+/-- **Substituting `a₀` in Proposition 31**: the context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` is the
+pullback of the fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ b : A ▹ a : A` along `[a₀/a]`, the category
+`a₀/A` of the arrows of the `A γ` out of `a₀ γ`: the substitution square of `[a₀/a]`, pasted with
+the isomorphism of Proposition 31, which lies over `Γ ▹ b : A ▹ a : A`. -/
+theorem homElimCtx_isPullback :
+    IsPullback (homElimArrow a₀) (homElimCod a₀) (codDom A) (a₀⦃𝐩 A⦄).sec := by
+  have := (isPullback_q _ (a₀⦃𝐩 A⦄).sec (twist (homFunctor A))).paste_horiz
+    (IsPullback.of_horiz_isIso (fst := (twistHomIso A).hom) (g := 𝟙 _)
+      ⟨(twistHomIso_hom_codDom A).trans (Category.comp_id _).symm⟩)
+  rwa [Category.comp_id] at this
+
+/-- **The morphisms of `a₀/A`**: a morphism `(θ, β) : (γ, b, f) ⟶ (γ', b', f')` of the context
+makes the square `A θ f ≫ β = a₀ θ ≫ f'` commute, as its image in `Γ ▹ A^→` is a morphism of
+arrows from `A θ f` to `f'`, with components `a₀ θ` and `β`. -/
+theorem homElimCtx_w {p p' : homElimCtx a₀} (K : p ⟶ p') :
+    @CategoryStruct.comp (A.obj p'.1.1) _ _ _ _ ((A.map K.base.base).toFunctor.map p.2)
+        K.base.fiber =
+      @CategoryStruct.comp (A.obj p'.1.1) _ _ _ _ ((Tm.toSection a₀).map K.base.base) p'.2 := by
+  kernel_exact ((homElimArrow a₀).toFunctor.map K).fiber.w.symm
+
 /-- Morphisms of `homElimCtx a₀` with the same base are equal: their components in the Hom-type are
 proofs of equations. -/
 theorem homElimCtx_hom_ext {p p' : homElimCtx a₀} {k k' : p ⟶ p'} (h : k.base = k'.base) :
@@ -128,6 +161,11 @@ theorem homElimCtx_hom_ext {p p' : homElimCtx a₀} {k k' : p ⟶ p'} (h : k.bas
 of `a₀` by the term `refl_a₀` of Hom-Intro. It is `γ ↦ (γ, a₀ γ, 𝟙)`. -/
 def homElimR : Γ ⟶ homElimCtx a₀ :=
   consSec a₀.sec (reflAt a₀)
+
+/-- **`r` is the section `γ ↦ (γ, 𝟙 (a₀ γ))` of `Γ ▹ A^→` of Hom-Intro**, through
+Proposition 31. -/
+theorem homElimR_homElimArrow : homElimR a₀ ≫ homElimArrow a₀ = (idArrow a₀).sec := by
+  kernel_rfl'
 
 /-- **The projection `F : homElimCtx a₀ ⟶ Γ`**, `(γ, b, f) ↦ γ`, the right adjoint of `r`: the
 composite of the projections of the comprehension structures. -/
@@ -153,11 +191,11 @@ def homElimCounitApp (p : homElimCtx a₀) : (homElimRet a₀ ≫ homElimR a₀)
     rfl⟩⟩⟩
 
 /-- The counit is natural: its components commute by the equation `A θ f ≫ β = a₀ θ ≫ f'` of
-morphisms of `homElimCtx a₀`. -/
+morphisms of `homElimCtx a₀` (`homElimCtx_w`). -/
 theorem homElimCounitApp_naturality {p p' : homElimCtx a₀} (K : p ⟶ p') :
     (homElimRet a₀ ≫ homElimR a₀).toFunctor.map K ≫ homElimCounitApp a₀ p' =
       homElimCounitApp a₀ p ≫ K :=
-  homElimCtx_hom_ext a₀ (Total.Hom.ext' rfl (heq_of_eq K.fiber.down.down.symm))
+  homElimCtx_hom_ext a₀ (Total.Hom.ext' rfl (heq_of_eq (homElimCtx_w a₀ K).symm))
 
 /-- **The counit `ε : F ≫ r ⟶ 𝟙`**, with components `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ (γ, b, f)`. -/
 def homElimCounit : homElimRet a₀ ≫ homElimR a₀ ⟶ 𝟙 (homElimCtx a₀) :=
