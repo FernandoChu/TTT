@@ -42,8 +42,9 @@ Two more folders relate them:
   Coquand-style universes of the discrete types and of the contravariant types, and
   the twist of a type of the category model, contravariant in its last variable, is a type of the
   displayed model, covariant in it, and is the type itself along a variable of a discrete type
-  (Twist-Disc). The twist gives the twisted Hom-types, their term `refl`, and
-  their elimination and computation rules, the chosen lifts of the comma AWFS on `Cat`. The
+  (Twist-Disc). The twist gives the twisted Hom-types, whose context extension is that by the
+  arrow categories, their term `refl`, through it, and their elimination and computation rules,
+  the chosen lifts of the comma AWFS on `Cat`. The
   category model has Π-types over the contravariant one: `Π[A] B` sends `γ` to the sections of
   `∫ B` over the fibre `A γ`. The terms of the opposite of a Σ-type are pairs of a term of `Aᵒᵖ`
   and a term of the twist of `Bᵒᵖ`, and those of the twist `Ā → B` of the function type are the

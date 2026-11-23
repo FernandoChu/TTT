@@ -4,6 +4,7 @@ import ComprehensionCategory.Model.OverCat.Shared.Universe
 import ComprehensionCategory.Model.OverCat.Shared.Twist
 import ComprehensionCategory.Model.OverCat.Shared.OpDisc
 import ComprehensionCategory.Model.OverCat.Shared.TwistDisc
+import ComprehensionCategory.Model.OverCat.Shared.TwistHom
 import ComprehensionCategory.Model.OverCat.Shared.HomIntro
 import ComprehensionCategory.Model.OverCat.Shared.Pi
 import ComprehensionCategory.Model.OverCat.Shared.OpSigma
@@ -50,11 +51,17 @@ their conclusion a type of another, in a context of the first.
   in context `Γ ▹ˢ b : Bᵒᵖ`, which is `Γ ▹ˢ b : B` by op-Disc, `twist C = catToDisp C`. The two
   displayed categories have the same morphisms once the morphisms of the fibres of `B` are
   identities, which discreteness allows.
+* `TwistHom`: the context `Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b)` of the twisted Hom-type of a type
+  `A` of the category model is `Γ ▹ A^→`, the context extension by the type `γ ↦ A(γ)^→` of the
+  arrow categories of the values of `A`, and its projection to `Γ ▹ b : A ▹ a : A` is fibrewise
+  `⟨cod, dom⟩` (the paper's Proposition 31).
 * `HomIntro`: the twisted Hom-type `Γ ▹ a : A ⊢ Homₐ(ā, a)` of a type `A` of the category model, a
   type of the displayed model whose objects over `(γ, a)` are the endomorphisms of `a`, derived from
   `Hom[A]` by twist and substitution along the diagonal; and, for a term `a₀` of `A`, the term
-  `reflAt a₀ : Homₐ(ā₀, a₀)` of the identities of its values (Hom-Intro), stable under
-  substitution, by the rules of `Cat/TermRules`.
+  `reflAt a₀ : Homₐ(ā₀, a₀)` (Hom-Intro), as in the paper: the term of the point
+  `γ ↦ (γ, 𝟙 (a₀ γ))` of `Γ ▹ A^→`, through the isomorphism of `TwistHom`. By a rule
+  (`reflAt_eq_ofSection`), it is the section of the identities of the values of `a₀`. It is stable
+  under substitution, by the rules of `Cat/TermRules`.
 * `Pi`: the Π-types `Π[A] B` of the category model over the contravariant one, for `A` a
   functor `Γᵒᵖ ⥤ Cat` and `B` a functor `Γ ⋉ A ⥤ Cat`: the functor sending `γ` to the category of
   sections of `∫ B` over the fibre `A γ`, stable under substitution by `rfl`. Abstraction and
@@ -221,7 +228,17 @@ recall ComprehensionCategory.OverCat.twistedHom_eq {Γ : Cat.{u, u}} (A : ICatLa
     :
     twistedHom A = (twist (homFunctor A))⦃diag A⦄
 
-/-- **Hom-Intro**: `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)`. -/
+/-- **The context of the twisted Hom-type is `Γ ▹ A^→`** (Proposition 31). -/
+recall ComprehensionCategory.OverCat.twistHomIso {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) :
+    ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ arrowTy A
+
+/-- **Under this isomorphism, the projection to `Γ ▹ b : A ▹ a : A` is fibrewise `⟨cod, dom⟩`.** -/
+recall ComprehensionCategory.OverCat.twistHomIso_hom_codDom {Γ : Cat.{u, u}}
+    (A : ICatLax.{u, u}.Ty Γ) :
+    (twistHomIso A).hom ≫ codDom A = 𝐩 (twist (homFunctor A))
+
+/-- **Hom-Intro**: `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)`, the term of the point `γ ↦ (γ, 𝟙 (a₀ γ))` of
+`Γ ▹ A^→`, through the isomorphism `twistHomIso`. -/
 recall ComprehensionCategory.OverCat.reflAt {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ}
     (a₀ : Tm(Γ, A)) : Tm(Γ, ((twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄)⦃a₀.sec⦄)
 

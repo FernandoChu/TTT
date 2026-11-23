@@ -76,7 +76,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   such as the Hom-types of the category model in the discrete model, of two terms or in context
   form, with Hom-Disc for discrete types under the uniqueness of empty types, the twist of types
   of the category model into types of the displayed model, which does nothing along a variable of
-  a discrete type (Twist-Disc), the twisted Hom-types, their term `refl` and their elimination and
+  a discrete type (Twist-Disc), the twisted Hom-types, whose context extension is that by the
+  arrow categories, their term `refl` through it, and their elimination and
   computation rules, based at a term and stable under substitution, as chosen lifts of the comma AWFS on `Cat`, the Π-types of the category model over
   the contravariant one, whose values are the categories of sections over the fibres, the terms of
   the opposite of a Σ-type, pairs of a term and a term of a twist, and those of the twisted
@@ -103,8 +104,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
 - `Paper/`: the paper. `Readme.lean` restates its numbered definitions and results, one `recall`
   each, in the paper's order, those that the library splits into several declarations bundled with
   `∧` and `×` in `Statements.lean`. `HomContexts.lean` proves that the context extended by a
-  Hom-type is the twisted arrow category (Example 18), and by its twist the arrow category
-  (Proposition 31).
+  Hom-type is the twisted arrow category (Example 18). That by its twist it is the arrow category
+  (Proposition 31) is in the library, since Hom-Intro is defined through it.
 
 ## Building
 

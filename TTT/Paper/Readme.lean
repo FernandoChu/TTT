@@ -24,8 +24,9 @@ the library is recalled with its value, so that the recall names them.
   (`DisplayedCat.codEquiv`). Here reindexing in the latter is strictly functorial, so they are
   split too.
 * Section 3, D2SFibs and twisted types: Example 18, Definitions 19, 20, 23 and 25, Remarks 24 and
-  28, Lemma 26, Propositions 27, 29 and 31, Example 32. Example 18 and Proposition 31, on the
-  context extensions by Hom-types, are in `Paper/HomContexts`. The category `ICat` of indexed
+  28, Lemma 26, Propositions 27, 29 and 31, Example 32. Example 18, on the context extension by a
+  Hom-type, is in `Paper/HomContexts`, and Proposition 31, on that by its twist, in the library
+  (`OverCat/Shared/TwistHom`), since Hom-Intro is defined through it. The category `ICat` of indexed
   categories and strict transformations is `ICatStr`, D2SFibs are doubly displayed over split
   opfibrations (`SplitD2SFib`), and the fibred category of D2SFibs over `ICat` is `D2SFibICat`, the
   reindexing of `D2SFibStr`, over `SplitOpfibStr ≃ ICatStr`. Proposition 27 is stated over both.
@@ -319,9 +320,9 @@ recall Paper.proposition29 :
 `Γ ▹ b : A ▹ a : A` is fibrewise `⟨cod, dom⟩`. -/
 recall Paper.proposition31 :
     (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ),
-        ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ Paper.arrowTy A) ×'
+        ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ arrowTy A) ×'
       (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ),
-        (Paper.twistHomIso A).hom ≫ Paper.codDom A = 𝐩 (twist (homFunctor A)))
+        (twistHomIso A).hom ≫ codDom A = 𝐩 (twist (homFunctor A)))
 
 /-- **Example 32**: `Γ ▹ a : A ⊢ Homₐ(ā, a)`, the twist of the Hom-type substituted along the
 diagonal. -/
