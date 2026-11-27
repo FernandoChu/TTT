@@ -50,14 +50,14 @@ models over `Cat`. Remark `lax-ends` is not formalized.
   followed by Hom-Disc. The premise is Hom-Intro at `θ*`, a term of the twisted Hom-type of the
   discrete type `F a₀`, which is its Hom-type by Twist-Disc: the lemma uses the axiom
   `emptyUnique`, through the op-Disc rules.
-* `YonedaCorollary`: the Yoneda corollary. For a small category `K`, a copresheaf `P : K ⥤ Type v`
-  and an object `a₀`, the natural transformations `hom(a₀, -) ⟶ P` are the elements of `P a₀`
-  (`yonedaCorollary`), by the paper's chain in the empty context, for `A` the category `AsSmall K`,
-  `F : A → U_s` the term of `P` and `a₀ : A` the constant term: natural transformations
-  `Hom_A(a₀, b) ⟶ F b` (`typeToCat` is fully faithful), terms of `F b` in context
-  `b : A ▹ f : Hom_A(a₀, b)` (`internal-nat-pi`), in the context of Hom-elimination, which is the
-  same coslice `a₀/A` (`cosliceIso`), terms of `F a₀` (the lemma), and its value `P a₀`. As the
-  lemma, it takes the hypothesis `hE`.
+* `YonedaCorollary`: the Yoneda corollary. For a small category `A`, a copresheaf `F : A ⥤ Type v`
+  and an object `a₀`, the natural transformations `hom(a₀, -) ⟶ F` are the elements of `F a₀`
+  (`yonedaCorollary`), by the paper's chain in the empty context, for `A` as a type, the constant
+  type at `AsSmall A`, the copresheaf `F` as a term `F : A → U_s` and `a₀ : A` the constant term:
+  natural transformations `Hom_A(a₀, b) ⟶ F b` (`typeToCat` is fully faithful), terms of `F b` in
+  context `b : A ▹ f : Hom_A(a₀, b)` (`internal-nat-pi`), terms of `F b` on the coslice `a₀/A`,
+  which that context is (`cosliceCtxIso`), and so is the context of Hom-elimination, terms of
+  `F a₀` (the lemma), and the elements of `F a₀`. As the lemma, it takes the hypothesis `hE`.
 -/
 
 universe u v
@@ -130,10 +130,10 @@ recall ComprehensionCategory.OverCat.natEquiv_pull {Δ : Cat.{u, u}} (σ : Δ �
     natEquiv f⦃σ⦄ g⦃σ⦄ (t⦃σ⦄.castTy (twistedHomAt_pull σ f g)) ≍
       Section.Hom.pull σ (natEquiv f g t)
 
-/-- **The paper's statement**: for `F G : A ⥤ K`, the terms of `a : A ⊢ Hom_K(F̄a, Ga)` are the
+/-- **The paper's statement**: for `F G : A ⥤ B`, the terms of `a : A ⊢ Hom_B(F̄a, Ga)` are the
 natural transformations `F ⟶ G`. -/
-recall ComprehensionCategory.OverCat.natHomEquiv {A K : Cat.{u, u}} (F G : A ⥤ K) :
-    Tm(A, twistedHomAt (B := constTy A K) (Tm.ofConst F) (Tm.ofConst G)) ≃ (F ⟶ G)
+recall ComprehensionCategory.OverCat.natHomEquiv {A B : Cat.{u, u}} (F G : A ⥤ B) :
+    Tm(A, twistedHomAt (B := constTy A B) (Tm.ofConst F) (Tm.ofConst G)) ≃ (F ⟶ G)
 
 /-- The twisted Hom-type of Hom-Intro is the twisted Hom-type of the variable with itself. -/
 example (A : ICatLax.{u, u}.Ty Γ) : twistedHom A = twistedHomAt (var A) (var A) :=
@@ -233,18 +233,18 @@ end Yoneda
 
 section YonedaCorollary
 
-/-- The two contexts of the coslice `a₀/A` are isomorphic: that of `internal-nat-pi`, of the
-category model, and that of Hom-elimination. -/
-recall ComprehensionCategory.OverCat.cosliceIso {K : Cat.{v, v}} (a₀ : K) :
-    cosliceCtx a₀ ≅ homElimCtx (ptTm a₀)
+/-- The context of `internal-nat-pi`, of the category model, is the coslice `a₀/A`, as is that of
+Hom-elimination. -/
+recall ComprehensionCategory.OverCat.cosliceCtxIso {A : Cat.{v, v}} (a₀ : A) :
+    cosliceCtx a₀ ≅ Cat.of (cosliceCat A a₀)
 
 /-- The terms of a type in the empty context are the objects of its value. -/
 recall ComprehensionCategory.OverCat.emptyCtxTmEquiv (X : ICatLax.{v + 1, v + 1}.Ty emptyCtx) :
     Tm(emptyCtx, X) ≃ X.obj star
 
-/-- **The Yoneda corollary**: the natural transformations `hom(a₀, -) ⟶ P` are the elements of
-`P a₀`, if empty types are unique. -/
-recall ComprehensionCategory.OverCat.yonedaCorollary {K : Cat.{v, v}} (a₀ : K) (P : K ⥤ Type v)
-    (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (Opposite.op a₀) ⟶ P) ≃ P.obj a₀
+/-- **The Yoneda corollary**: the natural transformations `hom(a₀, -) ⟶ F` are the elements of
+`F a₀`, if empty types are unique. -/
+recall ComprehensionCategory.OverCat.yonedaCorollary {A : Cat.{v, v}} (a₀ : A) (F : A ⥤ Type v)
+    (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (Opposite.op a₀) ⟶ F) ≃ F.obj a₀
 
 end YonedaCorollary

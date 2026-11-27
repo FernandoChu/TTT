@@ -115,8 +115,8 @@ def definition7 :
 
 /-- **Proposition 10**: strict maps from the discrete model to the category model, and from the
 covariant and contravariant category models to the displayed model. ◇-Swap: a closed type is a
-category `K`, a type of both the category model and the contravariant one in any context, whose
-terms are in both the functors `Γ ⥤ K`. Lift-Intro and Lift-Elim: along a strict map over the
+category `A`, a type of both the category model and the contravariant one in any context, whose
+terms are in both the functors `Γ ⥤ A`. Lift-Intro and Lift-Elim: along a strict map over the
 identity, the terms of `A` are those of its image. Lift-Ext: the context extensions are the same.
 -/
 def proposition10 :
@@ -124,8 +124,8 @@ def proposition10 :
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} Straightening.IProf.{u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
         Straightening.IProf.{u, u, u} ×'
-      (∀ {Γ K : Cat.{u, u}}, Tm(Γ, CatModel.constTy Γ K) ≃ (Γ ⥤ K)) ×'
-      (∀ {Γ K : Cat.{u, u}}, Tm(Γ, CatOpModel.constTy Γ K) ≃ (Γ ⥤ K)) ×'
+      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
+      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatOpModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
       (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
         {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
         (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} {A : D.Ty Γ},
@@ -394,7 +394,7 @@ def proposition38 :
 
 /-- **Remark 40** (lax ends): for a profunctor `P : A ⋉ Aᵒᵖ ⥤ Cat`, the category of lifts of the
 diagonal through the unstraightening of `P` is its lax end; for `P` with discrete values, the lax
-end is the end, and for `Hom_K(F-, G-)` it is the type of natural transformations `F ⟶ G`, so that
+end is the end, and for `Hom_B(F-, G-)` it is the type of natural transformations `F ⟶ G`, so that
 the lifts of the diagonal are the natural transformations, as in Proposition 39. -/
 def remark40 :
     (∀ {A : Type u₁} [Category.{v₁} A]
@@ -406,10 +406,10 @@ def remark40 :
         [∀ x, IsDiscrete (P.obj x)],
         DoubleDisplayed.D2SFib.Straightening.LaxEnd P ≃
           DoubleDisplayed.D2SFib.Straightening.EndSet P) ×'
-      (∀ {A : Type u₁} [Category.{v₁} A] {K : Type u₂} [Category.{v₂} K] (F G : A ⥤ K),
+      (∀ {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B] (F G : A ⥤ B),
         DoubleDisplayed.D2SFib.Straightening.EndSet
           (DoubleDisplayed.D2SFib.Straightening.homProf F G) ≃ (F ⟶ G)) ×'
-      (∀ {A : Type u₁} [Category.{v₁} A] {K : Type u₂} [Category.{v₂} K] (F G : A ⥤ K),
+      (∀ {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B] (F G : A ⥤ B),
         (DoubleDisplayed.D2SFib.Straightening.liftDisp
           (DoubleDisplayed.D2SFib.Straightening.homProf F G)).Section ≃ (F ⟶ G)) :=
   ⟨DoubleDisplayed.D2SFib.Straightening.liftsIsoLaxEnd,

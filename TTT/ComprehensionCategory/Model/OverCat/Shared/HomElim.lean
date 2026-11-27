@@ -26,15 +26,19 @@ of the rules are those of the internal language, built from the comprehension st
   section of `a₀` weakened to `Γ ▹ A`. It is `(γ, b) ↦ (γ, b, a₀ γ)`.
 * The type `Γ ▹ b : A ⊢ Homₐ(ā₀, b)` is the twist of the Hom-type
   `Γ ▹ b : A ▹ a : A ⊢ Homₐ(ā, b)` (`Shared/Twist`, `Shared/HomIntro`) substituted along
-  it. The context `homElimCtx a₀` that it extends, in the displayed model, is the category
-  `a₀/A` of the paper, obtained as there by substituting `a₀` in Proposition 31
-  (`Shared/TwistHom`): it is the pullback of the fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A`
-  along `[a₀/a]` (`homElimCtx_isPullback`), the substitution square of `[a₀/a]` pasted with the
-  isomorphism of Proposition 31, through `homElimArrow a₀ : (γ, b, f) ↦ (γ, f)`. So its objects
-  are the tuples `(γ, b, f : a₀ γ ⟶ b)`, and its morphisms the tuples `(θ, β, e)` with `e` a proof
-  of `A θ f ≫ β = a₀ θ ≫ f'`, the commutative square of their image in `Γ ▹ A^→`, a morphism of
-  arrows with components `a₀ θ` and `β` (`homElimCtx_w`). Its projections are `homElimCod a₀` to
-  `Γ ▹ A`, that of the Hom-type, and `homElimRet a₀ = homElimCod a₀ ≫ 𝐩 A` to `Γ`.
+  it. The context `homElimCtx a₀` that it extends, in the displayed model, is obtained as in the
+  paper by substituting `a₀` in Proposition 31 (`Shared/TwistHom`): it is the pullback of the
+  fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]` (`homElimCtx_isPullback`), the
+  substitution square of `[a₀/a]` pasted with the isomorphism of Proposition 31, through
+  `homElimArrow a₀ : (γ, b, f) ↦ (γ, f)`. So its objects are the tuples `(γ, b, f : a₀ γ ⟶ b)`,
+  and its morphisms the tuples `(θ, β, e)` with `e` a proof of `A θ f ≫ β = a₀ θ ≫ f'`, the
+  commutative square of their image in `Γ ▹ A^→`, a morphism of arrows with components `a₀ θ` and
+  `β` (`homElimCtx_w`). That is, it is **the category `a₀/A`** of the paper, which is defined on
+  its own (`Coslice A a₀`), with objects `(γ, b, f)` and morphisms `(θ, β)` making the square
+  commute (`Coslice.Hom.w`), so that its fibre over `γ` is the coslice `a₀ γ / A γ`
+  (`homElimCtxIso : homElimCtx a₀ ≅ a₀/A`, by functors that re-bracket the tuples, inverse in
+  the kernel). Its projections are `homElimCod a₀` to `Γ ▹ A`, that of the Hom-type, and
+  `homElimRet a₀` to `Γ`, that of `a₀/A`, which is `homElimCod a₀ ≫ 𝐩 A` by `rfl`.
 * The substitution `[a₀/b, refl_a₀/f]` is `r = homElimR a₀ = consSec a₀.sec (reflAt a₀)`, the
   extension of the section of `a₀` by the term `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)` of Hom-Intro
   (`reflAt`, `Shared/HomIntro`), whose type is the Hom-type above substituted along the section of
@@ -63,12 +67,18 @@ Hom-type is `homElimCtx a₀⦃σ⦄`, and the morphisms `𝐪` of the comprehen
 As in the paper, Hom-Elim is the chosen lift of the comma AWFS on `Cat`, the AWFS of split
 opfibrations (`TwoCategory.Cat.splitOpfibAWFS`, `TwoCategory.AWFS.lift`):
 
-* `r` is a left adjoint right inverse (`homElimLari`), with right adjoint the projection
-  `F : homElimCtx a₀ ⟶ Γ`, `(γ, b, f) ↦ γ` (`homElimRet`), identity unit, and counit
-  `ε : F ≫ r ⟶ 𝟙` with components `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ (γ, b, f)` (`homElimCounit`). So `r` is
-  an `L`-coalgebra
-  (`Arr.Lari.toLCoalg`). Its naturality is the equation `A θ f ≫ β = a₀ θ ≫ f'` of the morphisms of
-  `homElimCtx a₀` (`homElimCtx_w`), and the triangle identities hold componentwise by `rfl`.
+* `r` is a left adjoint right inverse, hence an `L`-coalgebra (`Arr.Lari.toLCoalg`). As in the
+  paper, this is shown on `a₀/A` (`cosliceLari`): the functor `r : Γ ⥤ a₀/A`,
+  `γ ↦ (γ, a₀ γ, 𝟙)` (`cosliceR`), has as right adjoint the forgetful functor `F : a₀/A ⥤ Γ`,
+  `(γ, b, f) ↦ γ` (`cosliceRet`), with identity unit and counit `ε : F ≫ r ⟶ 𝟙` with components
+  `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ (γ, b, f)` (`cosliceCounit`). Its naturality is the square
+  `A θ f ≫ β = a₀ θ ≫ f'` of the morphisms of `a₀/A`, and the triangle identities hold
+  componentwise by `rfl`. The substitution `r` is `r : Γ ⥤ a₀/A` across the isomorphism `e` of
+  the context with `a₀/A` (`homElimR_homElimCtxIso`), so the LARI moves across it
+  (`homElimLari`): its right adjoint is `e ≫ F` (`homElimRet`), its counit `e ◁ ε ▷ e⁻¹`
+  (`homElimCounit`), and its triangle identities are those of `a₀/A` whiskered by `e⁻¹` and `e`.
+  These are well typed in the kernel, where `homElimR a₀ ≫ e = r` and `e⁻¹ ≫ e = 𝟙` hold by
+  unfolding.
 * `D` is a type of the category model, so `∫ D` is a split opfibration, and its projection `𝐩 D`
   an `R`-algebra (`Displayed.ralg`).
 * `homElim D d` is the chosen lift of the square `(d ≫ 𝐪(r, D), 𝟙) : r ⟶ 𝐩 D` (`homElimSq`). The
@@ -98,7 +108,7 @@ universe u
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening CatModel TwoCategory
+open CategoryTheory Bicategory Displayed Displayed.Opfibration.Straightening CatModel TwoCategory
 
 open scoped Displayed
 
@@ -147,15 +157,154 @@ theorem homElimCtx_w {p p' : homElimCtx a₀} (K : p ⟶ p') :
       @CategoryStruct.comp (A.obj p'.1.1) _ _ _ _ ((Tm.toSection a₀).map K.base.base) p'.2 := by
   kernel_exact ((homElimArrow a₀).toFunctor.map K).fiber.w.symm
 
-/-- Morphisms of `homElimCtx a₀` with the same base are equal: their components in the Hom-type are
-proofs of equations. -/
-theorem homElimCtx_hom_ext {p p' : homElimCtx a₀} {k k' : p ⟶ p'} (h : k.base = k'.base) :
-    k = k' := by
-  obtain ⟨b, ⟨⟨_⟩⟩⟩ := k
-  obtain ⟨b', ⟨⟨_⟩⟩⟩ := k'
-  dsimp only at h
-  subst h
+/-! ## The category `a₀/A` -/
+
+variable (A) in
+/-- **An object `(γ, b, f)` of the category `a₀/A`**: a point `γ` of `Γ` and an arrow
+`f : a₀ γ ⟶ b` of `A γ`. -/
+structure Coslice (a₀ : Tm(Γ, A)) where
+  /-- The point `γ` of `Γ`. -/
+  γ : Γ
+  /-- The codomain `b`, an object of `A γ`. -/
+  b : A.obj γ
+  /-- The arrow `f : a₀ γ ⟶ b`. -/
+  f : (Tm.toSection a₀).obj γ ⟶ b
+
+namespace Coslice
+
+variable {a₀}
+
+/-- **A morphism `(θ, β) : (γ, b, f) ⟶ (γ', b', f')` of `a₀/A`**: `θ : γ ⟶ γ'` and
+`β : A θ b ⟶ b'` with `A θ f ≫ β = a₀ θ ≫ f'`. -/
+structure Hom (p p' : Coslice A a₀) where
+  /-- The morphism `θ : γ ⟶ γ'` of `Γ`. -/
+  base : p.γ ⟶ p'.γ
+  /-- The morphism `β : A θ b ⟶ b'` of `A γ'`. -/
+  fiber : (A.map base).toFunctor.obj p.b ⟶ p'.b
+  /-- The square `A θ f ≫ β = a₀ θ ≫ f'`. -/
+  w : @CategoryStruct.comp (A.obj p'.γ) _ _ _ _ ((A.map base).toFunctor.map p.f) fiber =
+    @CategoryStruct.comp (A.obj p'.γ) _ _ _ _ ((Tm.toSection a₀).map base) p'.f
+
+/-- Morphisms of `a₀/A` with the same components are equal. -/
+@[ext]
+theorem Hom.ext {p p' : Coslice A a₀} {k k' : Hom p p'} (hb : k.base = k'.base)
+    (hf : k.fiber ≍ k'.fiber) : k = k' := by
+  obtain ⟨b, f, _⟩ := k
+  obtain ⟨b', f', _⟩ := k'
+  dsimp only at hb
+  subst hb
+  cases eq_of_heq hf
   rfl
+
+/-- The identity `(𝟙, 𝟙)` of `a₀/A`, whose square is the identity law of `a₀`. -/
+def Hom.id (p : Coslice A a₀) : Hom p p :=
+  ⟨𝟙 p.γ, 𝟙 p.b, by
+    rw [(Tm.toSection a₀).map_id]
+    rfl⟩
+
+/-- The composite `(θ, β) ≫ (θ', β') = (θ ≫ θ', A θ' β ≫ β')`, as in the total category `Γ ▹ A`,
+whose square is pasted from the two squares and the composition law of `a₀`. -/
+def Hom.comp {p p' p'' : Coslice A a₀} (k : Hom p p') (k' : Hom p' p'') : Hom p p'' :=
+  ⟨k.base ≫ k'.base,
+    ((A.map k'.base).toFunctor.map k.fiber ≫ k'.fiber :
+      (A.map k'.base).toFunctor.obj ((A.map k.base).toFunctor.obj p.b) ⟶ p''.b), by
+    refine (congrArg (fun x => (A.map k'.base).toFunctor.map x ≫ k'.fiber) k.w).trans ?_
+    rw [(Tm.toSection a₀).map_comp]
+    exact congrArg (fun x => (A.map k'.base).toFunctor.map ((Tm.toSection a₀).map k.base) ≫ x)
+      k'.w⟩
+
+/-- **The category `a₀/A`**, whose laws are those of `Γ ▹ A`, by `rfl`. -/
+instance : Category (Coslice A a₀) where
+  Hom := Hom
+  id := Hom.id
+  comp := Hom.comp
+  id_comp _ := Hom.ext rfl HEq.rfl
+  comp_id _ := Hom.ext rfl HEq.rfl
+  assoc _ _ _ := Hom.ext rfl HEq.rfl
+
+end Coslice
+
+/-- The context of Hom-elimination to `a₀/A`, `(γ, b, f) ↦ (γ, b, f)`, with the square of a
+morphism that of its image in `Γ ▹ A^→` (`homElimCtx_w`). -/
+def toCoslice : homElimCtx a₀ ⥤ Coslice A a₀ where
+  obj p := ⟨p.1.1, p.1.2, p.2⟩
+  map K := ⟨K.base.base, K.base.fiber, homElimCtx_w a₀ K⟩
+  map_id _ := by kernel_rfl'
+  map_comp _ _ := by kernel_rfl'
+
+/-- `a₀/A` to the context of Hom-elimination, `(γ, b, f) ↦ (γ, b, f)`. -/
+def ofCoslice : Coslice A a₀ ⥤ homElimCtx a₀ where
+  obj q := ⟨⟨q.γ, q.b⟩, q.f⟩
+  map k := ⟨⟨k.base, k.fiber⟩, ⟨⟨by kernel_exact k.w⟩⟩⟩
+  map_id _ := by kernel_rfl'
+  map_comp _ _ := by kernel_rfl'
+
+/-- **The context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` is the category `a₀/A`**, as in the paper,
+substituting `a₀` in Proposition 31 (`homElimCtx_isPullback`, `homElimCtx_w`). The two functors
+only re-bracket the tuples `(γ, b, f)` and `(θ, β, e)`, and are inverse in the kernel. -/
+def homElimCtxIso : homElimCtx a₀ ≅ Cat.of (Coslice A a₀) where
+  hom := (toCoslice a₀).toCatHom
+  inv := (ofCoslice a₀).toCatHom
+  hom_inv_id := by kernel_rfl'
+  inv_hom_id := by kernel_rfl'
+
+/-- The codomain `a₀/A ⥤ Γ ▹ A`, `(γ, b, f) ↦ (γ, b)`. -/
+def cosliceCodFunctor : Coslice A a₀ ⥤ (Γ ▹ A : Cat.{u, u}) where
+  obj p := ⟨p.γ, p.b⟩
+  map k := ⟨k.base, k.fiber⟩
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+/-- The codomain `a₀/A ⟶ Γ ▹ A`, as a morphism of contexts. -/
+abbrev cosliceCod : Cat.of (Coslice A a₀) ⟶ Γ ▹ A :=
+  (cosliceCodFunctor a₀).toCatHom
+
+/-- **The isomorphism of the context of Hom-elimination with `a₀/A` is over `Γ ▹ A`.** -/
+theorem homElimCtxIso_hom_cosliceCod :
+    (homElimCtxIso a₀).hom ≫ cosliceCod a₀ = homElimCod a₀ := by
+  kernel_rfl'
+
+/-! ## The LARI of `a₀/A` -/
+
+/-- **The functor `r : Γ ⥤ a₀/A`**, `γ ↦ (γ, a₀ γ, 𝟙)`, and `θ ↦ (θ, a₀ θ)`. -/
+def cosliceR : Γ ⥤ Coslice A a₀ where
+  obj γ := ⟨γ, (Tm.toSection a₀).obj γ, 𝟙 _⟩
+  map θ := ⟨θ, (Tm.toSection a₀).map θ, rfl⟩
+  map_id γ := Coslice.Hom.ext rfl (heq_of_eq ((Tm.toSection a₀).map_id γ))
+  map_comp θ θ' := Coslice.Hom.ext rfl (heq_of_eq ((Tm.toSection a₀).map_comp θ θ'))
+
+/-- **The forgetful functor `F : a₀/A ⥤ Γ`**, `(γ, b, f) ↦ γ`, the right adjoint of `r`. -/
+def cosliceRet : Coslice A a₀ ⥤ Γ where
+  obj p := p.γ
+  map k := k.base
+
+/-- The component at `p = (γ, b, f)` of the counit, `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ p`. Its square
+`A 𝟙 (𝟙 (a₀ γ)) ≫ f = a₀ 𝟙 ≫ f` is the identity law of `a₀`. -/
+def cosliceCounitApp (p : Coslice A a₀) : (cosliceRet a₀ ⋙ cosliceR a₀).obj p ⟶ p :=
+  ⟨𝟙 p.γ, p.f, by
+    change _ = (Tm.toSection a₀).map (𝟙 p.γ) ≫ _
+    rw [(Tm.toSection a₀).map_id]
+    rfl⟩
+
+/-- **The counit `ε : F ≫ r ⟶ 𝟙`**, with components `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ (γ, b, f)`. It is
+natural by the square `A θ f ≫ β = a₀ θ ≫ f'` of the morphisms of `a₀/A`. -/
+def cosliceCounit : cosliceRet a₀ ⋙ cosliceR a₀ ⟶ 𝟭 (Coslice A a₀) where
+  app := cosliceCounitApp a₀
+  naturality _ _ k := Coslice.Hom.ext rfl (heq_of_eq k.w.symm)
+
+/-- `r : Γ ⥤ a₀/A`, as an arrow of `Cat`. -/
+abbrev cosliceRArr : Arr Cat.{u, u} :=
+  ⟨Γ, Cat.of (Coslice A a₀), (cosliceR a₀).toCatHom⟩
+
+/-- **`r : Γ ⥤ a₀/A` is a LARI**, `r ⊣ F` with identity unit, `F ∘ r = 𝟙`, and counit `ε`. The
+triangle identities hold componentwise by `rfl`. -/
+def cosliceLari : (cosliceRArr a₀).Lari where
+  toRetraction := ⟨(cosliceRet a₀).toCatHom, rfl⟩
+  counit := ⟨cosliceCounit a₀⟩
+  hom_whiskerLeft_counit := Cat.Hom₂.ext (NatTrans.ext (funext fun _ => rfl))
+  counit_whiskerRight_r := Cat.Hom₂.ext (NatTrans.ext (funext fun _ => rfl))
+
+/-! ## The LARI of the context of Hom-elimination -/
 
 /-- **The substitution `r = [a₀/b, refl_a₀/f] : Γ ⟶ homElimCtx a₀`**: the extension of the section
 of `a₀` by the term `refl_a₀` of Hom-Intro. It is `γ ↦ (γ, a₀ γ, 𝟙)`. -/
@@ -167,10 +316,15 @@ Proposition 31. -/
 theorem homElimR_homElimArrow : homElimR a₀ ≫ homElimArrow a₀ = (idArrow a₀).sec := by
   kernel_rfl'
 
-/-- **The projection `F : homElimCtx a₀ ⟶ Γ`**, `(γ, b, f) ↦ γ`, the right adjoint of `r`: the
-composite of the projections of the comprehension structures. -/
+/-- **`r` is `r : Γ ⥤ a₀/A`**, across the isomorphism of the context with `a₀/A`. -/
+theorem homElimR_homElimCtxIso : homElimR a₀ ≫ (homElimCtxIso a₀).hom = (cosliceR a₀).toCatHom := by
+  kernel_rfl'
+
+/-- **The projection `F : homElimCtx a₀ ⟶ Γ`**, `(γ, b, f) ↦ γ`, the right adjoint of `r`: that of
+`a₀/A`, across the isomorphism. It is the composite `homElimCod a₀ ≫ 𝐩 A` of the projections of
+the comprehension structures, by `rfl`. -/
 def homElimRet : homElimCtx a₀ ⟶ Γ :=
-  homElimCod a₀ ≫ 𝐩 A
+  (homElimCtxIso a₀).hom ≫ (cosliceRet a₀).toCatHom
 
 /-- `r` followed by the codomain is the section of `a₀`. -/
 theorem homElimR_homElimCod : homElimR a₀ ≫ homElimCod a₀ = a₀.sec :=
@@ -180,37 +334,25 @@ theorem homElimR_homElimCod : homElimR a₀ ≫ homElimCod a₀ = a₀.sec :=
 theorem homElimR_homElimRet : homElimR a₀ ≫ homElimRet a₀ = 𝟙 Γ :=
   rfl
 
-/-! ## The counit -/
-
-/-- The component at `p = (γ, b, f)` of the counit, `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ p`. Its equation
-`A 𝟙 (𝟙 (a₀ γ)) ≫ f = a₀ 𝟙 ≫ f` is the identity law of `a₀`. -/
-def homElimCounitApp (p : homElimCtx a₀) : (homElimRet a₀ ≫ homElimR a₀).toFunctor.obj p ⟶ p :=
-  ⟨⟨𝟙 p.1.1, p.2⟩, ⟨⟨by
-    change _ = (Tm.toSection a₀).map (𝟙 p.1.1) ≫ _
-    rw [(Tm.toSection a₀).map_id]
-    rfl⟩⟩⟩
-
-/-- The counit is natural: its components commute by the equation `A θ f ≫ β = a₀ θ ≫ f'` of
-morphisms of `homElimCtx a₀` (`homElimCtx_w`). -/
-theorem homElimCounitApp_naturality {p p' : homElimCtx a₀} (K : p ⟶ p') :
-    (homElimRet a₀ ≫ homElimR a₀).toFunctor.map K ≫ homElimCounitApp a₀ p' =
-      homElimCounitApp a₀ p ≫ K :=
-  homElimCtx_hom_ext a₀ (Total.Hom.ext' rfl (heq_of_eq (homElimCtx_w a₀ K).symm))
-
-/-- **The counit `ε : F ≫ r ⟶ 𝟙`**, with components `(𝟙, f) : (γ, a₀ γ, 𝟙) ⟶ (γ, b, f)`. -/
-def homElimCounit : homElimRet a₀ ≫ homElimR a₀ ⟶ 𝟙 (homElimCtx a₀) :=
-  ⟨{ app := homElimCounitApp a₀, naturality := fun _ _ K => homElimCounitApp_naturality a₀ K }⟩
+/-- **The counit `ε : F ≫ r ⟶ 𝟙`** of the context of Hom-elimination: that of `a₀/A`, across the
+isomorphism, `e ◁ ε ▷ e⁻¹`. Its type is that of the counit of `a₀/A` whiskered, in the kernel, as
+`r ≫ e = r` and `e⁻¹ ≫ e = 𝟙` hold by unfolding. Its components are `(𝟙, f)`. -/
+def homElimCounit : homElimRet a₀ ≫ homElimR a₀ ⟶ 𝟙 (homElimCtx a₀) := by
+  kernel_exact (homElimCtxIso a₀).hom ◁ (cosliceLari a₀).counit ▷ (homElimCtxIso a₀).inv
 
 /-- `r`, as an arrow of `Cat`. -/
 abbrev homElimRArr : Arr Cat.{u, u} :=
   ⟨Γ, homElimCtx a₀, homElimR a₀⟩
 
-/-- **`r` is a LARI**, `r ⊣ F` with identity unit and counit `ε`. -/
+/-- **`r` is a LARI**, `r ⊣ F` with identity unit and counit `ε`: the LARI of `a₀/A`, across the
+isomorphism. Its triangle identities are those of `a₀/A`, whiskered by the isomorphism. -/
 def homElimLari : (homElimRArr a₀).Lari where
   toRetraction := ⟨homElimRet a₀, homElimR_homElimRet a₀⟩
   counit := homElimCounit a₀
-  hom_whiskerLeft_counit := Cat.Hom₂.ext (NatTrans.ext (funext fun _ => homElimCtx_hom_ext a₀ rfl))
-  counit_whiskerRight_r := Cat.Hom₂.ext (NatTrans.ext (funext fun _ => rfl))
+  hom_whiskerLeft_counit := by
+    kernel_exact congrArg (· ▷ (homElimCtxIso a₀).inv) (cosliceLari a₀).hom_whiskerLeft_counit
+  counit_whiskerRight_r := by
+    kernel_exact congrArg ((homElimCtxIso a₀).hom ◁ ·) (cosliceLari a₀).counit_whiskerRight_r
 
 /-! ## Hom-elimination and Hom-computation -/
 

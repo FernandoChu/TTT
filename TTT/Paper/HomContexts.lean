@@ -16,12 +16,12 @@ the library (`OverCat/Shared/TwistHom`), since Hom-Intro is defined through it.
 
 ## Example 18: the twisted arrow category
 
-A type in the empty context `⋄` is a category `K` (`closedTy K`, the constant type). The context
-`⋄ ▹ b : K ▹ a : Kᵒᵖ ▹ f : Hom_K(a, b)` (`homCtx K`) has the triples `(b, a, f : a ⟶ b)` as
+A type in the empty context `⋄` is a category `A` (`closedTy A`, the constant type). The context
+`⋄ ▹ b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` (`homCtx A`) has the triples `(b, a, f : a ⟶ b)` as
 objects, and as morphisms `(b, a, f) ⟶ (b', a', f')` the triples `(β, α, e)` with `β : b ⟶ b'`,
-`α : a' ⟶ a` and `e : α ≫ f ≫ β = f'`. So it is **the twisted arrow category of `K`**, which is
-the category of elements of the hom-functor `Kᵒᵖ × K ⥤ Type` (`twistedArrowIso`). The paper writes
-the variables in the other order, `a : Kᵒᵖ ▹ b : K`, which is immaterial in the empty context.
+`α : a' ⟶ a` and `e : α ≫ f ≫ β = f'`. So it is **the twisted arrow category of `A`**, which is
+the category of elements of the hom-functor `Aᵒᵖ × A ⥤ Type` (`twistedArrowIso`). The paper writes
+the variables in the other order, `a : Aᵒᵖ ▹ b : A`, which is immaterial in the empty context.
 
 The equations of the morphisms, in the discrete categories of the Hom-types, are extracted once for
 variable morphisms (`homCtx_w`), and the functor laws and the isomorphism are checked in the
@@ -49,44 +49,44 @@ section TwistedArrow
 abbrev ctx₀ : Cat.{u, u} :=
   discrete' PUnit.{u + 1}
 
-variable (K : Cat.{u, u})
+variable (A : Cat.{u, u})
 
-/-- The category `K`, as a type in the empty context. -/
+/-- The category `A`, as a type in the empty context. -/
 abbrev closedTy : ICatLax.{u, u}.Ty ctx₀ :=
-  constTy ctx₀ K
+  constTy ctx₀ A
 
-/-- The context `b : K ▹ a : Kᵒᵖ ▹ f : Hom_K(a, b)`. -/
+/-- The context `b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)`. -/
 abbrev homCtx : Cat.{u, u} :=
-  ctx₀ ▹ closedTy K ▹ ((closedTy K)⦃𝐩 (closedTy K)⦄)ᵒᵖ ▹ homFunctor (closedTy K)
+  ctx₀ ▹ closedTy A ▹ ((closedTy A)⦃𝐩 (closedTy A)⦄)ᵒᵖ ▹ homFunctor (closedTy A)
 
-variable {K} in
+variable {A} in
 /-- A morphism `(β, α, e) : (b, a, f) ⟶ (b', a', f')` of the context, with `α : a' ⟶ a` and
 `β : b ⟶ b'`, makes the square `α ≫ f ≫ β = f'` commute. -/
-theorem homCtx_w {X Y : homCtx K} (F : X ⟶ Y) :
-    @CategoryStruct.comp K _ _ _ _ F.base.fiber
-      (@CategoryStruct.comp K _ _ _ _ X.2 F.base.base.fiber) = Y.2 :=
+theorem homCtx_w {X Y : homCtx A} (F : X ⟶ Y) :
+    @CategoryStruct.comp A _ _ _ _ F.base.fiber
+      (@CategoryStruct.comp A _ _ _ _ X.2 F.base.base.fiber) = Y.2 :=
   PLift.down (ULift.down F.fiber)
 
-/-- The context `b : K ▹ a : Kᵒᵖ ▹ f : Hom_K(a, b)` to the twisted arrow category:
+/-- The context `b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` to the twisted arrow category:
 `(b, a, f) ↦ f`. -/
-def twistedArrowTo : homCtx K ⥤ (Functor.hom K).Elements where
+def twistedArrowTo : homCtx A ⥤ (Functor.hom A).Elements where
   obj X := Functor.elementsMk _ (Opposite.op X.1.2, X.1.1.2) X.2
   map F := ⟨(Quiver.Hom.op F.base.fiber, F.base.base.fiber), homCtx_w F⟩
   map_id _ := Functor.Elements.Hom.ext (by kernel_rfl')
   map_comp _ _ := Functor.Elements.Hom.ext (by kernel_rfl')
 
-/-- The twisted arrow category to the context `b : K ▹ a : Kᵒᵖ ▹ f : Hom_K(a, b)`. -/
-def twistedArrowFrom : (Functor.hom K).Elements ⥤ homCtx K where
+/-- The twisted arrow category to the context `b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)`. -/
+def twistedArrowFrom : (Functor.hom A).Elements ⥤ homCtx A where
   obj X := ⟨⟨⟨PUnit.unit, X.obj.2⟩, X.obj.1.unop⟩, X.val⟩
   map F := ⟨⟨⟨𝟙 _, F.hom.2⟩, F.hom.1.unop⟩, ⟨⟨F.map_val⟩⟩⟩
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- **Example 18**: the context `b : K ▹ a : Kᵒᵖ ▹ f : Hom_K(a, b)` is the twisted arrow category
-of `K`, the category of elements of its hom-functor. -/
-def twistedArrowIso : homCtx K ≅ Cat.of (Functor.hom K).Elements where
-  hom := (twistedArrowTo K).toCatHom
-  inv := (twistedArrowFrom K).toCatHom
+/-- **Example 18**: the context `b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` is the twisted arrow category
+of `A`, the category of elements of its hom-functor. -/
+def twistedArrowIso : homCtx A ≅ Cat.of (Functor.hom A).Elements where
+  hom := (twistedArrowTo A).toCatHom
+  inv := (twistedArrowFrom A).toCatHom
   hom_inv_id := by kernel_rfl'
   inv_hom_id := by kernel_rfl'
 

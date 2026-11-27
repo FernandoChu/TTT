@@ -79,14 +79,16 @@ their conclusion a type of another, in a context of the first.
   these are the sections of `∫ B` over `Γ ▹ A`. Both `Ā → B` and this bijection are stable under
   substitution.
 * `HomElim`: Hom-Elim and Hom-Comp, based at a term `a₀` of `A`. For a
-  motive `D` of the category model in context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)`, the category `a₀/A`,
-  whose Hom-type is the twisted one substituted along `[a₀/a]`, and which is, as in the paper, the
-  pullback of `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`, by Proposition 31, a term `d` of
-  `D[a₀/b, refl_a₀/f]` in context `Γ` gives the term `j(f, d)` of `D`, with `j(refl_a₀, d) ≡ d`,
-  stable under substitution. As in the paper, `j` is the chosen lift of the comma AWFS on `Cat`
-  from the left adjoint right inverse `r : γ ↦ (γ, a₀ γ, 𝟙)`, an `L`-coalgebra whose right adjoint
-  is the projection to `Γ`, to the split opfibration `𝐩 D`, an `R`-algebra; stability comes from
-  the functoriality of the chosen lifts.
+  motive `D` of the category model in context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)`, whose Hom-type is the
+  twisted one substituted along `[a₀/a]`, and which is, as in the paper, the pullback of
+  `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`, by Proposition 31, hence the category `a₀/A`
+  (defined on its own, and isomorphic to the context), a term `d` of `D[a₀/b, refl_a₀/f]` in
+  context `Γ` gives the term `j(f, d)` of `D`, with `j(refl_a₀, d) ≡ d`, stable under
+  substitution. As in the paper, `j` is the chosen lift of the comma AWFS on `Cat` from the left
+  adjoint right inverse `r : γ ↦ (γ, a₀ γ, 𝟙)`, an `L`-coalgebra whose right adjoint is the
+  projection to `Γ`, to the split opfibration `𝐩 D`, an `R`-algebra. The LARI is that of
+  `a₀/A`, moved across the isomorphism; stability comes from the functoriality of the chosen
+  lifts.
 -/
 
 universe u
@@ -342,6 +344,19 @@ example : homElimCtx a₀ = (Γ ▹ A ▹ (twist (homFunctor A))⦃(a₀⦃𝐩 
 recall ComprehensionCategory.OverCat.homElimCtx_isPullback {Γ : Cat.{u, u}}
     {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)) :
     IsPullback (homElimArrow a₀) (homElimCod a₀) (codDom A) (a₀⦃𝐩 A⦄).sec
+
+/-- **The context of the motive is the category `a₀/A`** of the tuples `(γ, b, f : a₀ γ ⟶ b)`. -/
+recall ComprehensionCategory.OverCat.homElimCtxIso {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ}
+    (a₀ : Tm(Γ, A)) : homElimCtx a₀ ≅ Cat.of (Coslice A a₀)
+
+/-- **`r : Γ ⥤ a₀/A`, `γ ↦ (γ, a₀ γ, 𝟙)`, is a LARI**, with right adjoint the forgetful functor. -/
+recall ComprehensionCategory.OverCat.cosliceLari {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ}
+    (a₀ : Tm(Γ, A)) : (cosliceRArr a₀).Lari
+
+/-- **The substitution `r` is `r : Γ ⥤ a₀/A`**, across the isomorphism, which moves the LARI. -/
+recall ComprehensionCategory.OverCat.homElimR_homElimCtxIso {Γ : Cat.{u, u}}
+    {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)) :
+    homElimR a₀ ≫ (homElimCtxIso a₀).hom = (cosliceR a₀).toCatHom
 
 /-- The premise is a term of `D[a₀/b, refl_a₀/f]`: `r` is the extension of the section of `a₀` by
 the term `refl_a₀` of Hom-Intro. -/

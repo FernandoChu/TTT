@@ -37,10 +37,10 @@ the library is recalled with its value, so that the recall names them.
 
 Differences from the paper:
 
-* ◇-Swap (Proposition 10): a type in the empty context is a category `K`, which is a type of both
-  the category model and the contravariant one in any context (`constTy Γ K`), with the same terms.
-* Example 18 has the variables of the Hom-type in the order of the library, `b : K ▹ a : Kᵒᵖ`,
-  whose contravariant variable comes last, and a type in the empty context is a category `K`, as
+* ◇-Swap (Proposition 10): a type in the empty context is a category `A`, which is a type of both
+  the category model and the contravariant one in any context (`constTy Γ A`), with the same terms.
+* Example 18 has the variables of the Hom-type in the order of the library, `b : A ▹ a : Aᵒᵖ`,
+  whose contravariant variable comes last, and a type in the empty context is a category `A`, as
   for ◇-Swap. The twisted arrow category is the category of elements of the hom-functor.
 * Proposition 39 is in the context `A` rather than `⋆ ▹ a : A`, and Proposition 41 holds in any
   context `Γ`, for `F : Γ ⥤ Cat` and `G` into discrete categories.
@@ -141,8 +141,8 @@ recall Paper.proposition10 :
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} Straightening.IProf.{u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
         Straightening.IProf.{u, u, u} ×'
-      (∀ {Γ K : Cat.{u, u}}, Tm(Γ, CatModel.constTy Γ K) ≃ (Γ ⥤ K)) ×'
-      (∀ {Γ K : Cat.{u, u}}, Tm(Γ, CatOpModel.constTy Γ K) ≃ (Γ ⥤ K)) ×'
+      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
+      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatOpModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
       (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
         {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
         (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} {A : D.Ty Γ},
@@ -210,14 +210,14 @@ recall Paper.proposition17 :
 
 /-! ## Section 3: dependent 2-sided fibrations and twisted types -/
 
-/-- **Example 18**: for a category `K`, a type in the empty context, the context
-`b : K ▹ a : Kᵒᵖ ▹ f : Hom_K(a, b)` is the twisted arrow category of `K`, the category of elements
+/-- **Example 18**: for a category `A`, a type in the empty context, the context
+`b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` is the twisted arrow category of `A`, the category of elements
 of its hom-functor. -/
-recall Paper.twistedArrowIso (K : Cat.{u, u}) :
-    (Paper.ctx₀ ▹ Paper.closedTy K ▹
-        ((Paper.closedTy K)⦃𝐩 (Paper.closedTy K)⦄)ᵒᵖ ▹
-        homFunctor (Paper.closedTy K) : Cat.{u, u}) ≅
-      Cat.of (Functor.hom K).Elements
+recall Paper.twistedArrowIso (A : Cat.{u, u}) :
+    (Paper.ctx₀ ▹ Paper.closedTy A ▹
+        ((Paper.closedTy A)⦃𝐩 (Paper.closedTy A)⦄)ᵒᵖ ▹
+        homFunctor (Paper.closedTy A) : Cat.{u, u}) ≅
+      Cat.of (Functor.hom A).Elements
 
 /-- **Definition 19** (dependent profunctors): over `F : A ⥤ Cat`, the functors
 `(∫ (F ⋙ opFunctor')).Total ⥤ Cat`, from the context extension `A ▹ Fᵒᵖ`. -/
@@ -401,13 +401,13 @@ recall Paper.proposition38 :
           twistedDunivEquiv (σ.toFunctor ⋙ A) (SmallIDisc.pull σ B)
             (t⦃σ⦄.castTy (funTwist_pull σ A B.toFunctor)))
 
-/-- **Proposition 39** (`internal-nat-hom`): for `F G : A ⥤ K`, the terms of
-`a : A ⊢ Hom_K(F̄a, Ga)` are the natural transformations `F ⟶ G`. -/
-recall ComprehensionCategory.OverCat.natHomEquiv {A K : Cat.{u, u}} (F G : A ⥤ K) :
-    Tm(A, twistedHomAt (B := constTy A K) (Tm.ofConst F) (Tm.ofConst G)) ≃ (F ⟶ G)
+/-- **Proposition 39** (`internal-nat-hom`): for `F G : A ⥤ B`, the terms of
+`a : A ⊢ Hom_B(F̄a, Ga)` are the natural transformations `F ⟶ G`. -/
+recall ComprehensionCategory.OverCat.natHomEquiv {A B : Cat.{u, u}} (F G : A ⥤ B) :
+    Tm(A, twistedHomAt (B := constTy A B) (Tm.ofConst F) (Tm.ofConst G)) ≃ (F ⟶ G)
 
 /-- **Remark 40** (lax ends): the lifts of the diagonal through the unstraightening of a profunctor
-form its lax end, which for discrete values is its end, and for `Hom_K(F-, G-)` the natural
+form its lax end, which for discrete values is its end, and for `Hom_B(F-, G-)` the natural
 transformations `F ⟶ G`. -/
 recall Paper.remark40 :
     (∀ {A : Type u₁} [Category.{v₁} A]
@@ -419,10 +419,10 @@ recall Paper.remark40 :
         [∀ x, IsDiscrete (P.obj x)],
         DoubleDisplayed.D2SFib.Straightening.LaxEnd P ≃
           DoubleDisplayed.D2SFib.Straightening.EndSet P) ×'
-      (∀ {A : Type u₁} [Category.{v₁} A] {K : Type u₂} [Category.{v₂} K] (F G : A ⥤ K),
+      (∀ {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B] (F G : A ⥤ B),
         DoubleDisplayed.D2SFib.Straightening.EndSet
           (DoubleDisplayed.D2SFib.Straightening.homProf F G) ≃ (F ⟶ G)) ×'
-      (∀ {A : Type u₁} [Category.{v₁} A] {K : Type u₂} [Category.{v₂} K] (F G : A ⥤ K),
+      (∀ {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B] (F G : A ⥤ B),
         (DoubleDisplayed.D2SFib.Straightening.liftDisp
           (DoubleDisplayed.D2SFib.Straightening.homProf F G)).Section ≃ (F ⟶ G))
 
@@ -439,10 +439,10 @@ recall ComprehensionCategory.OverCat.yonedaEquiv {Γ : Cat.{v + 1, v + 1}} {A : 
     (F : Tm(Γ, copresheafTy Γ A)) (a₀ : Tm(Γ, CatModel.constTy Γ A)) (hE : EmptyUnique.{v + 1}) :
     Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄) ≃ Tm(Γ, appAt F a₀)
 
-/-- **Corollary 43** (Yoneda): the natural transformations `hom(a₀, -) ⟶ P` are the elements of
-`P a₀`, if empty types are unique. -/
-recall ComprehensionCategory.OverCat.yonedaCorollary {K : Cat.{v, v}} (a₀ : K) (P : K ⥤ Type v)
-    (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (Opposite.op a₀) ⟶ P) ≃ P.obj a₀
+/-- **Corollary 43** (Yoneda): the natural transformations `hom(a₀, -) ⟶ F` are the elements of
+`F a₀`, if empty types are unique. -/
+recall ComprehensionCategory.OverCat.yonedaCorollary {A : Cat.{v, v}} (a₀ : A) (F : A ⥤ Type v)
+    (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (Opposite.op a₀) ⟶ F) ≃ F.obj a₀
 
 /-! ## Appendix A: straightening and unstraightening for D2SFibs -/
 
