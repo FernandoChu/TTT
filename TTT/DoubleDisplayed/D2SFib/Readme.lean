@@ -7,7 +7,6 @@ import DoubleDisplayed.D2SFib.Straightening.Readme
 import DoubleDisplayed.D2SFib.TwoSided
 import DoubleDisplayed.D2SFib.TwoSidedEquiv
 import DoubleDisplayed.D2SFib.TwoSidedFibred
-import DoubleDisplayed.D2SFib.LaxEnd
 import DoubleDisplayed.D2SFib.RAlgebra
 import DoubleDisplayed.D2SFib.RAlgebraEquiv
 
@@ -53,10 +52,6 @@ The files are:
   two-sided fibrations with the maps over `F × G` (`TwoSidedFibStr`) are equivalent over
   `Cat × Cat` (`streetEquivFibred`), and the equivalence commutes with the inclusions into `DProf`
   and the D2SFibs over `ICat` (`streetFunctor_comp_twoSidedIncl`).
-* `LaxEnd`: for a profunctor `P : A ⋉ Aᵒᵖ ⥤ Cat`, the lifts of the diagonal through the
-  unstraightening of `P` form its lax end, an isomorphism of categories (`liftsIsoLaxEnd`); when
-  `P` has discrete values, its lax end is its end, and for `Hom_K(F-, G-)` the natural
-  transformations `F ⟶ G` (`liftsHomEquiv`).
 * `RAlgebra`: D2SFibs are split fibrations in the 2-category `SplitOpfibStr₂ A` of split
   opfibrations over `A`: the total of a split D2SFib is a split opfibration over `A`, and its
   projection to `B` is an algebra of the 2-monad of the dual comma AWFS (`ralg`), whose action
@@ -78,12 +73,6 @@ open scoped Displayed.Opfibration.Straightening
 recall DoubleDisplayed.splitD2SFibEquiv {A : Type u₁} [Category.{v₁} A] {B : Type u₂}
     [Category.{v₂} B] (E : Displayed.{v₃, u₃} (A × B)) :
     DoubleDisplayed.SplitTwoSidedFib E ≃ DoubleDisplayed.SplitD2SFib (DoubleDisplayed.ofProd E)
-
-/-- **The lifts of the diagonal through the unstraightening of a profunctor are its lax end.** -/
-recall DoubleDisplayed.D2SFib.Straightening.liftsIsoLaxEnd {A : Type u₁} [Category.{v₁} A]
-    (P : (∫ (DoubleDisplayed.constCat A A ⋙ opFunctor')).Total ⥤ Cat.{v₂, u₂}) :
-    Cat.of (DoubleDisplayed.D2SFib.Straightening.liftDisp P).Section ≅
-      Cat.of (DoubleDisplayed.D2SFib.Straightening.LaxEnd P)
 
 /-- **D2SFibs are split fibrations in the 2-category of split opfibrations**: algebras of the dual
 comma AWFS on it. -/

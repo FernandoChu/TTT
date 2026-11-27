@@ -5,9 +5,9 @@ import ComprehensionCategory.Model.OverCat.Discrete.Small
 /-!
 # Twisted directed univalence
 
-The twisted form of the paper's Proposition `dunivalence`: for a type `A` and a discrete type `B`,
-the terms of the twisted Hom-type of the universe at the codes of `A` and `B` are those of the
-twisted function type,
+The twisted form of directed univalence (`Applications/DirectedUnivalence`): for a type `A` and a
+discrete type `B`, the terms of the twisted Hom-type of the universe at the codes of `A` and `B` are
+those of the twisted function type,
 
 ```
   Tm_d(Γ, Hom_U(Ā, B)) ≅ Tm_d(Γ, Ā → B)

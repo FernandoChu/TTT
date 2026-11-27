@@ -8,31 +8,31 @@ import ComprehensionCategory.Model.OverCat.Applications.YonedaCorollary
 /-!
 # Applications
 
-The paper's Section `applications`, synthetic category theory in Twisted Type Theory, in the
-models over `Cat`. Remark `lax-ends` is not formalized.
+The paper's applications, synthetic category theory in Twisted Type Theory, in the models over
+`Cat`.
 
-* `DirectedUnivalence`: Proposition `dunivalence`. For a contravariant type `A` and a discrete type
-  `B`, the function type `A → B`, the Π-type of `B` weakened, is discrete (`funDisc`). For `A` and
+* `DirectedUnivalence`: directed univalence. For a contravariant type `A` and a discrete type `B`,
+  the function type `A → B`, the Π-type of `B` weakened, is discrete (`funDisc`). For `A` and
   `B` of level `v`, it is isomorphic to the Hom-type `Hom_U(A, B)` of the universe at their codes
   (`homU`), by a strict natural isomorphism of functors `Γ ⥤ Cat` (`dunivIso`), not an equality:
   the values of `A → B` are the sections of the constant family `B γ` over `A γ`, those of
   `Hom_U(A, B)` the `ULift`ed functors. Both types and the isomorphism are stable under
   substitution, and the isomorphism gives a bijection of terms, natural in `Γ` (`dunivTmEquiv`),
   as an isomorphism of `IDisc` (`IDisc.isoOfNatIso`, `Tm.mapEquiv`).
-* `NatHom`: Proposition `internal-nat-hom`. The twisted Hom-type `Hom_B(f̄, g)` of two terms
-  (`twistedHomAt`), the twist of the Hom-type substituted along their pairing, is the straightening
-  of a displayed category whose objects over `γ` are the morphisms `f γ ⟶ g γ` and whose morphisms
-  are the naturality squares, so its terms are the vertical natural transformations between the
-  sections of `f` and `g` (`natEquiv`), naturally in `Γ`; for functors `F G : A ⥤ B`, the natural
-  transformations `F ⟶ G` (`natHomEquiv`). The twisted Hom-type of Hom-Intro is the instance at
-  the variable, twice, by `rfl`.
-* `NatPi`: Proposition `internal-nat-pi`. For `F : Γ ⥤ Cat` and `G` into discrete categories, of
-  level `v`, the terms of `G` in context `Γ ▹ x : F` are the natural transformations `F ⟶ G`
-  (`natPiEquiv`), by the paper's chain: application of the twisted function type `F̄ → G`
-  (`Shared/FunTwist`), twisted directed univalence (`TwistedDirectedUnivalence`), and `natEquiv`
-  at the universe. The bijection sends `θ` to the transformation whose component at `γ` sends `x`
-  to the value of `θ` at `(γ, x)`, and it is natural in `Γ`.
-* `TwistedDirectedUnivalence`: the twisted form of Proposition `dunivalence`. For a type `A` and a
+* `NatHom`: natural transformations as terms of twisted Hom-types. The twisted Hom-type
+  `Hom_B(f̄, g)` of two terms (`twistedHomAt`), the twist of the Hom-type substituted along their
+  pairing, is the straightening of a displayed category whose objects over `γ` are the morphisms
+  `f γ ⟶ g γ` and whose morphisms are the naturality squares, so its terms are the vertical natural
+  transformations between the sections of `f` and `g` (`natEquiv`), naturally in `Γ`; for functors
+  `F G : A ⥤ B`, the natural transformations `F ⟶ G` (`natHomEquiv`). The twisted Hom-type of
+  Hom-Intro is the instance at the variable, twice, by `rfl`.
+* `NatPi`: natural transformations as terms in an extended context. For `F : Γ ⥤ Cat` and `G` into
+  discrete categories, of level `v`, the terms of `G` in context `Γ ▹ x : F` are the natural
+  transformations `F ⟶ G` (`natPiEquiv`), by the paper's chain: application of the twisted function
+  type `F̄ → G` (`Shared/FunTwist`), twisted directed univalence (`TwistedDirectedUnivalence`), and
+  `natEquiv` at the universe. The bijection sends `θ` to the transformation whose component at `γ`
+  sends `x` to the value of `θ` at `(γ, x)`, and it is natural in `Γ`.
+* `TwistedDirectedUnivalence`: the twisted form of directed univalence. For a type `A` and a
   discrete type `B` of level `v`, the terms of the twisted function type `Ā → B`
   (`Shared/FunTwist`) are those of the twisted Hom-type `Hom_U(Ā, B)` of the universe at their
   codes (`twistedDunivEquiv`), by a vertical isomorphism between their displayed categories, built
@@ -55,7 +55,7 @@ models over `Cat`. Remark `lax-ends` is not formalized.
   (`yonedaCorollary`), by the paper's chain in the empty context, for `A` as a type, the constant
   type at `AsSmall A`, the copresheaf `F` as a term `F : A → U_s` and `a₀ : A` the constant term:
   natural transformations `Hom_A(a₀, b) ⟶ F b` (`typeToCat` is fully faithful), terms of `F b` in
-  context `b : A ▹ f : Hom_A(a₀, b)` (`internal-nat-pi`), terms of `F b` on the coslice `a₀/A`,
+  context `b : A ▹ f : Hom_A(a₀, b)` (`natPiEquiv`), terms of `F b` on the coslice `a₀/A`,
   which that context is (`cosliceCtxIso`), and so is the context of Hom-elimination, terms of
   `F a₀` (the lemma), and the elements of `F a₀`. As the lemma, it takes the hypothesis `hE`.
 -/
@@ -233,7 +233,7 @@ end Yoneda
 
 section YonedaCorollary
 
-/-- The context of `internal-nat-pi`, of the category model, is the coslice `a₀/A`, as is that of
+/-- The context of `natPiEquiv`, of the category model, is the coslice `a₀/A`, as is that of
 Hom-elimination. -/
 recall ComprehensionCategory.OverCat.cosliceCtxIso {A : Cat.{v, v}} (a₀ : A) :
     cosliceCtx a₀ ≅ Cat.of (cosliceCat A a₀)

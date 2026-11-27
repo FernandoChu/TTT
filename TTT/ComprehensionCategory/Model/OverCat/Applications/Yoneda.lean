@@ -7,9 +7,9 @@ import ComprehensionCategory.Model.OverCat.Shared.TwistDisc
 /-!
 # The Yoneda lemma
 
-The paper's lemma before the Yoneda corollary (`lem:yoneda`): for a type `A` in the empty context,
-a context `Γ` and terms `F : A → U_s` and `a₀ : A` in context `Γ`, the terms of `F b` in the context
-of Hom-elimination are those of `F a₀`:
+The paper's lemma before the Yoneda corollary: for a type `A` in the empty context, a context `Γ`
+and terms `F : A → U_s` and `a₀ : A` in context `Γ`, the terms of `F b` in the context of
+Hom-elimination are those of `F a₀`:
 
 ```
   Tm(Γ ▹ b : A ▹ f : Homₐ(ā₀, b), F b) ≅ Tm(Γ, F a₀)          (yonedaEquiv)

@@ -8,19 +8,19 @@ The paper's Yoneda corollary: for a category `A`, a copresheaf `F : A → Set` a
 `a₀ ∈ A`, the natural transformations `hom_A(a₀, -) ⟶ F` are the elements of `F a₀`
 (`yonedaCorollary`). Here `A : Cat.{v, v}` is small, so that its Hom-functor
 `coyoneda.obj (op a₀) : A ⥤ Type v` and the copresheaf `F : A ⥤ Type v` have the level `v` of the
-types of the universes, as Proposition `internal-nat-pi` requires (`natPiEquiv`,
-`Applications/NatPi`). As a type in the empty context, `A` is the constant type at the category
-`AsSmall A` of level `v + 1` (`smallTy A`).
+types of the universes, as the natural transformations as terms in an extended context require
+(`natPiEquiv`, `Applications/NatPi`). As a type in the empty context, `A` is the constant type at
+the category `AsSmall A` of level `v + 1` (`smallTy A`).
 
 As in the paper, the bijection is the chain, in the empty context `⋄` (`emptyCtx`, the category
 with one object), which `yonedaCorollary` follows step by step as a `calc`:
 
 ```
   (hom(a₀, -) ⟶ F) ≅ Nat(Hom_A(a₀, b), F b)             (natTransEquiv)
-                   ≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)   (natPiEquiv, internal-nat-pi)
+                   ≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)   (natPiEquiv)
                    ≅ Tm(a₀/A, F b)                       (cosliceCtxIso)
-                   ≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)   (homElimCtxIso, prop:hom-elim)
-                   ≅ Tm(⋄, F a₀)                         (yonedaEquiv, lem:yoneda)
+                   ≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)   (homElimCtxIso)
+                   ≅ Tm(⋄, F a₀)                         (yonedaEquiv)
                    ≅ F a₀                                (emptyCtxTmEquiv, appAtValueEquiv)
 ```
 
@@ -31,15 +31,15 @@ with one object), which `yonedaCorollary` follows step by step as a `calc`:
   propositionally, through `piApp_piLam`. This equality is used at both ends of the chain.
 * The natural transformations `hom(a₀, -) ⟶ F` of `Type`-valued functors are those of the functors
   into discrete categories (`typeToCat`, which is fully faithful) on `⋄ ▹ b : A`, which is
-  equivalent to `A` (`ctxEquiv`). These are the natural transformations of `internal-nat-pi`, for
+  equivalent to `A` (`ctxEquiv`). These are the natural transformations of `natPiEquiv`, for
   the type `Hom_A(a₀, b)` of the category model in context `⋄ ▹ b : A` (`homFrom a₀`).
-* The paper notes that the context `b : A ▹ f : Hom_A(a₀, b)` of `internal-nat-pi`, an extension
+* The paper notes that the context `b : A ▹ f : Hom_A(a₀, b)` of `natPiEquiv`, an extension
   of the category model, is the coslice category `a₀/A`, and that the proof of Hom-Elim shows the
   context `b : A ▹ᵈ f : Homₐ(ā₀, b)` of Hom-elimination, an extension of the displayed model, to
   be `a₀/A` too. So the chain goes through the terms of `F b` on the category `a₀/A` of
   `Shared/HomElim` (`Coslice`), whose objects are the morphisms `f : a₀ ⟶ b`, and whose morphisms
   over `β` are proofs of `f ≫ β = f'`: `F b` is substituted along its codomain `(⋆, b, f) ↦ (⋆, b)`
-  (`cosliceCod`). The context of `internal-nat-pi` is `a₀/A` (`cosliceCtxIso`), with `f` an object
+  (`cosliceCod`). The context of `natPiEquiv` is `a₀/A` (`cosliceCtxIso`), with `f` an object
   of the discrete category `Hom_A(a₀, b)`, and that of Hom-elimination is `a₀/A` by the
   isomorphism of the proof of Hom-Elim (`homElimCtxIso`), with `f` an object of the twisted
   Hom-type. The functors only change the forms of `f` and of the equations, and lie over
@@ -278,23 +278,23 @@ def appAtValueEquiv : ((appAt (copresheafTm F) (ptTm a₀)).obj star : Type (v +
 
 /-- **The paper's Yoneda corollary**: for a small category `A`, a copresheaf `F : A ⥤ Type v` and
 an object `a₀`, the natural transformations `hom(a₀, -) ⟶ F` are the elements of `F a₀`. As in the
-paper, for the copresheaf `F` as a term `F : A → U_s` and the term `a₀ : A`, by `internal-nat-pi`
+paper, for the copresheaf `F` as a term `F : A → U_s` and the term `a₀ : A`, by `natPiEquiv`
 for `Hom_A(a₀, b)` and `F b`, and the lemma before the corollary, in the empty context. -/
 def yonedaCorollary (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (op a₀) ⟶ F) ≃ F.obj a₀ :=
   calc (coyoneda.obj (op a₀) ⟶ F)
       -- `≅ Nat(Hom_A(a₀, b), F b)`
       ≃ (homFrom a₀ ⟶ (appDisc (copresheafTm F)).toFunctor) := natTransEquiv a₀ F
-    -- `≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)`, by `internal-nat-pi`
+    -- `≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)`, by `natPiEquiv`
     _ ≃ Tm(cosliceCtx a₀,
           (CatModel.lift (appDisc (copresheafTm F)).toFunctor)⦃𝐩 (CatModel.lift (homFrom a₀))⦄) :=
         (natPiEquiv (homFrom a₀) (appDisc (copresheafTm F))).symm
     -- `≅ Tm(a₀/A, F b)`
     _ ≃ Tm(Cat.of (cosliceCat A a₀), (app (copresheafTm F))⦃cosliceCod (ptTm a₀)⦄) :=
         (Tm.pullIsoEquiv (cosliceCtxIso a₀) _ _ (by kernel_rfl')).symm
-    -- `≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)`, as in the proof of `prop:hom-elim`
+    -- `≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)`, as in the proof of Hom-Elim
     _ ≃ Tm(homElimCtx (ptTm a₀), (app (copresheafTm F))⦃homElimCod (ptTm a₀)⦄) :=
         Tm.pullIsoEquiv (homElimCtxIso (ptTm a₀)) _ _ (by kernel_rfl')
-    -- `≅ Tm(⋄, F a₀)`, by `lem:yoneda`
+    -- `≅ Tm(⋄, F a₀)`, by the lemma before the corollary
     _ ≃ Tm(emptyCtx, appAt (copresheafTm F) (ptTm a₀)) := yonedaEquiv _ _ hE
     -- `≅ F a₀`
     _ ≃ F.obj a₀ := (emptyCtxTmEquiv _).trans (appAtValueEquiv a₀ F)

@@ -65,32 +65,33 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   Mathlib's bicategory of profunctors `ProfCat`), `CodCatEquiv/` (the equivalence
   `DisplayedCat ≃ cod Cat` over `Cat`, taking total categories), and `Discrete/` (discrete
   opfibrations, equivalent over `Cat` to the functors into discrete categories).
-- `ComprehensionCategory/`: comprehension categories, their type formers, and models: four
-  models over `Cat` (`Model/OverCat/`), all with Σ-types and unit types:
-  the category model, with opposite types and Coquand-style universes of its types, of the
-  discrete types and of the contravariant types, the contravariant category model of functors
-  `Γᵒᵖ ⥤ Cat`, with opposite types, its discrete submodel of functors into discrete categories,
-  whose type formers the inclusion preserves strictly, and the displayed category model of lax
-  normal functors into profunctors, into which the category model and the contravariant one are
-  included by strict maps preserving Σ-types and unit types; with the type formers relating them,
-  such as the Hom-types of the category model in the discrete model, of two terms or in context
-  form, with Hom-Disc for discrete types under the uniqueness of empty types, the twist of types
-  of the category model into types of the displayed model, which does nothing along a variable of
-  a discrete type (Twist-Disc), the twisted Hom-types, whose context extension is that by the
-  arrow categories, their term `refl` through it, and their elimination and
-  computation rules, based at a term and stable under substitution, as chosen lifts of the comma AWFS on `Cat`, the Π-types of the category model over
-  the contravariant one, whose values are the categories of sections over the fibres, the terms of
-  the opposite of a Σ-type, pairs of a term and a term of a twist, and those of the twisted
-  function type `Ā → B`, the terms of `B` in context `Γ ▹ a : A`, both naturally in `Γ`. The paper's applications use them
-  (`Model/OverCat/Applications/`): directed univalence, a natural isomorphism between the function
-  type into a discrete type and the Hom-type of the universe, and its twisted form, a natural
-  bijection between the terms of `Ā → B` and of `Hom_U(Ā, B)`, the natural transformations as the
-  terms of twisted Hom-types and of discrete types in an extended context, the bijection of the
-  lemma before the Yoneda corollary, by Hom-Elim, and the Yoneda corollary, through it and
-  `internal-nat-pi`. The models of fibrations,
-  the displayed categories, split (op)fibrations and discrete opfibrations with their total
-  categories as comprehension, are full split comprehension categories, and the unstraightenings
-  from the four category models to them are strict maps preserving the chosen lifts.
+- `ComprehensionCategory/`: comprehension categories, the categories with families (CwFs) of the
+  split ones, their type formers, and models: four models over `Cat` (`Model/OverCat/`), all with
+  Σ-types and unit types: the category model, with opposite types and Coquand-style universes of its
+  types, of the discrete types and of the contravariant types, the contravariant category model of
+  functors `Γᵒᵖ ⥤ Cat`, with opposite types, its discrete submodel of functors into discrete
+  categories, whose type formers the inclusion preserves strictly, and the displayed category model
+  of lax normal functors into profunctors, into which the category model and the contravariant one
+  are included by strict maps preserving Σ-types and unit types; with the type formers relating
+  them, such as the Hom-types of the category model in the discrete model, of two terms or in
+  context form, with Hom-Disc for discrete types under the uniqueness of empty types, the twist of
+  types of the category model into types of the displayed model, which does nothing along a variable
+  of a discrete type (Twist-Disc), the twisted Hom-types, whose context extension is that by the
+  arrow categories, their term `refl` through it, and their elimination and computation rules, based
+  at a term and stable under substitution, as chosen lifts of the comma AWFS on `Cat`, the Π-types
+  of the category model over the contravariant one, whose values are the categories of sections over
+  the fibres, the terms of the opposite of a Σ-type, pairs of a term and a term of a twist, and
+  those of the twisted function type `Ā → B`, the terms of `B` in context `Γ ▹ a : A`, both
+  naturally in `Γ`. The paper's applications use them (`Model/OverCat/Applications/`): directed
+  univalence, a natural isomorphism between the function type into a discrete type and the Hom-type
+  of the universe, and its twisted form, a natural bijection between the terms of `Ā → B` and of
+  `Hom_U(Ā, B)`, the natural transformations as the terms of twisted Hom-types and of discrete types
+  in an extended context, the bijection of the lemma before the Yoneda corollary, by Hom-Elim, and
+  the Yoneda corollary, through it and the natural transformations as terms in an extended context.
+  The models of fibrations, the displayed categories, split (op)fibrations and discrete opfibrations
+  with their total categories as comprehension, are full split comprehension categories, and the
+  unstraightenings from the four category models to them are strict maps preserving the chosen
+  lifts.
 - `DoubleDisplayed/`: categories doubly displayed over a displayed category, their functors,
   equivalences and fibrations, and dependent 2-sided fibrations with their straightening: an
   equivalence between dependent profunctors over `ICatStr` and D2SFibs over `SplitOpfibStr`, over
@@ -98,14 +99,13 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   one indexed category. Street's split two-sided fibrations are the D2SFibs over constant families,
   and Street's equivalence between them and profunctors is that restriction, over a constant family;
   fibred over `Cat × Cat`, it commutes with the inclusions into dependent profunctors and D2SFibs.
-  The lifts of the diagonal through the unstraightening of a profunctor form its lax end, and for
-  given pushforwards, the D2SFibs are the split fibrations in the 2-category of split opfibrations,
-  the algebras of the dual comma AWFS.
+  For given pushforwards, the D2SFibs are the split fibrations in the 2-category of split
+  opfibrations, the algebras of the dual comma AWFS.
 - `Paper/`: the paper. `Readme.lean` restates its numbered definitions and results, one `recall`
   each, in the paper's order, those that the library splits into several declarations bundled with
   `∧` and `×` in `Statements.lean`. `HomContexts.lean` proves that the context extended by a
-  Hom-type is the twisted arrow category (Example 18). That by its twist it is the arrow category
-  (Proposition 31) is in the library, since Hom-Intro is defined through it.
+  Hom-type is the twisted arrow category. That by its twist it is the arrow category (`twistHomIso`)
+  is in the library, since Hom-Intro is defined through it.
 
 ## Building
 

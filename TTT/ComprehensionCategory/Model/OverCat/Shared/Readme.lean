@@ -54,7 +54,7 @@ their conclusion a type of another, in a context of the first.
 * `TwistHom`: the context `Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b)` of the twisted Hom-type of a type
   `A` of the category model is `Γ ▹ A^→`, the context extension by the type `γ ↦ A(γ)^→` of the
   arrow categories of the values of `A`, and its projection to `Γ ▹ b : A ▹ a : A` is fibrewise
-  `⟨cod, dom⟩` (the paper's Proposition 31).
+  `⟨cod, dom⟩` (`twistHomIso`).
 * `HomIntro`: the twisted Hom-type `Γ ▹ a : A ⊢ Homₐ(ā, a)` of a type `A` of the category model, a
   type of the displayed model whose objects over `(γ, a)` are the endomorphisms of `a`, derived from
   `Hom[A]` by twist and substitution along the diagonal; and, for a term `a₀` of `A`, the term
@@ -81,7 +81,7 @@ their conclusion a type of another, in a context of the first.
 * `HomElim`: Hom-Elim and Hom-Comp, based at a term `a₀` of `A`. For a
   motive `D` of the category model in context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)`, whose Hom-type is the
   twisted one substituted along `[a₀/a]`, and which is, as in the paper, the pullback of
-  `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`, by Proposition 31, hence the category `a₀/A`
+  `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`, by `twistHomIso`, hence the category `a₀/A`
   (defined on its own, and isomorphic to the context), a term `d` of `D[a₀/b, refl_a₀/f]` in
   context `Γ` gives the term `j(f, d)` of `D`, with `j(refl_a₀, d) ≡ d`, stable under
   substitution. As in the paper, `j` is the chosen lift of the comma AWFS on `Cat` from the left
@@ -231,7 +231,7 @@ recall ComprehensionCategory.OverCat.twistedHom_eq {Γ : Cat.{u, u}} (A : ICatLa
     :
     twistedHom A = (twist (homFunctor A))⦃diag A⦄
 
-/-- **The context of the twisted Hom-type is `Γ ▹ A^→`** (Proposition 31). -/
+/-- **The context of the twisted Hom-type is `Γ ▹ A^→`**. -/
 recall ComprehensionCategory.OverCat.twistHomIso {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) :
     ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ arrowTy A
 
@@ -339,7 +339,7 @@ displayed model. -/
 example : homElimCtx a₀ = (Γ ▹ A ▹ (twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄ : Cat.{u, u}) :=
   rfl
 
-/-- **Substituting `a₀` in Proposition 31**: the context of the motive is `a₀/A`, the pullback of
+/-- **Substituting `a₀` in `twistHomIso`**: the context of the motive is `a₀/A`, the pullback of
 `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ b : A ▹ a : A` along `[a₀/a]`. -/
 recall ComprehensionCategory.OverCat.homElimCtx_isPullback {Γ : Cat.{u, u}}
     {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)) :

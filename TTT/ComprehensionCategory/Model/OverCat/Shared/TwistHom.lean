@@ -6,13 +6,12 @@ import Tactic.KernelTactic
 /-!
 # The context of the twisted Hom-type is the arrow category
 
-The paper's Proposition 31 (`prop:twist-hom`). For a type `A` in context `Γ`, the twist of the
-Hom-type, `Γ ▹ b : A ▹ a : A ⊢ Hom_A(ā, b)`, is a type of the displayed model (`Shared/Twist`), and
-the context extension by it is the total category of `twistDisp (homFunctor A)` (`ext_twist`). Its
-objects are the tuples `(γ, b, a, f : a ⟶ b)`, and its morphisms
-`(γ, b, a, f) ⟶ (γ', b', a', f')` the tuples `(φ, β, α, e)` with `φ : γ ⟶ γ'`, `β : A φ b ⟶ b'`,
-`α : A φ a ⟶ a'` and `e : A φ f ≫ β = α ≫ f'`. So it is **`Γ ▹ A^→`**, the context extension by
-the type `A^→ : γ ↦ A(γ)^→` of the arrow categories of the values of `A` (`arrowTy`,
+For a type `A` in context `Γ`, the twist of the Hom-type, `Γ ▹ b : A ▹ a : A ⊢ Hom_A(ā, b)`, is a
+type of the displayed model (`Shared/Twist`), and the context extension by it is the total category
+of `twistDisp (homFunctor A)` (`ext_twist`). Its objects are the tuples `(γ, b, a, f : a ⟶ b)`, and
+its morphisms `(γ, b, a, f) ⟶ (γ', b', a', f')` the tuples `(φ, β, α, e)` with `φ : γ ⟶ γ'`,
+`β : A φ b ⟶ b'`, `α : A φ a ⟶ a'` and `e : A φ f ≫ β = α ≫ f'`. So it is **`Γ ▹ A^→`**, the context
+extension by the type `A^→ : γ ↦ A(γ)^→` of the arrow categories of the values of `A` (`arrowTy`,
 `twistHomIso`), and under this isomorphism the projection to `Γ ▹ b : A ▹ a : A` is fibrewise
 `⟨cod, dom⟩` (`codDom`, `twistHomIso_hom_codDom`). Hom-Intro is defined through it
 (`Shared/HomIntro`).
@@ -79,8 +78,7 @@ def twistHomFrom : (Γ ▹ arrowTy A : Cat.{u, u}) ⥤ twistHomCtx A where
   map_id _ := by kernel_rfl'
   map_comp _ _ := by kernel_rfl'
 
-/-- **Proposition 31**: the context `Γ ▹ b : A ▹ a : A ▹ f : Hom_A(ā, b)` of the twisted Hom-type is
-`Γ ▹ A^→`. -/
+/-- **The context `Γ ▹ b : A ▹ a : A ▹ f : Hom_A(ā, b)` of the twisted Hom-type is `Γ ▹ A^→`**. -/
 def twistHomIso : ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ arrowTy A where
   hom := (twistHomTo A).toCatHom
   inv := (twistHomFrom A).toCatHom

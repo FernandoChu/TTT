@@ -3,8 +3,7 @@ import ComprehensionCategory.Model.OverCat.Applications.TwistedDirectedUnivalenc
 /-!
 # Natural transformations as terms of a dependent type
 
-The paper's Proposition `internal-nat-pi`: for `F : Γ ⥤ Cat` and a copresheaf `G : Γ ⥤ Cat` into
-discrete categories, of level `v`, the terms
+For `F : Γ ⥤ Cat` and a copresheaf `G : Γ ⥤ Cat` into discrete categories, of level `v`, the terms
 
 ```
   Γ ▹ x : F ⊢ θ : G
@@ -69,9 +68,9 @@ def codeNatEquiv :
   right_inv _ := rfl
 
 variable (F G) in
-/-- **The paper's Proposition `internal-nat-pi`**: the terms of `G` in context `Γ ▹ x : F` are the
-natural transformations `F ⟶ G`, through `F̄ → G`, `Hom_U(F̄, G)` and the natural transformations
-between the codes. -/
+/-- **Natural transformations as terms in an extended context**: the terms of `G` in context
+`Γ ▹ x : F` are the natural transformations `F ⟶ G`, through `F̄ → G`, `Hom_U(F̄, G)` and the
+natural transformations between the codes. -/
 def natPiEquiv :
     Tm(Γ ▹ CatModel.lift F, (CatModel.lift G.toFunctor)⦃𝐩 (CatModel.lift F)⦄) ≃
       (F ⟶ G.toFunctor) :=

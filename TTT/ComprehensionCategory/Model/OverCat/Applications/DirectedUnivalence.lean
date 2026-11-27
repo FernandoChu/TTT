@@ -6,8 +6,8 @@ import ComprehensionCategory.Model.OverCat.Discrete.Small
 /-!
 # Directed univalence
 
-The paper's Proposition `dunivalence`: for a contravariant type `A` and a discrete type `B`, the
-terms of the Hom-type of the universe at their codes are those of the function type:
+As in the paper, for a contravariant type `A` and a discrete type `B`, the terms of the Hom-type of
+the universe at their codes are those of the function type:
 
 ```
   Tm_s(Γ, Hom_U(A, B)) ≅ Tm(Γ, A → B)
@@ -242,9 +242,8 @@ theorem dunivIso_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
   kernel_rfl'
 
 variable (A B) in
-/-- **Directed univalence for terms** (paper, `dunivalence`): the terms of `A → B` are those of
-`Hom_U(A, B)`. Through `forgetComprehensionMap.tmEquiv`, the former are the terms of the Π-type of
-the category model. -/
+/-- **Directed univalence for terms**: the terms of `A → B` are those of `Hom_U(A, B)`. Through
+`forgetComprehensionMap.tmEquiv`, the former are the terms of the Π-type of the category model. -/
 def dunivTmEquiv : Tm(Γ, funU A B) ≃ Tm(Γ, homU A B) :=
   Tm.mapEquiv (IDisc.isoOfNatIso (dunivIso A B))
 

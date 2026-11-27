@@ -7,14 +7,14 @@ import Tactic.KernelTactic
 /-!
 # The context extension by a Hom-type
 
-The paper's Example 18: extending a context by the Hom-type gives the twisted arrow category. The
+The paper's Example 23: extending a context by the Hom-type gives the twisted arrow category. The
 Hom-type is `Hom[A]`, a type of the discrete model regarded as a type of the category model
 (`homFunctor A`, which is its image by the inclusion of the discrete model, by `rfl`:
 `forget_hom`). As in the library, it takes its contravariant variable last: its context is
-`Γ ▹ b : A ▹ a : Aᵒᵖ`. Proposition 31, that extending by its twist gives the arrow category, is in
+`Γ ▹ b : A ▹ a : Aᵒᵖ`. Proposition 36, that extending by its twist gives the arrow category, is in
 the library (`OverCat/Shared/TwistHom`), since Hom-Intro is defined through it.
 
-## Example 18: the twisted arrow category
+## Example 23: the twisted arrow category
 
 A type in the empty context `⋄` is a category `A` (`closedTy A`, the constant type). The context
 `⋄ ▹ b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` (`homCtx A`) has the triples `(b, a, f : a ⟶ b)` as
@@ -41,7 +41,7 @@ theorem forget_hom {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) :
     forgetComprehensionMap.toPre.obj Hom[A] = homFunctor A :=
   rfl
 
-/-! ## Example 18: the twisted arrow category -/
+/-! ## Example 23: the twisted arrow category -/
 
 section TwistedArrow
 
@@ -82,7 +82,7 @@ def twistedArrowFrom : (Functor.hom A).Elements ⥤ homCtx A where
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- **Example 18**: the context `b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` is the twisted arrow category
+/-- **Example 23**: the context `b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` is the twisted arrow category
 of `A`, the category of elements of its hom-functor. -/
 def twistedArrowIso : homCtx A ≅ Cat.of (Functor.hom A).Elements where
   hom := (twistedArrowTo A).toCatHom

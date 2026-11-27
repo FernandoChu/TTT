@@ -1,6 +1,7 @@
 import ComprehensionCategory.Basic
 import ComprehensionCategory.Map
 import ComprehensionCategory.Term
+import ComprehensionCategory.CwF
 import ComprehensionCategory.TypeFormers.Pi
 import ComprehensionCategory.TypeFormers.Sigma
 import ComprehensionCategory.TypeFormers.Unit
@@ -24,6 +25,13 @@ Comprehension categories as displayed categories, their type formers, and models
   `x` of `A` and a term of `T⦃x⦄` (`Tm.sigmaEquiv`). A vertical morphism of types maps their
   terms (`Tm.map`), naturally in `Γ` (`Tm.map_pull`), so isomorphic types have the same terms
   (`Tm.mapEquiv`).
+* `CwF`: categories with families (Dybjer, `CwF`), with presheaves of types `Ty : Cᵒᵖ ⥤ Type`
+  and of terms on its category of elements, and a context extension with a projection and a
+  variable that represents the pairs of a morphism and a term. A split comprehension category is
+  a CwF (`toCwF`), whose types and terms are those of the comprehension category, by `rfl`, with
+  the variable `Tm.var A : Tm(Γ ▹ A, A⦃𝐩 A⦄)`, the term of the identity of `Γ ▹ A`, and the
+  extension `consSec` as pairing: every `s : Δ ⟶ Γ ▹ A` is the extension of `s ≫ 𝐩 A` by the
+  variable substituted along `s` (`consSec_var_pull`).
 * `Map`: maps of comprehension categories over a functor of the bases, with a comparison
   `F.obj (Γ ▹ A) ⟶ F.obj Γ ▹ M.obj A`, and their pseudo and strict versions. Strict maps preserve
   the chosen lifts and send terms to terms, and over the identity, the terms of `A` are those of
@@ -130,6 +138,17 @@ comprehension category. -/
 recall Displayed.Tm.pull_comp {C : Type u} [Category.{v} C] {D : Displayed.{v₂, u₂} C}
     [SplitComprehension D] {Γ : C} {A : D.Ty Γ} {Δ Θ : C} (τ : Θ ⟶ Δ) (σ : Δ ⟶ Γ)
     (t : Tm(Γ, A)) : t⦃τ ≫ σ⦄ = t⦃σ⦄⦃τ⦄
+
+/-- A split comprehension category is a CwF, whose terms are the sections of the projections. -/
+recall Displayed.toCwF_tm_obj {C : Type u} [Category.{v} C] {D : Displayed.{v₂, u₂} C}
+    [SplitComprehension D] {Γ : C} (A : D.Ty Γ) :
+    D.toCwF.Tm.obj (D.toCwF.Ty.elementsMk (Opposite.op Γ) A) = Tm(Γ, A)
+
+/-- Every morphism into `Γ ▹ A` is the extension of its projection by the variable substituted
+along it. -/
+recall Displayed.consSec_var_pull {C : Type u} [Category.{v} C] {D : Displayed.{v₂, u₂} C}
+    [SplitComprehension D] {Δ Γ : C} {A : D.Ty Γ} (s : Δ ⟶ Γ ▹ A) :
+    consSec (s ≫ 𝐩 A) (Tm.var A)⦃s⦄ = s
 
 /-- A universe classifies the types of `E`, naturally. -/
 recall Displayed.code_pull {C : Type u} [Category.{v} C] {D : Displayed.{v₂, u₂} C}

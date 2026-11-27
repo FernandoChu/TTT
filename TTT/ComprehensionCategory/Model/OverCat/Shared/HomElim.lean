@@ -6,8 +6,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 # Hom-elimination
 
 For a type `A` of the category model in context `Γ` and a term `a₀` of `A`, the category model
-validates the elimination and computation rules of the Hom-types based at `a₀` (paper,
-`prop:hom-elim`):
+validates the elimination and computation rules of the Hom-types based at `a₀`:
 
 ```
      Γ ⊢ A type      Γ ⊢ a₀ : A
@@ -24,21 +23,21 @@ of the rules are those of the internal language, built from the comprehension st
 
 * `(a₀⦃𝐩 A⦄).sec : Γ ▹ b : A ⟶ Γ ▹ b : A ▹ a : A` is the substitution `[a₀/a]`, the
   section of `a₀` weakened to `Γ ▹ A`. It is `(γ, b) ↦ (γ, b, a₀ γ)`.
-* The type `Γ ▹ b : A ⊢ Homₐ(ā₀, b)` is the twist of the Hom-type
-  `Γ ▹ b : A ▹ a : A ⊢ Homₐ(ā, b)` (`Shared/Twist`, `Shared/HomIntro`) substituted along
-  it. The context `homElimCtx a₀` that it extends, in the displayed model, is obtained as in the
-  paper by substituting `a₀` in Proposition 31 (`Shared/TwistHom`): it is the pullback of the
-  fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]` (`homElimCtx_isPullback`), the
-  substitution square of `[a₀/a]` pasted with the isomorphism of Proposition 31, through
-  `homElimArrow a₀ : (γ, b, f) ↦ (γ, f)`. So its objects are the tuples `(γ, b, f : a₀ γ ⟶ b)`,
-  and its morphisms the tuples `(θ, β, e)` with `e` a proof of `A θ f ≫ β = a₀ θ ≫ f'`, the
-  commutative square of their image in `Γ ▹ A^→`, a morphism of arrows with components `a₀ θ` and
-  `β` (`homElimCtx_w`). That is, it is **the category `a₀/A`** of the paper, which is defined on
-  its own (`Coslice A a₀`), with objects `(γ, b, f)` and morphisms `(θ, β)` making the square
-  commute (`Coslice.Hom.w`), so that its fibre over `γ` is the coslice `a₀ γ / A γ`
-  (`homElimCtxIso : homElimCtx a₀ ≅ a₀/A`, by functors that re-bracket the tuples, inverse in
-  the kernel). Its projections are `homElimCod a₀` to `Γ ▹ A`, that of the Hom-type, and
-  `homElimRet a₀` to `Γ`, that of `a₀/A`, which is `homElimCod a₀ ≫ 𝐩 A` by `rfl`.
+* The type `Γ ▹ b : A ⊢ Homₐ(ā₀, b)` is the twist of the Hom-type `Γ ▹ b : A ▹ a : A ⊢ Homₐ(ā, b)`
+  (`Shared/Twist`, `Shared/HomIntro`) substituted along it. The context `homElimCtx a₀` that it
+  extends, in the displayed model, is obtained as in the paper by substituting `a₀` in the
+  isomorphism `twistHomIso : Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b) ≅ Γ ▹ A^→` (`Shared/TwistHom`): it
+  is the pullback of the fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`
+  (`homElimCtx_isPullback`), the substitution square of `[a₀/a]` pasted with `twistHomIso`, through
+  `homElimArrow a₀ : (γ, b, f) ↦ (γ, f)`. So its objects are the tuples `(γ, b, f : a₀ γ ⟶ b)`, and
+  its morphisms the tuples `(θ, β, e)` with `e` a proof of `A θ f ≫ β = a₀ θ ≫ f'`, the commutative
+  square of their image in `Γ ▹ A^→`, a morphism of arrows with components `a₀ θ` and `β`
+  (`homElimCtx_w`). That is, it is **the category `a₀/A`** of the paper, which is defined on its own
+  (`Coslice A a₀`), with objects `(γ, b, f)` and morphisms `(θ, β)` making the square commute
+  (`Coslice.Hom.w`), so that its fibre over `γ` is the coslice `a₀ γ / A γ`
+  (`homElimCtxIso : homElimCtx a₀ ≅ a₀/A`, by functors that re-bracket the tuples, inverse in the
+  kernel). Its projections are `homElimCod a₀` to `Γ ▹ A`, that of the Hom-type, and `homElimRet a₀`
+  to `Γ`, that of `a₀/A`, which is `homElimCod a₀ ≫ 𝐩 A` by `rfl`.
 * The substitution `[a₀/b, refl_a₀/f]` is `r = homElimR a₀ = consSec a₀.sec (reflAt a₀)`, the
   extension of the section of `a₀` by the term `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)` of Hom-Intro
   (`reflAt`, `Shared/HomIntro`), whose type is the Hom-type above substituted along the section of
@@ -50,7 +49,7 @@ These compute by the rules of `OverCat/Cat/TermRules`: the first component of `a
 (`Tm.sec_obj_fst`, `Tm.sec_map_base`), and the section of a substituted term is that of the
 reindexed section (`Tm.pull_sec`). So the values `a₀ γ : A γ`, those of the section
 `Tm.toSection a₀`, need no transport, the objects and morphisms of `homElimCtx a₀` are the tuples
-above by `rfl`, as they are through Proposition 31, and `homElimCtx a₀⦃σ⦄` is the category of the
+above by `rfl`, as they are through `twistHomIso`, and `homElimCtx a₀⦃σ⦄` is the category of the
 reindexed section.
 
 The Hom-type based at `a₀` is stable under substitution: along `𝐪(σ, A)`, it is that of `A⦃σ⦄`
@@ -132,15 +131,15 @@ def homElimCod : homElimCtx a₀ ⟶ Γ ▹ A :=
   𝐩 ((twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄)
 
 /-- **The context of Hom-elimination in `Γ ▹ A^→`**, `(γ, b, f) ↦ (γ, f : a₀ γ ⟶ b)`: the
-substitution `𝐪([a₀/a], Homₐ(ā, b))` into the context of the twisted Hom-type, followed by the
-isomorphism of Proposition 31. -/
+substitution `𝐪([a₀/a], Homₐ(ā, b))` into the context of the twisted Hom-type, followed by
+`twistHomIso`. -/
 def homElimArrow : homElimCtx a₀ ⟶ Γ ▹ arrowTy A :=
   𝐪((a₀⦃𝐩 A⦄).sec, twist (homFunctor A)) ≫ (twistHomIso A).hom
 
-/-- **Substituting `a₀` in Proposition 31**: the context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` is the
+/-- **Substituting `a₀` in `twistHomIso`**: the context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` is the
 pullback of the fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ b : A ▹ a : A` along `[a₀/a]`, the category
 `a₀/A` of the arrows of the `A γ` out of `a₀ γ`: the substitution square of `[a₀/a]`, pasted with
-the isomorphism of Proposition 31, which lies over `Γ ▹ b : A ▹ a : A`. -/
+`twistHomIso`, which lies over `Γ ▹ b : A ▹ a : A`. -/
 theorem homElimCtx_isPullback :
     IsPullback (homElimArrow a₀) (homElimCod a₀) (codDom A) (a₀⦃𝐩 A⦄).sec := by
   have := (isPullback_q _ (a₀⦃𝐩 A⦄).sec (twist (homFunctor A))).paste_horiz
@@ -240,7 +239,7 @@ def ofCoslice : Coslice A a₀ ⥤ homElimCtx a₀ where
   map_comp _ _ := by kernel_rfl'
 
 /-- **The context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` is the category `a₀/A`**, as in the paper,
-substituting `a₀` in Proposition 31 (`homElimCtx_isPullback`, `homElimCtx_w`). The two functors
+substituting `a₀` in `twistHomIso` (`homElimCtx_isPullback`, `homElimCtx_w`). The two functors
 only re-bracket the tuples `(γ, b, f)` and `(θ, β, e)`, and are inverse in the kernel. -/
 def homElimCtxIso : homElimCtx a₀ ≅ Cat.of (Coslice A a₀) where
   hom := (toCoslice a₀).toCatHom
@@ -312,7 +311,7 @@ def homElimR : Γ ⟶ homElimCtx a₀ :=
   consSec a₀.sec (reflAt a₀)
 
 /-- **`r` is the section `γ ↦ (γ, 𝟙 (a₀ γ))` of `Γ ▹ A^→` of Hom-Intro**, through
-Proposition 31. -/
+`twistHomIso`. -/
 theorem homElimR_homElimArrow : homElimR a₀ ≫ homElimArrow a₀ = (idArrow a₀).sec := by
   kernel_rfl'
 

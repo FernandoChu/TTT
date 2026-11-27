@@ -38,13 +38,12 @@ term of it:
   substituted along `[a₀/a] : Γ ▹ b : A ⟶ Γ ▹ b : A ▹ a : A`, the section `(a₀⦃𝐩 A⦄).sec` of `a₀`
   weakened to `Γ ▹ A`, and then along `[a₀/b]`, the section of `a₀`. Its terms are the morphisms
   `Γ ⟶ Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b)` over `⟨a₀, a₀⟩`, the composite of the two sections
-  (`Tm.liftEquiv`). As in the paper, `reflAt a₀` is the term of `r : γ ↦ (γ, 𝟙 (a₀ γ))`, the
-  section of `Γ ▹ A^→` of the identities of the values of `a₀` (`idArrow`), sent to that context
-  by the isomorphism `Γ ▹ A^→ ≅ Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b)` of Proposition 31
-  (`twistHomIso`, `Shared/TwistHom`), which lies over `⟨a₀, a₀⟩` since the projection is
-  `⟨cod, dom⟩` there (`reflLift`). Its type is a substitution along the sections of terms, so
-  that it extends the section of `a₀` to the substitution `[a₀/b, refl_a₀/f]` of Hom-elimination
-  (`Shared/HomElim`) with no transport.
+  (`Tm.liftEquiv`). As in the paper, `reflAt a₀` is the term of `r : γ ↦ (γ, 𝟙 (a₀ γ))`, the section
+  of `Γ ▹ A^→` of the identities of the values of `a₀` (`idArrow`), sent to that context by the
+  isomorphism `Γ ▹ A^→ ≅ Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b)` (`twistHomIso`, `Shared/TwistHom`),
+  which lies over `⟨a₀, a₀⟩` since the projection is `⟨cod, dom⟩` there (`reflLift`). Its type is a
+  substitution along the sections of terms, so that it extends the section of `a₀` to the
+  substitution `[a₀/b, refl_a₀/f]` of Hom-elimination (`Shared/HomElim`) with no transport.
 
 The term of a morphism over `⟨a₀, a₀⟩` is its factorization through the pullback square of the
 substitution along `⟨a₀, a₀⟩`, through the equivalences of the comprehension of the displayed
@@ -109,7 +108,7 @@ theorem idArrow_codDom (a₀ : Tm(Γ, A)) :
   kernel_rfl'
 
 /-- The point `γ ↦ (γ, a₀ γ, a₀ γ, 𝟙)` of the context `Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b)`: `r`
-followed by the inverse of the isomorphism of Proposition 31, which lies over `⟨a₀, a₀⟩`. -/
+followed by the inverse of `twistHomIso`, which lies over `⟨a₀, a₀⟩`. -/
 def reflLift (a₀ : Tm(Γ, A)) :
     {s : Γ ⟶ (Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) //
       s ≫ 𝐩 (twist (homFunctor A)) = a₀.sec ≫ (a₀⦃𝐩 A⦄).sec} :=

@@ -3,8 +3,8 @@ import ComprehensionCategory.Model.OverCat.Shared.HomIntro
 /-!
 # Natural transformations as terms of twisted Hom-types
 
-The paper's Proposition `internal-nat-hom`: for two terms `f g : Tm(Γ, B)` of a type `B` of the
-category model, the terms of the twisted Hom-type
+Generalizing the paper's statement for types in the empty context (`natHomEquiv`): for two terms
+`f g : Tm(Γ, B)` of a type `B` of the category model, the terms of the twisted Hom-type
 
 ```
   Γ ⊢ Hom_B(f̄, g) type_d
@@ -21,7 +21,8 @@ this pairing (`twistedHomAt_eq`):
 
 * its objects over `γ` are the morphisms `f γ ⟶ g γ` of `B γ`;
 * its morphisms over `k : γ ⟶ γ'` from `e` to `e'` are the proofs of `B k e ≫ g k = f k ≫ e'`,
-  the naturality squares (`prop:twist-hom` of the paper).
+  the naturality squares, as the context of the twisted Hom-type is the fibrewise arrow category
+  (`Shared/TwistHom`).
 
 So a section of it is a family of morphisms `f γ ⟶ g γ` with naturality squares, a vertical
 natural transformation between the sections of `f` and `g` (`natSectionEquiv`), and the terms of
@@ -162,8 +163,8 @@ def natSectionEquiv : (twistedHomAtDisp f g).Section ≃ (f ⟶ g) where
   left_inv _ := Section.ext (fun _ => rfl) fun _ => heq_of_eq (twistedHomAtDisp_hom_ext _ _)
   right_inv _ := Section.Hom.ext fun _ => rfl
 
-/-- **The terms of `Hom_B(f̄, g)` are the natural transformations from `f` to `g`** (paper,
-`internal-nat-hom`): the vertical natural transformations between their sections. -/
+/-- **The terms of `Hom_B(f̄, g)` are the natural transformations from `f` to `g`**: the vertical
+natural transformations between their sections. -/
 def natEquiv (f g : Tm(Γ, B)) : Tm(Γ, twistedHomAt f g) ≃ (Tm.toSection f ⟶ Tm.toSection g) :=
   DisplayedModel.Tm.sectionEquiv.trans natSectionEquiv
 
@@ -247,10 +248,10 @@ def constSectionHomEquiv {A B : Cat.{u, u}} (F G : A ⥤ B) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **The paper's Proposition `internal-nat-hom`**: for functors `F G : A ⥤ B`, the terms of
-`a : A ⊢ Hom_B(F̄a, Ga)` are the natural transformations `F ⟶ G`. The category `B` is a type in the
-context `A`, the constant type at `B`, whose terms are the functors `A ⥤ B`, so that `F` and `G`
-are terms too (`Tm.ofConst`). -/
+/-- **Natural transformations as terms of twisted Hom-types**, the paper's statement: for functors
+`F G : A ⥤ B`, the terms of `a : A ⊢ Hom_B(F̄a, Ga)` are the natural transformations `F ⟶ G`. The
+category `B` is a type in the context `A`, the constant type at `B`, whose terms are the functors
+`A ⥤ B`, so that `F` and `G` are terms too (`Tm.ofConst`). -/
 def natHomEquiv {A B : Cat.{u, u}} (F G : A ⥤ B) :
     Tm(A, twistedHomAt (B := constTy A B) (Tm.ofConst F) (Tm.ofConst G)) ≃ (F ⟶ G) :=
   (natEquiv _ _).trans (constSectionHomEquiv F G)
