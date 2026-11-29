@@ -89,11 +89,10 @@ and the paper's `\leanref{Paper.…}`s were renamed to match (all of its `\leanr
    under its new number. Still open: restate the "natural isomorphism" results as isos of these
    presheaves, or, more cheaply, document that `≃` plus the `_pull` lemma is exactly that
    naturality.
-3. [ ] **Soundness of TTT₀ (Prop 10).** The generic `Tm.var : Tm(Γ ▹ A, A⦃𝐩 A⦄)` now exists
-   (`ComprehensionCategory/CwF.lean`). Still to add: a proof that `ctx₀` is terminal. Then recall Prop 10 as a
-   bundle: the four split comprehension categories over `Cat` with a terminal object, plus
-   variable, weakening and substitution. Cor 43 can stay "not restated", like Def 42, or be a
-   bundle of the rule propositions.
+3. [x] **Soundness of TTT₀ (Prop 10).** The generic `Tm.var` is in
+   `ComprehensionCategory/CwF.lean`, and `ctx₀ = discrete' PUnit` is terminal in `Cat`
+   (`isTerminalDiscrete'PUnit`, `CategoryTheory/Discrete`). `Paper.proposition10` bundles this
+   terminality with the four CwFs of Definition 8. Corollary 43 stays "not restated".
 4. [ ] **◇-Swap (Prop 13).** Add the empty-context version: an isomorphism between the fibres of
    `ICatLax` and `ICatOpLax` over `ctx₀` with matching context extensions and terms.
    Alternatively, ask that the paper say "isomorphic". Keep the `constTy` generalization as a
@@ -104,15 +103,3 @@ and the paper's `\leanref{Paper.…}`s were renamed to match (all of its `\leanr
    restated" lists the notations, Defs 9, 11 and 42, Prop 10, Cor 43 and Remarks 15, 17 and 18.
 6. [ ] **Optional:** prove that `Unstraightening` agrees with `(Σ[Bᵒᵖ] Cᵒᵖ)ᵒᵖ`, matching Def 25 as
    written.
-
-## Problems spotted in the paper
-
-- Def 4 says the morphisms of `LaxNormal[…]` have components "in the image of P", but `P` is
-  never introduced.
-- Hom-Elim's proof (around line 1077) contains a dangling "We are given".
-- Prop 5: "Let A ⫽^d B is the category …".
-- Prop 34: "validate" should be "validates".
-- The main-text Twist figure lacks the premise `Γ ⊢ B Ty` that the appendix version has.
-- The `\leandocs` URL is still the placeholder.
-- Lemma 31 calls the fibred category of D2SFibs non-split. The Lean's is split
-  (`SplitDDFib D2SFibStr`), and the Readme only remarks on this for the fibrations of Section 2.

@@ -122,6 +122,18 @@ def definition8 :
   ⟨IDisc.{u, u, u, u}.toCwF, ICatLax.{u, u, u, u}.toCwF,
     Fibration.Straightening.ICatOpLax.{u, u, u, u}.toCwF, Straightening.IProf.{u, u, u}.toCwF⟩
 
+/-- **Proposition 10** (soundness of TTT₀): together, the four models of Definition 6 model the
+rules of TTT₀, four copies of MLTT that share their contexts. Their common category of contexts is
+`Cat`, in which the empty context `⋄`, the category `ctx₀` with one object, is terminal (Ctx-Emp),
+and each is a CwF (Definition 8), whose context extension, variable `Tm.var` and substitution
+interpret Ctx-Ext, Var, and Weak and Subst, the substitutions along the projections and along the
+sections of terms. The interpretation of the syntax itself is not formalized. -/
+def proposition10 :
+    Limits.IsTerminal ctx₀.{u} ×
+      (CwF.{u + 1, u} Cat.{u, u} × CwF.{u + 1, u} Cat.{u, u} × CwF.{u + 1, u} Cat.{u, u} ×
+        CwF.{u + 1, u} Cat.{u, u}) :=
+  ⟨isTerminalDiscrete'PUnit, definition8⟩
+
 /-- **Proposition 13**: strict maps from the discrete model to the category model, and from the
 covariant and contravariant category models to the displayed model. ◇-Swap: a closed type is a
 category `A`, a type of both the category model and the contravariant one in any context, whose

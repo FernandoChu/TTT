@@ -9,7 +9,8 @@ contexts is a presheaf of types `Ty : Cᵒᵖ ⥤ Type`, a presheaf of terms `Tm
 elements, and a context extension `Γ ▹ A` with a projection `p A : Γ ▹ A ⟶ Γ` and a variable
 `var A : Tm(Γ ▹ A, A[p A])` that represent the pairs of a substitution and a term: for `σ : Δ ⟶ Γ`
 and `t : Tm(Δ, A[σ])` there is a unique `⟨σ, t⟩ : Δ ⟶ Γ ▹ A` with `p A ∘ ⟨σ, t⟩ = σ` and
-`var A[⟨σ, t⟩] = t` (`CwF`).
+`var A[⟨σ, t⟩] = t` (`CwF`). With a terminal object of `C` for the empty context, a CwF models the
+structural rules of MLTT: context extension, variables, weakening and substitution.
 
 The category of elements of `Ty` is Mathlib's `Ty.Elements`, whose objects are the pairs of a
 context `Γ` and a type `A : Ty(Γ)`, and whose morphisms `(Γ, A) ⟶ (Δ, B)` are the `σ : Δ ⟶ Γ`

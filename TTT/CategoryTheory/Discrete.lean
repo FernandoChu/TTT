@@ -1,5 +1,6 @@
 import Mathlib.CategoryTheory.Category.Cat
 import Mathlib.CategoryTheory.Discrete.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 import Mathlib.CategoryTheory.Types.Basic
 
 /-!
@@ -9,7 +10,9 @@ The discrete category `discrete' S` on a type `S` has the elements of `S` as obj
 of `s = t` as morphisms `s ⟶ t` (`discreteCategory'`), and it is discrete in the sense of
 Mathlib's `IsDiscrete`. Functions give functors between them (`discreteMap'`). In any category
 that is `IsDiscrete`, morphisms between equal objects are heterogeneously equal
-(`hom_heq_of_isDiscrete`).
+(`hom_heq_of_isDiscrete`). The discrete category on one object, `discrete' PUnit`, is terminal in
+`Cat` (`isTerminalDiscrete'PUnit`): a functor into it is unique by `rfl`, by eta for `PUnit` and
+for its morphisms.
 
 Unlike Mathlib's `Discrete S`, the objects are the elements of `S` themselves, and the morphisms are
 not the structure `Discrete.Hom s t`: `(t = s) = (s = t)` holds by `propext`, so that `discrete' S`
@@ -65,5 +68,16 @@ def discreteMap' {S T : Type u} (k : S → T) : discrete' S ⟶ discrete' T :=
   Cat.Hom.ofFunctor
     { obj s := k s
       map e := ⟨⟨congrArg k e.down.down⟩⟩ }
+
+/-- The functor into the discrete category on one object, sending everything to `⟨⟩`. -/
+def toDiscrete'PUnit (C : Cat.{u, u}) : C ⟶ discrete' PUnit.{u + 1} :=
+  Cat.Hom.ofFunctor
+    { obj _ := PUnit.unit
+      map _ := ⟨⟨rfl⟩⟩ }
+
+/-- **The discrete category on one object is terminal in `Cat`**: every functor into it is
+`toDiscrete'PUnit`, by `rfl`. -/
+def isTerminalDiscrete'PUnit : Limits.IsTerminal (discrete' PUnit.{u + 1} : Cat.{u, u}) :=
+  Limits.IsTerminal.ofUniqueHom (fun C => toDiscrete'PUnit C) fun _ _ => rfl
 
 end CategoryTheory

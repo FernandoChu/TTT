@@ -15,15 +15,16 @@ declarations are bundled in `Paper/Statements.lean` (`Paper.proposition16`, …)
 for propositions, `×` for data and `×'` for both. A definition bundled from several definitions of
 the library is recalled with its value, so that the recall names them.
 
-* Section 2, the category models: Definitions 2, 3, 4, 6 and 8, Propositions 5, 13, 14, 16, 19, 20
-  and 22, and Remark 7. The four models are `IDisc` (discrete), `ICatLax` (covariant), `ICatOpLax`
-  (contravariant) and `IProf` (displayed, the lax normal functors `Aᵒᵖ → Prof` into Mathlib's
-  bicategory `ProfCat`, whose 1-cells `X ⟶ Y` are the functors `X ⥤ Yᵒᵖ ⥤ Type` as in the paper),
-  and those of fibrations, which the paper takes as non-split, are `DiscOpfibCat`,
+* Section 2, the category models: Definitions 2, 3, 4, 6 and 8, Propositions 5, 10, 13, 14, 16, 19,
+  20 and 22, and Remark 7. The four models are `IDisc` (discrete), `ICatLax` (covariant),
+  `ICatOpLax` (contravariant) and `IProf` (displayed, the lax normal functors `Aᵒᵖ → Prof` into
+  Mathlib's bicategory `ProfCat`, whose 1-cells `X ⟶ Y` are the functors `X ⥤ Yᵒᵖ ⥤ Type` as in the
+  paper), and those of fibrations, which the paper takes as non-split, are `DiscOpfibCat`,
   `SplitOpfibLax`, `SplitFibLax` and `DisplayedCat`, the last equivalent to `cod Cat`
-  (`DisplayedCat.codEquiv`). Here reindexing in the latter is strictly functorial, so they are
-  split too. The CwFs of Definition 8 are those of the split comprehension categories
-  (`ComprehensionCategory/CwF`).
+  (`DisplayedCat.codEquiv`). Here reindexing in the latter is strictly functorial, so they are split
+  too. The CwFs of Definition 8 are those of the split comprehension categories
+  (`ComprehensionCategory/CwF`), and Proposition 10, the soundness of TTT₀, is that they share
+  `Cat`, whose empty context `ctx₀` is terminal (`isTerminalDiscrete'PUnit`).
 * Section 3, D2SFibs and twisted types: Example 23, Definitions 24, 25, 28 and 30, Remarks 29 and
   33, Lemma 31, and Propositions 32, 34 and 36. Example 23, on the context extension by a Hom-type,
   is in `Paper/HomContexts`, and Proposition 36, on that by its twist, in the library
@@ -42,6 +43,8 @@ Differences from the paper:
   the terminal category equal. Here a type in the empty context is a category `A`, which is a type
   of both the category model and the contravariant one in any context (`constTy Γ A`), with the
   same terms.
+* Definition 2 does not ask for a terminal object of the category of contexts. That of `Cat`, which
+  interprets the empty context, is in Proposition 10.
 * Remark 7: only its last sentence, that `DispCat(A)` is isomorphic to the category of displayed
   categories over `A`, is formalized. The rest compares the models with the literature.
 * Example 23 has the variables of the Hom-type in the order of the library, `b : A ▹ a : Aᵒᵖ`,
@@ -71,9 +74,8 @@ Not restated:
 
 * the notations (1, 12, 21, 26, 27 and 35);
 * the syntax: Definitions 9 and 42, of TTT₀ and TTT;
-* Definition 11, the category model of TTT₀ and what it means for it to validate a rule, and the
-  soundness of TTT₀ and of TTT, Proposition 10 and Corollary 43, which gather the structure of the
-  models and the rules of the results above;
+* Definition 11, the category model of TTT₀ and what it means for it to validate a rule, and
+  Corollary 43, the soundness of TTT, which gathers the rules of the results above;
 * Remarks 15 and 18, which compare with the literature, and Remark 17, on why discrete types take
   values in discrete categories rather than sets.
 -/
@@ -155,6 +157,15 @@ recall Paper.definition8 :
       CwF.{u + 1, u} Cat.{u, u} :=
   ⟨IDisc.{u, u, u, u}.toCwF, ICatLax.{u, u, u, u}.toCwF,
     Fibration.Straightening.ICatOpLax.{u, u, u, u}.toCwF, Straightening.IProf.{u, u, u}.toCwF⟩
+
+/-- **Proposition 10** (soundness of TTT₀): the four models share the category of contexts `Cat`,
+whose terminal object `ctx₀` interprets the empty context, and are CwFs, which interpret context
+extension, variables, weakening and substitution. -/
+recall Paper.proposition10 :
+    Limits.IsTerminal Paper.ctx₀.{u} ×
+      (CwF.{u + 1, u} Cat.{u, u} × CwF.{u + 1, u} Cat.{u, u} × CwF.{u + 1, u} Cat.{u, u} ×
+        CwF.{u + 1, u} Cat.{u, u}) :=
+  ⟨isTerminalDiscrete'PUnit, Paper.definition8⟩
 
 /-- **Proposition 13**: the strict maps between the models, ◇-Swap, Lift-Intro, Lift-Elim and
 Lift-Ext. -/
