@@ -32,7 +32,9 @@ the library is recalled with its value, so that the recall names them.
   categories and strict transformations is `ICatStr`, D2SFibs are doubly displayed over split
   opfibrations (`SplitD2SFib`), and the fibred category of D2SFibs over `ICat` is `D2SFibICat`, the
   reindexing of `D2SFibStr`, over `SplitOpfibStr ≃ ICatStr`. Proposition 32 is stated over both.
-* Section 4, Twisted Type Theory: Example 37 and Propositions 38, 39, 40 and 41.
+* Section 4, Twisted Type Theory: Example 37, Propositions 38, 39, 40 and 41, and Corollary 43,
+  the soundness of TTT, which bundles the propositions that validate the rules of TTT, those of
+  Sections 2 to 4, in the category model with contexts `Cat.{v + 1, v + 1}`.
 * Section 5, applications: Propositions 44, 45 and 46, Lemma 47 and Corollary 48.
 * Appendix A, straightening for D2SFibs: Propositions 49, 50, 52, 53 and 54, and Lemma 51. Its
   last result is Proposition 32 again.
@@ -74,8 +76,8 @@ Not restated:
 
 * the notations (1, 12, 21, 26, 27 and 35);
 * the syntax: Definitions 9 and 42, of TTT₀ and TTT;
-* Definition 11, the category model of TTT₀ and what it means for it to validate a rule, and
-  Corollary 43, the soundness of TTT, which gathers the rules of the results above;
+* Definition 11, which names the interpretation of Proposition 10 the category model of TTT₀ and
+  says what it means for it to validate a rule;
 * Remarks 15 and 18, which compare with the literature, and Remark 17, on why discrete types take
   values in discrete categories rather than sets.
 -/
@@ -416,6 +418,25 @@ recall Paper.proposition41 :
       (∀ {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ} {B : ICatLax.{u, u}.Ty (Γ ▹ A)}
         {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (t : Tm(Γ, (Σ[A] B)ᵒᵖ)),
         (opSnd (A := A⦃σ⦄) (B := B⦃𝐪(σ, A)⦄) t⦃σ⦄).sec ≍ ((opSnd t)⦃σ⦄).sec)
+
+/-- **Corollary 43** (soundness of TTT): the category model of TTT₀ validates all the rules of
+TTT, by the propositions above, in the contexts `Cat.{v + 1, v + 1}`. -/
+recall Paper.corollary43 :
+    type_of% @Paper.proposition13.{v + 1, v₁, u₁, v₃, u₃, v₄, u₄} ×'
+      type_of% @Paper.proposition14.{v} ×'
+      type_of% @Paper.proposition16.{v + 1} ×'
+      type_of% @ComprehensionCategory.OverCat.hasPi.{v + 1} ×'
+      type_of% @Paper.proposition20.{v + 1} ×'
+      type_of% @Paper.proposition22.{v + 1} ×'
+      type_of% @Paper.proposition34.{v + 1} ×'
+      type_of% @Paper.proposition38.{v + 1} ×'
+      type_of% @Paper.proposition39.{v + 1} ×'
+      type_of% @Paper.proposition40.{v} ×'
+      type_of% @Paper.proposition41.{v + 1} :=
+  ⟨Paper.proposition13, Paper.proposition14, Paper.proposition16,
+    ComprehensionCategory.OverCat.hasPi, Paper.proposition20, Paper.proposition22,
+    Paper.proposition34, Paper.proposition38, Paper.proposition39, Paper.proposition40,
+    Paper.proposition41⟩
 
 /-! ## Section 5: applications -/
 

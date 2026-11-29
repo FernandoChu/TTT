@@ -391,6 +391,22 @@ def proposition41 :
         (opSnd (A := A⦃σ⦄) (B := B⦃𝐪(σ, A)⦄) t⦃σ⦄).sec ≍ ((opSnd t)⦃σ⦄).sec) :=
   ⟨opSigmaEquiv, opSigmaIso, opFst_pull, opSnd_pull⟩
 
+/-- **Corollary 43** (soundness of TTT): the category model of TTT₀ validates all the rules of TTT
+(Definition 42), each by the proposition that validates it: the Lift rules (Proposition 13),
+universes (14), Σ- and unit types with Lift-Σ and Lift-𝟙 (16), Π-types (19), opposite types with
+Lift-op (20), Hom-types with Lift-Hom (22), twisted types (34), Hom-Intro (38), Hom-Elim and
+Hom-Comp (39), twisted function types (40) and the opposites of Σ-types (41). The contexts are the
+categories `Cat.{v + 1, v + 1}`, where the universes of the types of level `v` are. -/
+def corollary43 :
+    type_of% @proposition13.{v + 1, v₁, u₁, v₃, u₃, v₄, u₄} ×' type_of% @proposition14.{v} ×'
+      type_of% @proposition16.{v + 1} ×' type_of% @ComprehensionCategory.OverCat.hasPi.{v + 1} ×'
+      type_of% @proposition20.{v + 1} ×' type_of% @proposition22.{v + 1} ×'
+      type_of% @proposition34.{v + 1} ×' type_of% @proposition38.{v + 1} ×'
+      type_of% @proposition39.{v + 1} ×' type_of% @proposition40.{v} ×'
+      type_of% @proposition41.{v + 1} :=
+  ⟨proposition13, proposition14, proposition16, ComprehensionCategory.OverCat.hasPi, proposition20,
+    proposition22, proposition34, proposition38, proposition39, proposition40, proposition41⟩
+
 /-! ## Section 5: applications -/
 
 /-- **Proposition 44** (directed univalence): for a contravariant type `A` and a discrete type `B`,

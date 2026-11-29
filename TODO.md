@@ -92,7 +92,9 @@ and the paper's `\leanref{Paper.…}`s were renamed to match (all of its `\leanr
 3. [x] **Soundness of TTT₀ (Prop 10).** The generic `Tm.var` is in
    `ComprehensionCategory/CwF.lean`, and `ctx₀ = discrete' PUnit` is terminal in `Cat`
    (`isTerminalDiscrete'PUnit`, `CategoryTheory/Discrete`). `Paper.proposition10` bundles this
-   terminality with the four CwFs of Definition 8. Corollary 43 stays "not restated".
+   terminality with the four CwFs of Definition 8. `Paper.corollary43`, the soundness of TTT,
+   bundles the propositions that validate the rules of Definition 42 (Props 13, 14, 16, 19, 20, 22,
+   34, 38, 39, 40 and 41), with contexts in `Cat.{v + 1, v + 1}`.
 4. [ ] **◇-Swap (Prop 13).** Add the empty-context version: an isomorphism between the fibres of
    `ICatLax` and `ICatOpLax` over `ctx₀` with matching context extensions and terms.
    Alternatively, ask that the paper say "isomorphic". Keep the `constTy` generalization as a
