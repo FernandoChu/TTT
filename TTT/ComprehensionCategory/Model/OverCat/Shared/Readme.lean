@@ -10,6 +10,7 @@ import ComprehensionCategory.Model.OverCat.Shared.Pi
 import ComprehensionCategory.Model.OverCat.Shared.OpSigma
 import ComprehensionCategory.Model.OverCat.Shared.FunTwist
 import ComprehensionCategory.Model.OverCat.Shared.HomElim
+import ComprehensionCategory.Model.OverCat.Shared.EmptySwap
 
 /-!
 # Shared type formers
@@ -89,6 +90,14 @@ their conclusion a type of another, in a context of the first.
   projection to `Γ`, to the split opfibration `𝐩 D`, an `R`-algebra. The LARI is that of
   `a₀/A`, moved across the isomorphism; stability comes from the functoriality of the chosen
   lifts.
+* `EmptySwap`: ◇-Swap. In the empty context `ctx₀`, the category with one object, the covariant
+  and the contravariant types are the same (◇-Swap-Ty, `swapTyEquiv`), by composing with `unop`.
+  The fibres of the category model and of the contravariant one over `ctx₀` are isomorphic,
+  through the fully faithful `swapFiber`, which keeps the components of lax transformations, and
+  the comprehensions agree on them: the context extensions are isomorphic over `ctx₀`, naturally
+  (`swapExtIso`), so the terms are the same (◇-Swap-Tm, `swapTmEquiv`). The transports along the
+  morphisms of `ctx₀` are identities only after rewriting the morphisms to `𝟙`, so the fibres are
+  isomorphic rather than equal.
 -/
 
 universe u
@@ -387,3 +396,22 @@ example {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm
   rfl
 
 end HomElim
+
+/-! ## ◇-Swap -/
+
+/-- **◇-Swap-Ty**: the covariant and the contravariant types in the empty context are the same. -/
+recall ComprehensionCategory.OverCat.swapTyEquiv :
+    ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀
+
+/-- The fibres over the empty context are isomorphic: `swapFiber` is fully faithful. -/
+recall ComprehensionCategory.OverCat.swapFiberFullyFaithful : swapFiber.{u}.FullyFaithful
+
+/-- The comprehensions agree on the fibres over the empty context. -/
+recall ComprehensionCategory.OverCat.swapExtIso_naturality {A B : ICatLax.{u, u}.Fiber ctx₀}
+    (α : A ⟶ B) :
+    ICatLax.extMap α ≫ (swapExtIso B).hom =
+      (swapExtIso A).hom ≫ Fibration.Straightening.ICatOpLax.extMap (swapFiber.map α)
+
+/-- **◇-Swap-Tm**: the terms in the empty context are the same in both models. -/
+recall ComprehensionCategory.OverCat.swapTmEquiv (A : ICatLax.{u, u}.Ty ctx₀) :
+    Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A)

@@ -95,10 +95,12 @@ and the paper's `\leanref{Paper.…}`s were renamed to match (all of its `\leanr
    terminality with the four CwFs of Definition 8. `Paper.corollary43`, the soundness of TTT,
    bundles the propositions that validate the rules of Definition 42 (Props 13, 14, 16, 19, 20, 22,
    34, 38, 39, 40 and 41), with contexts in `Cat.{v + 1, v + 1}`.
-4. [ ] **◇-Swap (Prop 13).** Add the empty-context version: an isomorphism between the fibres of
-   `ICatLax` and `ICatOpLax` over `ctx₀` with matching context extensions and terms.
-   Alternatively, ask that the paper say "isomorphic". Keep the `constTy` generalization as a
-   stated difference.
+4. [x] **◇-Swap (Prop 13).** `OverCat/Shared/EmptySwap`: `swapFiber : ICatLax.Fiber ctx₀ ⥤
+   ICatOpLax.Fiber ctx₀` is bijective on objects (`swapTyEquiv`) and fully faithful, the context
+   extensions are isomorphic over `ctx₀`, naturally (`swapExtIso`), and the terms are the same
+   (`swapTmEquiv`). They replace the `constTy` statements in `Paper.proposition13`, which stay in
+   the library and are mentioned as a difference. The fibres are isomorphic, not equal: the paper
+   could say "isomorphic". `ctx₀` moved from `Paper/HomContexts` to the library.
 5. [x] **`Paper/Readme.lean`.** The recalls and bundles are renumbered and in the paper's order
    (Remark 7 after Definition 6, a Section 4 header before Example 37). "Differences from the
    paper" has the new ◇-Swap wording and says that Remark 7 is only partly formalized. "Not

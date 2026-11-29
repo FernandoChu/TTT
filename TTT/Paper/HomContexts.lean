@@ -1,5 +1,6 @@
 import ComprehensionCategory.Model.OverCat.Shared.Hom
 import ComprehensionCategory.Model.OverCat.Maps.DiscreteToCat
+import ComprehensionCategory.Model.OverCat.Shared.EmptySwap
 import Mathlib.CategoryTheory.Elements
 import Mathlib.CategoryTheory.Functor.Hom
 import Tactic.KernelTactic
@@ -44,10 +45,6 @@ theorem forget_hom {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) :
 /-! ## Example 23: the twisted arrow category -/
 
 section TwistedArrow
-
-/-- The empty context `⋄`, the category with one object. -/
-abbrev ctx₀ : Cat.{u, u} :=
-  discrete' PUnit.{u + 1}
 
 variable (A : Cat.{u, u})
 

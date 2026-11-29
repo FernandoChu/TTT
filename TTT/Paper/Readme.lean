@@ -42,9 +42,12 @@ the library is recalled with its value, so that the recall names them.
 Differences from the paper:
 
 * ◇-Swap (Proposition 13): the paper has the fibres of the covariant and contravariant models over
-  the terminal category equal. Here a type in the empty context is a category `A`, which is a type
-  of both the category model and the contravariant one in any context (`constTy Γ A`), with the
-  same terms.
+  the terminal category equal. Here they are isomorphic (`swapFiber`, bijective on objects and
+  fully faithful), and the context extensions are isomorphic over `ctx₀`, naturally
+  (`OverCat/Shared/EmptySwap`): the transports along the morphisms of `ctx₀`, identities by eta,
+  are identities only propositionally. The library also has, in any context `Γ`, the constant
+  type at a category `A` in both models, with the same terms, the functors `Γ ⥤ A`
+  (`CatModel.Tm.constEquiv`, `CatOpModel.Tm.constEquiv`).
 * Definition 2 does not ask for a terminal object of the category of contexts. That of `Cat`, which
   interprets the empty context, is in Proposition 10.
 * Remark 7: only its last sentence, that `DispCat(A)` is isomorphic to the category of displayed
@@ -164,20 +167,26 @@ recall Paper.definition8 :
 whose terminal object `ctx₀` interprets the empty context, and are CwFs, which interpret context
 extension, variables, weakening and substitution. -/
 recall Paper.proposition10 :
-    Limits.IsTerminal Paper.ctx₀.{u} ×
+    Limits.IsTerminal ctx₀.{u} ×
       (CwF.{u + 1, u} Cat.{u, u} × CwF.{u + 1, u} Cat.{u, u} × CwF.{u + 1, u} Cat.{u, u} ×
         CwF.{u + 1, u} Cat.{u, u}) :=
   ⟨isTerminalDiscrete'PUnit, Paper.definition8⟩
 
-/-- **Proposition 13**: the strict maps between the models, ◇-Swap, Lift-Intro, Lift-Elim and
-Lift-Ext. -/
+/-- **Proposition 13**: the strict maps between the models; ◇-Swap, the fibres over the empty
+context isomorphic, with the comprehensions agreeing on them, and ◇-Swap-Tm; Lift-Intro, Lift-Elim
+and Lift-Ext. -/
 recall Paper.proposition13 :
     StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} ICatLax.{u, u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} Straightening.IProf.{u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
         Straightening.IProf.{u, u, u} ×'
-      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
-      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatOpModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
+      (ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀) ×'
+      swapFiber.{u}.FullyFaithful ×'
+      ((∀ A : ICatLax.{u, u}.Ty ctx₀, (swapExtIso A).hom ≫ 𝐩 (swapTy A) = 𝐩 A) ∧
+        ∀ {A B : ICatLax.{u, u}.Fiber ctx₀} (α : A ⟶ B),
+          ICatLax.extMap α ≫ (swapExtIso B).hom =
+            (swapExtIso A).hom ≫ Fibration.Straightening.ICatOpLax.extMap (swapFiber.map α)) ×'
+      (∀ A : ICatLax.{u, u}.Ty ctx₀, Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A)) ×'
       (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
         {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
         (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} {A : D.Ty Γ},
@@ -249,7 +258,7 @@ recall Paper.proposition22 :
 `b : A ▹ a : Aᵒᵖ ▹ f : Hom_A(a, b)` is the twisted arrow category of `A`, the category of elements
 of its hom-functor. -/
 recall Paper.twistedArrowIso (A : Cat.{u, u}) :
-    (Paper.ctx₀ ▹ Paper.closedTy A ▹
+    (ctx₀ ▹ Paper.closedTy A ▹
         ((Paper.closedTy A)⦃𝐩 (Paper.closedTy A)⦄)ᵒᵖ ▹
         homFunctor (Paper.closedTy A) : Cat.{u, u}) ≅
       Cat.of (Functor.hom A).Elements

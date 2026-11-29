@@ -73,7 +73,8 @@ Comprehension categories as displayed categories, their type formers, and models
       Hom-Comp), based at a term and stable under substitution,
       by the chosen lifts of the comma AWFS on `Cat`; the Π-types of the category model over the
       contravariant one, of sections over the fibres; the terms of the opposite of a Σ-type and
-      of the twisted function type `Ā → B`, through twists.
+      of the twisted function type `Ā → B`, through twists; ◇-Swap, the isomorphism of the fibres
+      of the category model and of the contravariant one over the empty context.
     * `Applications/`: the paper's applications: directed univalence and its twisted form,
       natural transformations as terms of twisted Hom-types and of discrete types in an extended
       context, the bijection of the lemma before the Yoneda corollary, by Hom-Elim, and the

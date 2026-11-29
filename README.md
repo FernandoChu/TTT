@@ -82,14 +82,16 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   of the category model over the contravariant one, whose values are the categories of sections over
   the fibres, the terms of the opposite of a Σ-type, pairs of a term and a term of a twist, and
   those of the twisted function type `Ā → B`, the terms of `B` in context `Γ ▹ a : A`, both
-  naturally in `Γ`. The paper's applications use them (`Model/OverCat/Applications/`): directed
-  univalence, a natural isomorphism between the function type into a discrete type and the Hom-type
-  of the universe, and its twisted form, a natural bijection between the terms of `Ā → B` and of
-  `Hom_U(Ā, B)`, the natural transformations as the terms of twisted Hom-types and of discrete types
-  in an extended context, the bijection of the lemma before the Yoneda corollary, by Hom-Elim, and
-  the Yoneda corollary, through it and the natural transformations as terms in an extended context.
-  The models of fibrations, the displayed categories, split (op)fibrations and discrete opfibrations
-  with their total categories as comprehension, are full split comprehension categories, and the
+  naturally in `Γ`. In the empty context, the fibres of the category model and of the contravariant
+  one are isomorphic, with isomorphic context extensions and the same terms (◇-Swap). The paper's
+  applications use them (`Model/OverCat/Applications/`): directed univalence, a natural isomorphism
+  between the function type into a discrete type and the Hom-type of the universe, and its twisted
+  form, a natural bijection between the terms of `Ā → B` and of `Hom_U(Ā, B)`, the natural
+  transformations as the terms of twisted Hom-types and of discrete types in an extended context,
+  the bijection of the lemma before the Yoneda corollary, by Hom-Elim, and the Yoneda corollary,
+  through it and the natural transformations as terms in an extended context. The models of
+  fibrations, the displayed categories, split (op)fibrations and discrete opfibrations with their
+  total categories as comprehension, are full split comprehension categories, and the
   unstraightenings from the four category models to them are strict maps preserving the chosen
   lifts.
 - `DoubleDisplayed/`: categories doubly displayed over a displayed category, their functors,

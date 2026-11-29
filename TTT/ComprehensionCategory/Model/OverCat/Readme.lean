@@ -48,7 +48,9 @@ Two more folders relate them:
   category model has Π-types over the contravariant one: `Π[A] B` sends `γ` to the sections of
   `∫ B` over the fibre `A γ`. The terms of the opposite of a Σ-type are pairs of a term of `Aᵒᵖ`
   and a term of the twist of `Bᵒᵖ`, and those of the twist `Ā → B` of the function type are the
-  terms of `B` in context `Γ ▹ a : A`, both naturally in `Γ`.
+  terms of `B` in context `Γ ▹ a : A`, both naturally in `Γ`. In the empty context, the fibres of
+  the category model and of the contravariant one are isomorphic, with the same context extensions
+  up to isomorphism and the same terms (◇-Swap).
 * `Maps/`: maps of comprehension categories between the models, and their preservation of type
   formers: forgetting the discreteness is a strict map from the discrete model to the category
   model, preserving Σ-types, unit types and opposite types, and the lifts of the types of a lower

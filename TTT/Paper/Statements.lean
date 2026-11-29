@@ -135,9 +135,11 @@ def proposition10 :
   ⟨isTerminalDiscrete'PUnit, definition8⟩
 
 /-- **Proposition 13**: strict maps from the discrete model to the category model, and from the
-covariant and contravariant category models to the displayed model. ◇-Swap: a closed type is a
-category `A`, a type of both the category model and the contravariant one in any context, whose
-terms are in both the functors `Γ ⥤ A`. Lift-Intro and Lift-Elim: along a strict map over the
+covariant and contravariant category models to the displayed model. ◇-Swap: the fibres of the
+category model and of the contravariant one over the empty context `ctx₀` are isomorphic, by
+`swapFiber`, bijective on objects (◇-Swap-Ty, `swapTyEquiv`) and fully faithful, and the
+comprehensions agree on them: the context extensions are isomorphic over `ctx₀`, naturally, so the
+terms are the same (◇-Swap-Tm). Lift-Intro and Lift-Elim: along a strict map over the
 identity, the terms of `A` are those of its image. Lift-Ext: the context extensions are the same.
 -/
 def proposition13 :
@@ -145,8 +147,13 @@ def proposition13 :
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} Straightening.IProf.{u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
         Straightening.IProf.{u, u, u} ×'
-      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
-      (∀ {Γ A : Cat.{u, u}}, Tm(Γ, CatOpModel.constTy Γ A) ≃ (Γ ⥤ A)) ×'
+      (ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀) ×'
+      swapFiber.{u}.FullyFaithful ×'
+      ((∀ A : ICatLax.{u, u}.Ty ctx₀, (swapExtIso A).hom ≫ 𝐩 (swapTy A) = 𝐩 A) ∧
+        ∀ {A B : ICatLax.{u, u}.Fiber ctx₀} (α : A ⟶ B),
+          ICatLax.extMap α ≫ (swapExtIso B).hom =
+            (swapExtIso A).hom ≫ Fibration.Straightening.ICatOpLax.extMap (swapFiber.map α)) ×'
+      (∀ A : ICatLax.{u, u}.Ty ctx₀, Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A)) ×'
       (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
         {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
         (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} {A : D.Ty Γ},
@@ -156,7 +163,8 @@ def proposition13 :
         (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} (A : D.Ty Γ),
         Γ ▹ M.toPre.obj A = Γ ▹ A) :=
   ⟨forgetComprehensionMap, catToDispComprehensionMap, catOpToDispComprehensionMap,
-    CatModel.Tm.constEquiv, CatOpModel.Tm.constEquiv, fun M => M.tmEquiv, by intros; rfl⟩
+    swapTyEquiv, swapFiberFullyFaithful, ⟨swapExtIso_hom_proj, swapExtIso_naturality⟩,
+    swapTmEquiv, fun M => M.tmEquiv, by intros; rfl⟩
 
 /-- **Proposition 14** (universes): Coquand-style universes in the category model of the discrete,
 covariant and contravariant types of a lower level; the last is the opposite of the second. -/
