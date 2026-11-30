@@ -15,7 +15,8 @@ IMPORTANT: There is no semaphore controlling the access to these global referenc
 We assume these global references are updated by a single execution thread.
 This is true in the Lean frontend where we process the <code>import</code> commands at the beginning
 of the execution only. Users must make sure that when <code>importModules</code> is used, there is only
-one execution thread accessing the global references.</p><details><summary>Equations</summary><ul class="equations"><li class="equation"><span class="fn"><a href=".././Lean/ImportingFlag.html#Lean.withImporting">Lean.withImporting</a> <span class="fn">x</span></span> <a href=".././Init/Prelude.html#Eq">=</a>   <span class="fn"><a href=".././Init/Control/Except.html#tryFinally">tryFinally</a>
+one execution thread accessing the global references.</p><details><summary>Equations</summary><ul class="equations"><li class="equation"><span class="fn"><a href=".././Lean/ImportingFlag.html#Lean.withImporting">Lean.withImporting</a> <span class="fn">x</span></span> <a href=".././Init/Prelude.html#Eq">=</a>
+  <span class="fn"><a href=".././Init/Control/Except.html#tryFinally">tryFinally</a>
     <span class="fn">(do
       <span class="fn"><a href=".././Init/System/ST.html#ST.Ref.set">ST.Ref.set</a> <a href=".././Lean/ImportingFlag.html">Lean.importingRef✝</a> <a href=".././Init/Prelude.html#Bool.true">true</a></span>
       <span class="fn">x</span>)</span>

@@ -679,6 +679,13 @@ main h2, main h3, main h4, main h5, main h6 {
     margin-left: 4ex; /* extra indentation */
 }
 
+/* Types as the pretty-printer lays them out: the subterms inline rather than as boxes, so that its
+   line breaks and indentation are kept as they are, and the type without the hanging indent of the
+   header. As boxes, a subterm spanning several lines indented its lines from its own left edge,
+   aligned the rest of its first line to its top, and left gaps between the lines. */
+.decl_type { white-space: pre-wrap; text-indent: 0; margin-left: -4ex; overflow-x: auto; }
+.decl_type .fn { display: inline; padding-left: 0; text-indent: 0; white-space: inherit; }
+
 .decl.sorried .decl_name {
     text-decoration: underline wavy #cca733;
 }
