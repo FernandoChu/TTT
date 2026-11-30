@@ -1,0 +1,16 @@
+# Builds the documentation of the library with doc-gen4: `lake build TTT:docs` from this folder.
+# It shares the packages of the library (`packagesDir`), so Mathlib is neither cloned nor built
+# again, and runs on the same toolchain, the fork of Lean with rewrite rules.
+name = "docbuild"
+reservoir = false
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+
+[[require]]
+scope = "leanprover"
+name = "doc-gen4"
+rev = "v4.36.0-rc2"
+
+[[require]]
+name = "TTT"
+path = "../"

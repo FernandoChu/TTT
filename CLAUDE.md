@@ -18,12 +18,16 @@ every folder. Keep it up to date when a folder's content changes.
   use with the module system" are expected; the files here do not use `module`.
 - After changing or adding a rule, rebuild everything that imports it: a rule can slow down or
   break files far from where it is declared.
+- The documentation is built by doc-gen4 from `docbuild/` (`lake build TTT:docs` there, after
+  `lake build`), which shares `.lake/packages`. Its C dependencies link with `-fuse-ld=lld`, the
+  flag of the fork, so `ld.lld` must be on the `PATH`.
 
 ## Layout
 
 - Sources are in `TTT/` (`srcDir` in `lakefile.toml`). Module names have no package prefix:
   `TTT/Displayed/Opfibration/Basic.lean` is `Displayed.Opfibration.Basic`. A new top-level
-  folder or file needs its own entry in the `globs` of `lakefile.toml`.
+  folder or file needs its own entry in the `globs` of `lakefile.toml`, and its `Readme` in the
+  `roots`, which are what doc-gen4 documents.
 - Each folder has a `Readme.lean` that imports the whole folder (directly or through its top
   files and subfolder Readmes). Its module docstring summarizes each file, and it restates the main
   results with `recall`, so the build checks that they keep their statements. Update it when you

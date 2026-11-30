@@ -15,12 +15,14 @@ the paper does not need.
 
 ## Before publishing
 
-1. [ ] **Docs build.** There is no `docbuild/` and no CI, and the stock Lean actions cannot build
-   with the fork. Add a `docbuild/` project requiring `TTT` by path and doc-gen4 at
-   `v4.36.0-rc2`, with the toolchain `rewrite-v4.36.0-rc2`, run `lake build TTT:docs` locally and
-   push the output to GitHub Pages. doc-gen4 has not been run on the library yet: the likely risk
-   is the generation of equations for definitions that rules rewrite, which `DISABLE_EQUATIONS=1`
-   turns off. The documentation also covers every imported Mathlib module, which takes several GB.
+1. [x] **Docs build.** `docbuild/` requires `TTT` by path and doc-gen4 at `v4.36.0-rc2`, shares
+   `.lake/packages`, and `lake build TTT:docs` there generates the site in
+   `docbuild/.lake/build/doc` (see `README.md`). The library's `roots` are its top `Readme`s, so
+   that doc-gen4 finds its modules. doc-gen4 cannot compute the equations of 8 definitions
+   (`homDiscAtRefl`, `funAppOf`, `reflAt`, `toCoslice`, …), which time out under the rules; their
+   pages have no equations.
+   - [ ] Publish the site, for instance to GitHub Pages (no CI: the stock Lean actions cannot build
+     with the fork, so build locally and push the output).
 2. [ ] **The paper's `\leandocs`** is the placeholder `https://example.org/shrewlib-docs`: set it
    to the Pages URL. Commit the Nov 30 renumbering of `main.tex`.
 3. [ ] **Push `main`**, ahead of `origin/main`: the source links point to the commit the
