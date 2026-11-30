@@ -6,10 +6,12 @@ reservoir = false
 version = "0.1.0"
 packagesDir = "../.lake/packages"
 
+# doc-gen4 at v4.36.0-rc2, from a fork that keeps the line breaks next to linked tokens and lays
+# out declaration types as the pretty-printer does (the branch's two commits).
 [[require]]
-scope = "leanprover"
 name = "doc-gen4"
-rev = "v4.36.0-rc2"
+git = "https://github.com/FernandoChu/doc-gen4"
+rev = "keep-whitespace-v4.36.0-rc2"
 
 [[require]]
 name = "TTT"

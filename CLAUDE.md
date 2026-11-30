@@ -19,8 +19,10 @@ every folder. Keep it up to date when a folder's content changes.
 - After changing or adding a rule, rebuild everything that imports it: a rule can slow down or
   break files far from where it is declared.
 - The documentation is built by doc-gen4 from `docbuild/` (`lake build TTT:docs` there, after
-  `lake build`), which shares `.lake/packages`. Its C dependencies link with `-fuse-ld=lld`, the
-  flag of the fork, so `ld.lld` must be on the `PATH`.
+  `lake build`), which shares `.lake/packages`. It uses a fork of doc-gen4
+  (`FernandoChu/doc-gen4`, branch `keep-whitespace-v4.36.0-rc2`) that keeps the line breaks of
+  declaration types and lays them out as the pretty-printer does. Its C dependencies link with
+  `-fuse-ld=lld`, the flag of the fork of Lean, so `ld.lld` must be on the `PATH`.
 
 ## Layout
 
