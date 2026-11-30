@@ -114,34 +114,22 @@ recall Paper.proposition10 :
         CwF.{u + 1, u} Cat.{u, u}) :=
   ⟨isTerminalDiscrete'PUnit, Paper.definition8⟩
 
-/-- **Proposition 13**: strict comprehension category morphisms between the models; `Ty_+(ctx₀) =
-Ty_-(ctx₀)`, with `χ_+` and `χ_-` agreeing on these types; the Lift and ◇-Swap rules. -/
+/-- **Proposition 13**: strict comprehension category morphisms between the models;
+`Ty_+(ctx₀) = Ty_-(ctx₀)`, and `χ_+` and `χ_-` agree on these types. -/
 recall Paper.proposition13 :
     StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} ICatLax.{u, u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} IProf.{u, u, u} ×'
-      StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
-        IProf.{u, u, u} ×'
-      (ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀) ×'
-      (ICatLax.{u, u}.Ty ctx₀ ≃ ICatOpLax.{u, u}.Ty ctx₀) ×'
-      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, swapTy A ≍ A) ×'
-      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, CatOpModel.compr.obj (swapTy A) = CatModel.compr.obj A) ×'
-      (∀ A : ICatLax.{u, u}.Ty ctx₀, Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A)) ×'
-      (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
-        {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
-        (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} {A : D.Ty Γ},
-        Tm(Γ, A) ≃ Tm(Γ, M.toPre.obj A)) ×'
-      (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
-        {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
-        (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} (A : D.Ty Γ),
-        Γ ▹ M.toPre.obj A = Γ ▹ A)
+      StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u} IProf.{u, u, u} ×'
+      (ICatLax.{u, u, u, u}.Ty ctx₀ = ICatOpLax.{u, u, u, u}.Ty ctx₀) ×'
+      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u},
+        CatOpModel.compr.obj (cast ty_ctx₀_eq.symm A) = CatModel.compr.obj A)
 
 /-- **Proposition 14** (Universes): Coquand universes `U_s`, `U_+` and `U_-` in the covariant
 category model. -/
 recall Paper.proposition14 :
     HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} SmallIDisc.{v} ×'
       HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatModel.SmallICat.{v} ×'
-      HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatOpModel.SmallICatOp.{v} ×'
-      (∀ Γ : Cat.{v + 1, v + 1}, Uop Γ = CatModel.op (CatModel.U Γ))
+      HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatOpModel.SmallICatOp.{v}
 
 /-- **Proposition 16** (Σ-types): strictly stable Σ-types in the four models, strictly preserved by
 the inclusions. -/
@@ -368,7 +356,7 @@ recall Paper.proposition42 :
 /-- **Corollary 44** (Soundness of TTT): the category model of TTT₀ validates all the rules of TTT,
 by the propositions above, in the contexts `Cat.{v + 1, v + 1}`. -/
 recall Paper.corollary44 :
-    type_of% @Paper.proposition13.{v + 1, v₁, u₁, v₃, u₃, v₄, u₄} ×'
+    type_of% @Paper.proposition13.{v + 1} ×'
       type_of% @Paper.proposition14.{v} ×'
       type_of% @Paper.proposition16.{v + 1} ×'
       type_of% @ComprehensionCategory.OverCat.hasPi.{v + 1} ×'

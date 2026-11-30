@@ -412,6 +412,10 @@ recall ComprehensionCategory.OverCat.swapTy_heq (A : ICatLax.{u, u}.Ty ctx₀.{u
 recall ComprehensionCategory.OverCat.compr_swapTy (A : ICatLax.{u, u}.Ty ctx₀.{u}) :
     CatOpModel.compr.obj (swapTy A) = CatModel.compr.obj A
 
+/-- The comprehensions agree across the equality of types. -/
+recall ComprehensionCategory.OverCat.compr_cast_ty_ctx₀ (A : ICatLax.{u, u}.Ty ctx₀.{u}) :
+    CatOpModel.compr.obj (cast ty_ctx₀_eq.symm A) = CatModel.compr.obj A
+
 /-- **◇-Swap-Ty**: the covariant and the contravariant types in the empty context are the same. -/
 recall ComprehensionCategory.OverCat.swapTyEquiv :
     ICatLax.{u, u}.Ty ctx₀ ≃ ICatOpLax.{u, u}.Ty ctx₀

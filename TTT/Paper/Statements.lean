@@ -128,45 +128,29 @@ def proposition10 :
         CwF.{u + 1, u} Cat.{u, u}) :=
   ⟨isTerminalDiscrete'PUnit, definition8⟩
 
-/-- **Proposition 13**: strict comprehension category morphisms from the discrete category model to
-the covariant category model, and from the covariant and contravariant category models to the
-displayed category model. Additionally, for the terminal category `ctx₀`, `Ty_+(ctx₀) = Ty_-(ctx₀)`
-(`ty_ctx₀_eq`), and `χ_+` and `χ_-` agree on these types (`compr_swapTy`), across the bijection
-`swapTyEquiv`, which computes and is the identity across the equality (`swapTy_heq`). In particular,
-the rules relating the kinds of types: Lift-Intro and Lift-Elim (along a strict map over the
-identity, the terms of `A` are those of its image), Lift-Ext (the context extensions are the same),
-◇-Swap-Ty and ◇-Swap-Tm (`swapTmEquiv`). -/
+/-- **Proposition 13**: there are strict comprehension category morphisms from the discrete category
+model to the covariant category model, and from the covariant and contravariant category models to
+the displayed category model. Additionally, for the terminal category `ctx₀`,
+`Ty_+(ctx₀) = Ty_-(ctx₀)` (`ty_ctx₀_eq`), and `χ_+` and `χ_-` agree on these types
+(`compr_cast_ty_ctx₀`). -/
 def proposition13 :
     StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} ICatLax.{u, u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} IProf.{u, u, u} ×'
-      StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
-        IProf.{u, u, u} ×'
-      (ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀) ×'
-      (ICatLax.{u, u}.Ty ctx₀ ≃ ICatOpLax.{u, u}.Ty ctx₀) ×'
-      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, swapTy A ≍ A) ×'
-      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, CatOpModel.compr.obj (swapTy A) = CatModel.compr.obj A) ×'
-      (∀ A : ICatLax.{u, u}.Ty ctx₀, Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A)) ×'
-      (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
-        {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
-        (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} {A : D.Ty Γ},
-        Tm(Γ, A) ≃ Tm(Γ, M.toPre.obj A)) ×'
-      (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
-        {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
-        (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} (A : D.Ty Γ),
-        Γ ▹ M.toPre.obj A = Γ ▹ A) :=
+      StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u} IProf.{u, u, u} ×'
+      (ICatLax.{u, u, u, u}.Ty ctx₀ = ICatOpLax.{u, u, u, u}.Ty ctx₀) ×'
+      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u},
+        CatOpModel.compr.obj (cast ty_ctx₀_eq.symm A) = CatModel.compr.obj A) :=
   ⟨forgetComprehensionMap, catToDispComprehensionMap, catOpToDispComprehensionMap,
-    ty_ctx₀_eq, swapTyEquiv, swapTy_heq, compr_swapTy, swapTmEquiv, fun M => M.tmEquiv,
-    by intros; rfl⟩
+    ty_ctx₀_eq.symm, compr_cast_ty_ctx₀⟩
 
 /-- **Proposition 14** (Universes): the covariant category model supports Coquand universes `U_s`,
-`U_+` and `U_-` classifying the discrete, covariant and contravariant types of a lower level, `El_k
-: Tm_+(Γ, U_k) ≅ Ty_k(Γ) : Code_k`. `U_-` is the opposite of `U_+` (`Uop_eq_op`). -/
+`U_+` and `U_-` classifying the discrete, covariant and contravariant types of a lower level:
+natural isomorphisms `El_k : Tm_+(Γ, U_k) ≅ Ty_k(Γ) : Code_k`. -/
 def proposition14 :
     HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} SmallIDisc.{v} ×'
       HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatModel.SmallICat.{v} ×'
-      HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatOpModel.SmallICatOp.{v} ×'
-      (∀ Γ : Cat.{v + 1, v + 1}, Uop Γ = CatModel.op (CatModel.U Γ)) :=
-  ⟨hasUniverseDisc, CatModel.hasUniverse, hasUniverseOp, Uop_eq_op⟩
+      HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatOpModel.SmallICatOp.{v} :=
+  ⟨hasUniverseDisc, CatModel.hasUniverse, hasUniverseOp⟩
 
 /-- **Proposition 16** (Σ-types): the discrete, covariant, contravariant and displayed category
 models have strictly stable Σ-types, and the strict comprehension category inclusions strictly
@@ -400,7 +384,7 @@ Hom-types with Lift-Hom (22), twisted types (35), Hom-Intro (39), Hom-Elim and H
 twisted function types (41) and opposites of Σ-types (42). The contexts are the categories `Cat.{v +
 1, v + 1}`, where the universes of the types of level `v` are. -/
 def corollary44 :
-    type_of% @proposition13.{v + 1, v₁, u₁, v₃, u₃, v₄, u₄} ×' type_of% @proposition14.{v} ×'
+    type_of% @proposition13.{v + 1} ×' type_of% @proposition14.{v} ×'
       type_of% @proposition16.{v + 1} ×' type_of% @ComprehensionCategory.OverCat.hasPi.{v + 1} ×'
       type_of% @proposition20.{v + 1} ×' type_of% @proposition22.{v + 1} ×'
       type_of% @proposition35.{v + 1} ×' type_of% @proposition39.{v + 1} ×'

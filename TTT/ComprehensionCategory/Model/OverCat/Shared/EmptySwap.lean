@@ -299,6 +299,14 @@ total category of the same displayed category (`unstraighten_swapTy`). -/
 theorem compr_swapTy : CatOpModel.compr.obj (swapTy A) = CatModel.compr.obj A :=
   congrArg DisplayedCat.total.obj (unstraighten_swapTy A)
 
+/-- **`χ_+` and `χ_-` agree on the types in the empty context**: across the equality of types
+`ty_ctx₀_eq`, the comprehension of the contravariant model at `A` is that of the category model,
+since `A` is `swapTy A` there (`swapTy_heq`). -/
+theorem compr_cast_ty_ctx₀ :
+    CatOpModel.compr.obj (cast ty_ctx₀_eq.symm A) = CatModel.compr.obj A :=
+  (congrArg CatOpModel.compr.obj
+    (eq_of_heq ((cast_heq _ A).trans (swapTy_heq A).symm))).trans (compr_swapTy A)
+
 end Compr
 
 /-! ## The fibres -/
