@@ -39,7 +39,7 @@ def op {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) : IDisc.{u, u}.Ty Γ where
 scoped notation:max A:max "ᵒᵖ" => DiscreteModel.op A
 
 /-- Displays `DiscreteModel.op A` as `Aᵒᵖ`. -/
-@[scoped app_unexpander DiscreteModel.op]
+@[app_unexpander DiscreteModel.op]
 def unexpandOp : Lean.PrettyPrinter.Unexpander
   | `($_ $A) => `($Aᵒᵖ)
   | _ => throw ()

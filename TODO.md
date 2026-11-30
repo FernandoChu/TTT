@@ -21,10 +21,11 @@ the paper does not need.
    that doc-gen4 finds its modules. doc-gen4 cannot compute the equations of 8 definitions
    (`homDiscAtRefl`, `funAppOf`, `reflAt`, `toCoslice`, …), which time out under the rules; their
    pages have no equations.
-   - [ ] Publish the site, for instance to GitHub Pages (no CI: the stock Lean actions cannot build
-     with the fork, so build locally and push the output).
+   - [x] Published at https://fernandochu.github.io/TTT/, from the branch `gh-pages`, a single
+     commit of `docbuild/.lake/build/doc` with a `.nojekyll`. There is no CI, since the stock Lean
+     actions cannot build with the fork: to update it, rebuild locally and replace that commit.
 2. [ ] **The paper's `\leandocs`** is the placeholder `https://example.org/shrewlib-docs`: set it
-   to the Pages URL. Commit the Nov 30 renumbering of `main.tex`.
+   to `https://fernandochu.github.io/TTT`. Commit the Nov 30 renumbering of `main.tex`.
 3. [ ] **Push `main`**, ahead of `origin/main`: the source links point to the commit the
    documentation is built from.
 4. [x] **Fork branch.** `README.md` linked to the branch `local-rewrite-rules` of the fork, which

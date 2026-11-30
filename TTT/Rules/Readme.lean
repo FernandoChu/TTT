@@ -3,6 +3,7 @@ import Rules.Functor
 import Rules.OpFunctor
 import Rules.Bicategory
 import Rules.StrictPseudofunctor
+import Rules.Notation
 
 /-!
 # Rules on Mathlib's lemmas
@@ -16,4 +17,7 @@ Rules on Mathlib's lemmas are declared only here, and each file imports only tho
   applied to the identities and composites of `C` (`Functor.mapOp`).
 * `Bicategory`: the laws of locally discrete bicategories and strictly unitary lax functors.
 * `StrictPseudofunctor`: the laws of Mathlib's strict pseudofunctors.
+* `Notation`: not rules, but global unexpanders for Mathlib's scoped category notation (`≫`, `𝟙`,
+  `⥤`, `⋙`, `𝟭`, `◁`, `▷`), so that it is displayed where it is not open, as in the
+  documentation. `Rules.Category` imports it.
 -/

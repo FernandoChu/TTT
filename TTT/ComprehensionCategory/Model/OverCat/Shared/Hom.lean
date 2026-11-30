@@ -125,7 +125,7 @@ def hom (A : ICatLax.{u, u}.Ty Γ) : IDisc.{u, u}.Ty (Γ ▹ A ▹ (A⦃𝐩 A�
 scoped notation:max "Hom[" A "]" => OverCat.hom A
 
 /-- Displays `OverCat.hom A` as `Hom[A]`. -/
-@[scoped app_unexpander OverCat.hom]
+@[app_unexpander OverCat.hom]
 def unexpandHom : Lean.PrettyPrinter.Unexpander
   | `($_ $A) => `(Hom[$A])
   | _ => throw ()

@@ -31,7 +31,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
 `DoubleDisplayed/D2SFib`) and `Straightening` folders.
 
 - `Rules/`: rules on Mathlib's lemmas: the category and functor laws, locally discrete
-  bicategories and strict pseudofunctors.
+  bicategories and strict pseudofunctors; and global unexpanders for Mathlib's scoped category
+  notation, which is then displayed where it is not open, as the library's own notation is.
 - `Tactic/`: `kernel_exact`, `kernel_rfl'` and `kernel_rfl`, which check definitional equalities in
   the kernel. `kernel_rfl` first makes the implicit arguments of whiskerings canonical and, if
   needed, goes through weak head normal forms.

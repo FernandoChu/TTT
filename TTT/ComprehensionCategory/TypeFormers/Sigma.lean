@@ -70,7 +70,7 @@ variable (D : Displayed.{v₂, u₂} C) [Fib D] [Comprehension D] [PreSigma D]
 scoped notation:max "Σ[" A "] " B:max => Displayed.sigma _ A B
 
 /-- Displays `D.sigma A B` as `Σ[A] B`. -/
-@[scoped app_unexpander Displayed.sigma]
+@[app_unexpander Displayed.sigma]
 def unexpandSigma : Lean.PrettyPrinter.Unexpander
   | `($_ $_ $A $B) => `(Σ[$A] $B)
   | _ => throw ()

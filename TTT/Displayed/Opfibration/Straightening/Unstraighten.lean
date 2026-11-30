@@ -47,6 +47,12 @@ def unstraightenObj (F : A ⥤ Cat.{v, u}) : Displayed.{v, u} A where
 /-- `∫ F` is the unstraightening `unstraightenObj F` of `F : A ⥤ Cat`. -/
 scoped notation:max "∫ " F:max => unstraightenObj F
 
+/-- Displays `unstraightenObj F` as `∫ F`, also where the notation is not open. -/
+@[app_unexpander unstraightenObj]
+def unexpandUnstraightenObj : Lean.PrettyPrinter.Unexpander
+  | `($_ $F) => `(∫ $F)
+  | _ => throw ()
+
 /-- The chosen lift `𝟙 : x ⟶[f] F f x` is opcartesian: a morphism over `f ≫ g` is its own
 factorization. -/
 def isOpcartesianUnstraightenOlift (F : A ⥤ Cat.{v, u}) {a a' : A} (f : a ⟶ a') (x : F.obj a) :

@@ -39,6 +39,12 @@ from `x` to `y` is a vertical morphism `y ⟶ B.push f x`. -/
 /-- `Bᵒᵖ` is the dual opfibration `B.dualOp` of a split opfibration `B`. -/
 scoped notation:max B:max "ᵒᵖ" => Displayed.dualOp B
 
+/-- Displays `B.dualOp` as `Bᵒᵖ`, also where the notation is not open. -/
+@[app_unexpander Displayed.dualOp]
+def unexpandDualOp : Lean.PrettyPrinter.Unexpander
+  | `($_ $B) => `($Bᵒᵖ)
+  | _ => throw ()
+
 theorem dualOp_Ob (a : A) : Bᵒᵖ.Ob a = B.Ob a := rfl
 
 theorem dualOp_Hom {a a' : A} (f : a ⟶ a') (x : B.Ob a) (y : B.Ob a') :

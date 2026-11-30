@@ -66,7 +66,7 @@ variable {D : Displayed.{v₂, u₂} C} {E : Displayed.{v₃, u₃} C} [Fib D] [
 scoped notation:max "Π[" A "] " B:max => Displayed.pi A B
 
 /-- Displays `pi A B` as `Π[A] B`. -/
-@[scoped app_unexpander Displayed.pi]
+@[app_unexpander Displayed.pi]
 def unexpandPi : Lean.PrettyPrinter.Unexpander
   | `($_ $A $B) => `(Π[$A] $B)
   | _ => throw ()

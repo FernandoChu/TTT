@@ -54,6 +54,11 @@ every folder. Keep it up to date when a folder's content changes.
   `Category.{v}`: write `Displayed.{v₂, u₂} A` and `DoubleDisplayed.{v₃, u₃} B`, leaving those of
   the base to be inferred. Notation such as `⟶[f]`, `≫ᵈ`, `𝟙ᵈ` is used through
   `open scoped Displayed` (or `DoubleDisplayed`).
+- Notation is scoped, but its unexpanders and delaborators are global (`@[app_unexpander]`, not
+  `@[scoped app_unexpander]`), so that it is displayed everywhere, also in the documentation,
+  which doc-gen4 generates with no namespace open. Give a new scoped notation a global unexpander.
+  Mathlib's scoped category notation (`≫`, `𝟙`, `⥤`, `⋙`, `𝟭`, `◁`, `▷`) gets them in
+  `Rules/Notation`, which `Rules.Category` imports.
 - No `sorry`, no new axioms, no `noncomputable`. Factorizations are data (as in `IsOpcartesian`)
   rather than `∃!` so that constructions from them compute and reduce. The one axiom,
   `emptyUnique` (`Logic/EmptyUnique`), uniqueness of empty types as in the paper, is used directly

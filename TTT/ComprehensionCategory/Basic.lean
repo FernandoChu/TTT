@@ -49,7 +49,8 @@ Scoped in `Displayed`, so as to read as on paper:
 * `𝐪(σ, A)` for `D.q σ A : Δ ▹ A⦃σ⦄ ⟶ Γ ▹ A`.
 
 They are notations for the existing terms, so that the rules see no new constants, and they are
-displayed back in goals. The displayed category `D` is inferred from the type of `A`: when it is
+displayed back in goals, also where they are not open, as in the documentation: their unexpanders
+and delaborators are global. The displayed category `D` is inferred from the type of `A`: when it is
 not syntactically `D.Ob Γ` or `D.Ty Γ`, as for the functors `Γ ⥤ Cat` of the category model, the
 explicit forms `D.ext A`, … are needed.
 -/
@@ -200,32 +201,32 @@ scoped notation:max "𝐪(" σ ", " A ")" => Displayed.q _ σ A
 
 open Lean PrettyPrinter Delaborator SubExpr in
 /-- Displays `D.ext A`, for `A` over `Γ`, as `Γ ▹ A`. -/
-@[scoped delab app.Displayed.ext]
+@[delab app.Displayed.ext]
 def delabExt : Delab := whenPPOption getPPNotation <| withOverApp 7 do
   let Γ ← withNaryArg 5 delab
   let A ← withNaryArg 6 delab
   `($Γ ▹ $A)
 
 /-- Displays `D.pull σ A` as `A⦃σ⦄`. -/
-@[scoped app_unexpander Displayed.pull]
+@[app_unexpander Displayed.pull]
 def unexpandPull : Lean.PrettyPrinter.Unexpander
   | `($_ $_ $σ $A) => `($A⦃$σ⦄)
   | _ => throw ()
 
 /-- Displays `Fib.pull σ A` as `A⦃σ⦄`. -/
-@[scoped app_unexpander Fib.pull]
+@[app_unexpander Fib.pull]
 def unexpandFibPull : Lean.PrettyPrinter.Unexpander
   | `($_ $σ $A) => `($A⦃$σ⦄)
   | _ => throw ()
 
 /-- Displays `D.proj A` as `𝐩 A`. -/
-@[scoped app_unexpander Displayed.proj]
+@[app_unexpander Displayed.proj]
 def unexpandProj : Lean.PrettyPrinter.Unexpander
   | `($_ $_ $A) => `(𝐩 $A)
   | _ => throw ()
 
 /-- Displays `D.q σ A` as `𝐪(σ, A)`. -/
-@[scoped app_unexpander Displayed.q]
+@[app_unexpander Displayed.q]
 def unexpandQ : Lean.PrettyPrinter.Unexpander
   | `($_ $_ $σ $A) => `(𝐪($σ, $A))
   | _ => throw ()

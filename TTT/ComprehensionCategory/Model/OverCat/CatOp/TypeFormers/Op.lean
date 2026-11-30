@@ -28,7 +28,7 @@ def op {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ) : ICatOpLax.{u, u}.Ty Γ :
 scoped notation:max A:max "ᵒᵖ" => CatOpModel.op A
 
 /-- Displays `CatOpModel.op A` as `Aᵒᵖ`. -/
-@[scoped app_unexpander CatOpModel.op]
+@[app_unexpander CatOpModel.op]
 def unexpandOp : Lean.PrettyPrinter.Unexpander
   | `($_ $A) => `($Aᵒᵖ)
   | _ => throw ()

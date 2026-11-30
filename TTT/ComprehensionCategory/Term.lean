@@ -65,7 +65,7 @@ scoped notation "Tm(" ctx ", " ty ")" => Displayed.Tm _ (Γ := ctx) ty
 
 open Lean PrettyPrinter Delaborator SubExpr in
 /-- Displays `D.Tm A`, for `A` over `Γ`, as `Tm(Γ, A)`. -/
-@[scoped delab app.Displayed.Tm]
+@[delab app.Displayed.Tm]
 def delabTm : Delab := whenPPOption getPPNotation <| withOverApp 7 do
   let Γ ← withNaryArg 5 delab
   let A ← withNaryArg 6 delab
@@ -89,7 +89,7 @@ def pull (t : Tm(Γ, A)) : Tm(Δ, A⦃σ⦄) where
   sec_proj := ((D.isCartesianComprMap (D.isCartesianClift σ A)).lift (𝟙 Δ) (pullCone σ t)).2
 
 /-- Displays `t.pull σ` as `t⦃σ⦄`. -/
-@[scoped app_unexpander Tm.pull]
+@[app_unexpander Tm.pull]
 def unexpandPull : Lean.PrettyPrinter.Unexpander
   | `($_ $σ $t) => `($t⦃$σ⦄)
   | _ => throw ()

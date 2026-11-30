@@ -89,6 +89,27 @@ scoped notation:80 φ:81 " ≫ᵈ " ψ:80 => Displayed.comp _ φ ψ
 `y` lying over the base morphism `f`. -/
 scoped notation:10 x " ⟶[" f "] " y => Displayed.Hom _ f x y
 
+/-- Displays `D.id x` as `𝟙ᵈ x`. Like the other unexpanders of the library, it is global, while the
+notation is scoped, so that the notation is also displayed where it is not open, as in the
+documentation. -/
+@[app_unexpander Displayed.id]
+def unexpandId : Lean.PrettyPrinter.Unexpander
+  | `($_ $_ $x) => `(𝟙ᵈ $x)
+  | `($_ $_) => `(𝟙ᵈ)
+  | _ => throw ()
+
+/-- Displays `D.comp φ ψ` as `φ ≫ᵈ ψ`. -/
+@[app_unexpander Displayed.comp]
+def unexpandComp : Lean.PrettyPrinter.Unexpander
+  | `($_ $_ $φ $ψ) => `($φ ≫ᵈ $ψ)
+  | _ => throw ()
+
+/-- Displays `D.Hom f x y` as `x ⟶[f] y`. -/
+@[app_unexpander Displayed.Hom]
+def unexpandHom : Lean.PrettyPrinter.Unexpander
+  | `($_ $_ $f $x $y) => `($x ⟶[$f] $y)
+  | _ => throw ()
+
 /-- Displayed categories are determined by their objects, morphisms, identities and composition,
 compared heterogeneously since their types depend on the objects and morphisms. (The kernel can
 reject an `rfl` between two displayed categories that it accepts on each component.) -/
@@ -220,6 +241,12 @@ abbrev VertFunctor.comp {D : Displayed.{v₂, u₂} A} (F : VertFunctor D E)
 /-- Notation for composition of vertical functors, mirroring `⋙` for functors: `F ⋙ᵥ G` is `F`
 followed by `G`. -/
 scoped infixr:80 " ⋙ᵥ " => Displayed.VertFunctor.comp
+
+/-- Displays `VertFunctor.comp F G` as `F ⋙ᵥ G`. -/
+@[app_unexpander Displayed.VertFunctor.comp]
+def unexpandVertComp : Lean.PrettyPrinter.Unexpander
+  | `($_ $F $G) => `($F ⋙ᵥ $G)
+  | _ => throw ()
 
 /-- **A vertical functor that is the identity on objects and a cast on morphisms witnesses an
 equality of displayed categories**, and is then the identity. The hom-types of `D` and `E` need

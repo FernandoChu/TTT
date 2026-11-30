@@ -73,6 +73,26 @@ scoped notation:80 θ:81 " ≫ᵈᵈ " θ':80 => DoubleDisplayed.comp _ θ θ'
 morphisms from `c` to `c'` lying over the `B`-morphism `g`. -/
 scoped notation:10 c " ⟶[[" g "]] " c' => DoubleDisplayed.Hom _ g c c'
 
+/-- Displays `C.id c` as `𝟙ᵈᵈ c`. As for displayed categories, the unexpanders are global and the
+notation scoped. -/
+@[app_unexpander DoubleDisplayed.id]
+def unexpandId : Lean.PrettyPrinter.Unexpander
+  | `($_ $_ $c) => `(𝟙ᵈᵈ $c)
+  | `($_ $_) => `(𝟙ᵈᵈ)
+  | _ => throw ()
+
+/-- Displays `C.comp θ θ'` as `θ ≫ᵈᵈ θ'`. -/
+@[app_unexpander DoubleDisplayed.comp]
+def unexpandComp : Lean.PrettyPrinter.Unexpander
+  | `($_ $_ $θ $θ') => `($θ ≫ᵈᵈ $θ')
+  | _ => throw ()
+
+/-- Displays `C.Hom g c c'` as `c ⟶[[g]] c'`. -/
+@[app_unexpander DoubleDisplayed.Hom]
+def unexpandHom : Lean.PrettyPrinter.Unexpander
+  | `($_ $_ $g $c $c') => `($c ⟶[[$g]] $c')
+  | _ => throw ()
+
 /-- Doubly displayed categories are determined by their objects, morphisms, identities and
 composition, compared heterogeneously since their types depend on the objects and morphisms. (The
 kernel can reject an `rfl` between two doubly displayed categories that it accepts on each
