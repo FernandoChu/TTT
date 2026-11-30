@@ -16,12 +16,11 @@ As in the paper, the bijection is the chain, in the empty context `⋄` (`emptyC
 with one object), which `yonedaCorollary` follows step by step as a `calc`:
 
 ```
-  (hom(a₀, -) ⟶ F) ≅ Nat(⟦λb. Hom_A(a₀, b)⟧, ⟦F⟧)       (natTransEquiv)
-                   ≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)   (natPiEquiv, homFromTmEquiv)
-                   ≅ Tm(a₀/A, F b)                       (cosliceCtxIso)
-                   ≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)   (homElimCtxIso)
-                   ≅ Tm(⋄, F a₀)                         (yonedaEquiv)
-                   ≅ F a₀                                (emptyCtxTmEquiv, appAtValueEquiv)
+  Nat(hom_A(a₀, -), F) ≅ Nat(⟦λb. Hom_A(a₀, b)⟧, ⟦F⟧)       (natTransEquiv)
+                       ≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)   (natPiEquiv, homFromTmEquiv)
+                       ≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)   (homElimCtxIsoCosliceCtx)
+                       ≅ Tm(⋄, F a₀)                         (yonedaEquiv)
+                       ≅ F a₀                                (emptyCtxTmEquiv, appAtValueEquiv)
 ```
 
 * As in the paper, the copresheaves `hom(a₀, -)` and `F` are also terms `λb. Hom_A(a₀, b)` and
@@ -29,24 +28,28 @@ with one object), which `yonedaCorollary` follows step by step as a `calc`:
   `a₀ : A` the constant term at `a₀` (`ptTm a₀`). Decoding the application of such a term gives
   back the copresheaf, as a functor into discrete categories over `⋄ ▹ b : A`
   (`appDisc_copresheafTm`), only propositionally, through `piApp_piLam`. For `hom(a₀, -)`, this
-  is `Hom_A(a₀, b)` (`homFrom a₀`). These equalities are used at both ends of the chain.
+  is `Hom_A(a₀, b)` (`homFrom a₀`), the discrete categories on the morphisms `a₀ ⟶ b`, which
+  interpret the Hom-type. It is defined from `hom(a₀, -)` rather than as the Hom-type `homAt` of
+  the library: `A` is small, but as a type of the category model it is its lift to level `v + 1`
+  (`smallTy A`, the `AsSmall` category), whose hom-sets are lifted too, so its Hom-type is a
+  discrete type of level `v + 1`, outside `U_s`. These equalities are used at both ends of the
+  chain.
 * The natural transformations `hom(a₀, -) ⟶ F` of `Type`-valued functors are those of the functors
   into discrete categories (`typeToCat`, which is fully faithful) on `⋄ ▹ b : A`, which is
   equivalent to `A` (`ctxEquiv`), decoded from the two terms. These are the natural
   transformations of `natPiEquiv`, for the terms `λb. Hom_A(a₀, b)` and `F`, whose context
   `b : A ▹ f : (λb. Hom_A(a₀, b)) b` is `b : A ▹ f : Hom_A(a₀, b)` across the first equality
   (`homFromTmEquiv`).
-* The paper notes that the context `b : A ▹ f : Hom_A(a₀, b)` of `natPiEquiv`, an extension
-  of the category model, is the coslice category `a₀/A`, and that the proof of Hom-Elim shows the
-  context `b : A ▹ᵈ f : Homₐ(ā₀, b)` of Hom-elimination, an extension of the displayed model, to
-  be `a₀/A` too. So the chain goes through the terms of `F b` on the category `a₀/A` of
-  `Shared/HomElim` (`Coslice`), whose objects are the morphisms `f : a₀ ⟶ b`, and whose morphisms
-  over `β` are proofs of `f ≫ β = f'`: `F b` is substituted along its codomain `(⋆, b, f) ↦ (⋆, b)`
-  (`cosliceCod`). The context of `natPiEquiv` is `a₀/A` (`cosliceCtxIso`), with `f` an object
-  of the discrete category `Hom_A(a₀, b)`, and that of Hom-elimination is `a₀/A` by the
-  isomorphism of the proof of Hom-Elim (`homElimCtxIso`), with `f` an object of the twisted
-  Hom-type. The functors only change the forms of `f` and of the equations, and lie over
-  `⋄ ▹ b : A`, so the terms of `F b` correspond along them (`Tm.pullIsoEquiv`).
+* The third bijection is along an isomorphism of the two contexts (`homElimCtxIsoCosliceCtx`),
+  over `⋄ ▹ b : A`, so that the terms of `F b` correspond (`Tm.pullIsoEquiv`). As the paper notes,
+  the context `b : A ▹ f : Hom_A(a₀, b)` of `natPiEquiv`, an extension of the category model, is
+  the coslice category `a₀/A`, and so is the context `b : A ▹ᵈ f : Homₐ(ā₀, b)` of
+  Hom-elimination, an extension of the displayed model, by the proof of Hom-Elim. The isomorphism
+  is the composite of these two, through the category `a₀/A` of `Shared/HomElim` (`Coslice`),
+  whose objects are the morphisms `f : a₀ ⟶ b`, and whose morphisms over `β` are proofs of
+  `f ≫ β = f'`: `cosliceCtxIso`, with `f` an object of the discrete category `Hom_A(a₀, b)`, and
+  `homElimCtxIso`, with `f` an object of the twisted Hom-type. The functors only change the forms
+  of `f` and of the equations.
 * The terms of a type in the empty context are the objects of its value (`emptyCtxTmEquiv`), since
   the only morphism of `⋄` is the identity. The value of the term `F a₀` is the `AsSmall` category
   of the discrete category on the set `F a₀` (`appAtValueEquiv`).
@@ -127,7 +130,8 @@ The context `⋄ ▹ b : A ▹ f : Hom_A(a₀, b)` of the category model (`cosli
 the discrete categories `Hom_A(a₀, b)` (`homFrom a₀`), is the coslice `a₀/A` (`cosliceCat A a₀`,
 the category `Coslice` of `Shared/HomElim`), by inverse functors that are identities up to the
 `ULift`s and `Discrete`s of the objects, and the forms of the equations `f ≫ β = f'`. So is the
-context of Hom-elimination `homElimCtx (ptTm a₀)` (`homElimCtxIso`). -/
+context of Hom-elimination `homElimCtx (ptTm a₀)` (`homElimCtxIso`), and the two contexts are
+isomorphic through it (`homElimCtxIsoCosliceCtx`). -/
 
 variable {A : Cat.{v, v}}
 
@@ -205,6 +209,12 @@ def cosliceCtxIso : cosliceCtx a₀ ≅ Cat.of (cosliceCat A a₀) where
 theorem cosliceCtxIso_hom_cosliceCod :
     (cosliceCtxIso a₀).hom ≫ cosliceCod (ptTm a₀) = 𝐩 (CatModel.lift (homFrom a₀)) := by
   kernel_rfl'
+
+/-- **The context `b : A ▹ᵈ f : Homₐ(ā₀, b)` of Hom-elimination is `b : A ▹ f : Hom_A(a₀, b)`**:
+both are the coslice `a₀/A`, the first by the proof of Hom-Elim (`homElimCtxIso`), the second by
+`cosliceCtxIso`. -/
+def homElimCtxIsoCosliceCtx : homElimCtx (ptTm a₀) ≅ cosliceCtx a₀ :=
+  homElimCtxIso (ptTm a₀) ≪≫ (cosliceCtxIso a₀).symm
 
 /-! ## The corollary for a copresheaf `F : A ⥤ Type v` -/
 
@@ -294,18 +304,13 @@ def yonedaCorollary : (coyoneda.obj (op a₀) ⟶ F) ≃ F.obj a₀ :=
       ≃ ((appDisc (copresheafTm (coyoneda.obj (op a₀)))).toFunctor ⟶
           (appDisc (copresheafTm F)).toFunctor) := natTransEquiv a₀ F
     -- `≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)`, by `natPiEquiv`
-    _ ≃ Tm(ctxA A ▹ app (copresheafTm (coyoneda.obj (op a₀))),
-          (app (copresheafTm F))⦃𝐩 (app (copresheafTm (coyoneda.obj (op a₀))))⦄) :=
-        (natPiEquiv (copresheafTm (coyoneda.obj (op a₀))) (copresheafTm F)).symm
     _ ≃ Tm(cosliceCtx a₀,
           (CatModel.lift (appDisc (copresheafTm F)).toFunctor)⦃𝐩 (CatModel.lift (homFrom a₀))⦄) :=
-        homFromTmEquiv a₀ F
-    -- `≅ Tm(a₀/A, F b)`
-    _ ≃ Tm(Cat.of (cosliceCat A a₀), (app (copresheafTm F))⦃cosliceCod (ptTm a₀)⦄) :=
-        (Tm.pullIsoEquiv (cosliceCtxIso a₀) _ _ (by kernel_rfl')).symm
-    -- `≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)`, as in the proof of Hom-Elim
+        (natPiEquiv (copresheafTm (coyoneda.obj (op a₀))) (copresheafTm F)).symm.trans
+          (homFromTmEquiv a₀ F)
+    -- `≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)`: both contexts are `a₀/A`
     _ ≃ Tm(homElimCtx (ptTm a₀), (app (copresheafTm F))⦃homElimCod (ptTm a₀)⦄) :=
-        Tm.pullIsoEquiv (homElimCtxIso (ptTm a₀)) _ _ (by kernel_rfl')
+        Tm.pullIsoEquiv (homElimCtxIsoCosliceCtx a₀) _ _ (by kernel_rfl')
     -- `≅ Tm(⋄, F a₀)`, by the lemma before the corollary
     _ ≃ Tm(emptyCtx, appAt (copresheafTm F) (ptTm a₀)) := yonedaEquiv _ _
     -- `≅ F a₀`

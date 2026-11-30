@@ -59,9 +59,9 @@ The paper's applications, synthetic category theory in Twisted Type Theory, in t
   type at `AsSmall A`, the copresheaves as terms `λb. Hom_A(a₀, b)` and `F` of `A → U_s` and
   `a₀ : A` the constant term: natural transformations `⟦λb. Hom_A(a₀, b)⟧ ⟶ ⟦F⟧` (`typeToCat` is
   fully faithful), terms of `F b` in context `b : A ▹ f : Hom_A(a₀, b)` (`natPiEquiv`), terms of
-  `F b` on the coslice `a₀/A`,
-  which that context is (`cosliceCtxIso`), and so is the context of Hom-elimination, terms of
-  `F a₀` (the lemma), and the elements of `F a₀`. As the lemma, it uses the axiom `emptyUnique`.
+  `F b` in the context `b : A ▹ᵈ f : Homₐ(ā₀, b)` of Hom-elimination, isomorphic to it since both
+  are the coslice `a₀/A` (`homElimCtxIsoCosliceCtx`, through `cosliceCtxIso`), terms of `F a₀`
+  (the lemma), and the elements of `F a₀`. As the lemma, it uses the axiom `emptyUnique`.
 -/
 
 universe u v
@@ -238,6 +238,10 @@ section YonedaCorollary
 Hom-elimination. -/
 recall ComprehensionCategory.OverCat.cosliceCtxIso {A : Cat.{v, v}} (a₀ : A) :
     cosliceCtx a₀ ≅ Cat.of (cosliceCat A a₀)
+
+/-- So the context of Hom-elimination is that of `natPiEquiv`. -/
+recall ComprehensionCategory.OverCat.homElimCtxIsoCosliceCtx {A : Cat.{v, v}} (a₀ : A) :
+    homElimCtx (ptTm a₀) ≅ cosliceCtx a₀
 
 /-- The terms of a type in the empty context are the objects of its value. -/
 recall ComprehensionCategory.OverCat.emptyCtxTmEquiv (X : ICatLax.{v + 1, v + 1}.Ty emptyCtx) :
