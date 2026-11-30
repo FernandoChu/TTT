@@ -21,9 +21,9 @@ of comprehension categories (`OverCat/Maps/SmallToCat`).
 
 universe v
 
-namespace ComprehensionCategory.DiscreteModel
+namespace ComprehensionCategory.OverCat.DiscreteModel
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete.Straightening
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
   CatModel
 
 open scoped Displayed
@@ -115,4 +115,4 @@ instance SmallIDisc.splitComprehension : SplitComprehension SmallIDisc.{v} := {}
 instance SmallIDisc.fullComprehension : FullComprehension SmallIDisc.{v} where
   comprFullyFaithful := SmallIDisc.liftFullyFaithful.comp comprFullyFaithful
 
-end ComprehensionCategory.DiscreteModel
+end ComprehensionCategory.OverCat.DiscreteModel

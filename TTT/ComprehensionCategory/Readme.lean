@@ -14,8 +14,8 @@ import ComprehensionCategory.Model.OverCat.Readme
 Comprehension categories as displayed categories, their type formers, and models of them.
 
 * `Basic`: comprehension categories (`Comprehension D` on a fibration `[Fib D]`,
-  `FullComprehension`, `SplitComprehension`), context extension, and the notation
-  `D.Ty Γ`, `Γ ▹ A`, `A⦃σ⦄`, `𝐩 A`, `𝐪(σ, A)`.
+  `FullComprehension`, `SplitComprehension`, `FullSplitComprehension`), context extension, and
+  the notation `D.Ty Γ`, `Γ ▹ A`, `A⦃σ⦄`, `𝐩 A`, `𝐪(σ, A)`.
 * `Term`: the terms `Tm(Γ, A)` of a type, the sections of its projection, and their
   substitution `t⦃σ⦄ : Tm(Δ, A⦃σ⦄)`, the unique section over `t` along `𝐪(σ, A)`, functorial
   over a split comprehension category; the transport of terms along equalities of types, and the

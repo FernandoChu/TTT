@@ -68,7 +68,7 @@ universe v
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening CatModel
+open CategoryTheory Displayed Displayed.Opfibration.Straightening OverCat.CatModel
 
 open scoped Displayed
 
@@ -81,7 +81,7 @@ abbrev funCtx₀ : Cat.{v + 1, v + 1} := Γ ▹ U Γ
 abbrev funCtx : Cat.{v + 1, v + 1} := funCtx₀ Γ ▹ (U (funCtx₀ Γ))ᵒᵖ
 
 /-- The domain `Y`, a contravariant type in context `Γ ▹ X : U ▹ Y : Uᵒᵖ`. -/
-def funDom : Fibration.Straightening.ICatOpLax.{v + 1, v + 1}.Ty (funCtx Γ) :=
+def funDom : ICatOpLax.{v + 1, v + 1}.Ty (funCtx Γ) :=
   CatOpModel.lift (ElOp (var (U (funCtx₀ Γ))ᵒᵖ))
 
 /-- The codomain `X`, a type in context `Γ ▹ X : U ▹ Y : Uᵒᵖ`. -/
@@ -94,13 +94,13 @@ def funTy : ICatLax.{v + 1, v + 1}.Ty (funCtx Γ) :=
 
 /-- Its twist `Γ ▹ X : U ▹ Y : U ⊢ Ȳ → X`. -/
 def funTwistGen :
-    Straightening.IProf.{v + 1, v + 1, v + 1}.Ty (funCtx₀ Γ ▹ U (funCtx₀ Γ)) :=
+    IProf.{v + 1, v + 1, v + 1}.Ty (funCtx₀ Γ ▹ U (funCtx₀ Γ)) :=
   twist (B := U (funCtx₀ Γ)) (funTy Γ)
 
 variable {Γ}
 
 /-- `Ā → B`, for types `A` and `B` of level `v`. -/
-def funTwist (A B : Γ ⥤ Cat.{v, v}) : Straightening.IProf.{v + 1, v + 1, v + 1}.Ty Γ :=
+def funTwist (A B : Γ ⥤ Cat.{v, v}) : IProf.{v + 1, v + 1, v + 1}.Ty Γ :=
   (funTwistGen Γ)⦃consSec (code B).sec (code A)⦄
 
 variable (A B : Γ ⥤ Cat.{v, v})

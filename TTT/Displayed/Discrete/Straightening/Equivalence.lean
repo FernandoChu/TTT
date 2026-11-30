@@ -68,7 +68,7 @@ def straighteningEquiv : VertEquivalence IDisc.{v₂, u₂, v₁, u₁} DiscOpfi
   functor := unstraighten
   inverse := straighten
   unitIso := VertNatIso.ofComponents (fun X => Iso.refl X) fun _ =>
-    Opfibration.Straightening.LaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl)
+    LaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl)
       (fun _ _ => HEq.rfl)
   counitIso := counitNatIso
 
@@ -76,5 +76,13 @@ def straighteningEquiv : VertEquivalence IDisc.{v₂, u₂, v₁, u₁} DiscOpfi
 functors between unstraightenings over `u` are lax transformations. -/
 def unstraightenFullyFaithful : unstraighten.{v₂, u₂, v₁, u₁}.FullyFaithful :=
   straighteningEquiv.fullyFaithful
+
+/-- **The unstraightening is a cartesian functor**: it preserves the chosen cartesian lifts, on
+the nose. -/
+def unstraightenCartesian :
+    CartesianFunctor (𝟭 Cat.{v₁, u₁}) IDisc.{v₂, u₂, v₁, u₁} DiscOpfibCat.{v₂, u₂, v₁, u₁} where
+  toPre.toDispFunctor := unstraighten
+  toPre.obj_pull _ _ := by kernel_rfl'
+  map_clift _ _ := by kernel_rfl'
 
 end Displayed.Discrete.Straightening

@@ -52,8 +52,8 @@ structure D2SFibMapObj (H : OpcartesianFunctor u B B')
 
 attribute [rewrite_rule] D2SFibMapObj.obj_pull D2SFibMapObj.obj_push
 
-/-- **A map of D2SFibs over `H`**: a doubly displayed functor over `H` preserving the chosen
-cartesian and opcartesian lifts strictly. -/
+/-- **Cartesian functors between D2SFibs**, here over any opcartesian functor `H`: a doubly
+displayed functor over `H` preserving the chosen cartesian and opcartesian lifts strictly. -/
 structure D2SFibMap (H : OpcartesianFunctor u B B')
     (C : DoubleDisplayed.{v₃, u₃} B)
     (C' : DoubleDisplayed.{v₆, u₆} B') [SplitD2SFib C] [SplitD2SFib C'] where

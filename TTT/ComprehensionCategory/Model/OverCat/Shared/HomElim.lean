@@ -107,7 +107,8 @@ universe u
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Bicategory Displayed Displayed.Opfibration.Straightening CatModel TwoCategory
+open CategoryTheory Bicategory Displayed Displayed.Opfibration.Straightening OverCat.CatModel
+  TwoCategory
 
 open scoped Displayed
 

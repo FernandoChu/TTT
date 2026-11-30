@@ -48,7 +48,7 @@ universe v
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete.Straightening
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
   CatModel DiscreteModel
 
 open scoped Displayed
@@ -169,7 +169,7 @@ theorem pull_Uop (σ : Δ ⟶ Γ) : (Uop Γ)⦃σ⦄ = Uop Δ :=
 
 /-- `ElOp` commutes with substitution. -/
 theorem ElOp_pull (σ : Δ ⟶ Γ) (t : Tm(Γ, Uop Γ)) :
-    ElOp (Γ := Δ) t⦃σ⦄ = Displayed.Fibration.Straightening.reindex σ.toFunctor (ElOp t) :=
+    ElOp (Γ := Δ) t⦃σ⦄ = Displayed.ICatOpLax.reindex σ.toFunctor (ElOp t) :=
   (congrArg (fun F => unopFunctor F ⋙ AsSmall.down) (Tm.toConst_pull σ t)).trans
     (Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl)
 

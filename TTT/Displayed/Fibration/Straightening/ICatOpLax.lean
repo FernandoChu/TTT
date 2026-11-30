@@ -4,10 +4,10 @@ import Tactic.KernelTactic
 import Mathlib.CategoryTheory.Category.Cat
 
 /-!
-# Contravariant indexed categories and lax natural transformations
+# Contravariant indexed categories and oplax natural transformations
 
-For a category `A`, strict functors `F G : Aᵒᵖ ⥤ Cat` and *lax natural transformations* between
-them (`LaxTrans F G`): functors `app a : F a ⥤ G a` and 2-cells `F f ⋙ app a ⟶ app a' ⋙ G f` for
+For a category `A`, strict functors `F G : Aᵒᵖ ⥤ Cat` and *oplax natural transformations* between
+them (`OplaxTrans F G`): functors `app a : F a ⥤ G a` and 2-cells `F f ⋙ app a ⟶ app a' ⋙ G f` for
 `f : a ⟶ a'`, given by their components `naturality f y : app a (F f y) ⟶ G f (app a' y)`,
 natural in `y` and compatible with identities and composites. This is the dual of
 `Opfibration/Straightening/ICatLax.lean`.
@@ -22,17 +22,18 @@ With the functor laws as rules, including those of `Functor.mapOp` (`Rules.OpFun
 is `y` and `G (f ≫ g) y` is `G f (G g y)`, so the unit and composition laws of the 2-cells, which
 are rules too, are plain equations.
 
-The category of contravariant indexed categories and lax transformations is displayed over `Cat`
+The category of contravariant indexed categories and oplax transformations is displayed over `Cat`
 (`ICatOpLax`): an object over `A` is a functor `Op' A ⥤ Cat`, and a morphism over `u : A ⟶ B` from
-`F` to `G` is a lax transformation `LaxTrans F (reindex u G)`, where `reindex u G` is
-`opFunctor'.map u ⋙ G` written out, through `Functor.mkOp`. Its laws hold by `rfl`. Reindexing
-`ICatOpLax.pull u G = reindex u G` and the identity transformations make it a split fibration over
-`Cat`, whose splitting laws hold by `rfl`.
+`F` to `G` is an oplax transformation `OplaxTrans F (ICatOpLax.reindex u G)`, where
+`ICatOpLax.reindex u G` is `opFunctor'.map u ⋙ G` written out, through `Functor.mkOp`. Its laws hold
+by `rfl`. Reindexing `ICatOpLax.pull u G = ICatOpLax.reindex u G` and the identity transformations
+make it a split fibration over `Cat`, whose splitting laws hold by `rfl`.
 
 `Op` in `ICatOp` means contravariant (functors `Op' A ⥤ Cat`), not the pointwise opposite
 `F ⋙ opFunctor'` of an indexed category. `Lax` matches `SplitFibLax` (any displayed functor), to
-which these transformations unstraighten: relative to the morphisms of `Op' A`, they are the
-oplax transformations of `[Aᵒᵖ, Cat]`, in the direction of Mathlib's `Oplax.OplaxTrans`.
+which these transformations unstraighten. Relative to the morphisms of `Op' A`, they are the oplax
+transformations of `[Aᵒᵖ, Cat]`, in the direction of Mathlib's `Oplax.OplaxTrans`, hence the name
+`OplaxTrans`: the category is named after the fibred side, and its morphisms after what they are.
 
 Some of these definitional equalities are checked in the kernel (`kernel_exact`, `kernel_rfl'`):
 the elaborator is slow on them, as it tries the rules of `Rules.OpFunctor` at every `Functor.map`.
@@ -40,27 +41,27 @@ the elaborator is slow on them, as it tries the rules of `Rules.OpFunctor` at ev
 
 universe v u v₁ u₁ v₂ u₂
 
-namespace Displayed.Fibration.Straightening
+namespace Displayed
 
 open CategoryTheory Displayed
 
 open scoped Displayed
 
-section LaxTrans
+section OplaxTrans
 
 variable {A : Type u₁} [Category.{v₁} A]
 
-/-- The reindexing `reindex u G` of `G : Op' B ⥤ Cat` along `u : A ⥤ B`, sending `a` to `G (u a)`
-and `f` to `G.mapOp (u.map f)`. It is `opFunctor'.map u ⋙ G`, written out. -/
-def reindex {B : Type u₂} [Category.{v₂} B] (u : A ⥤ B) (G : Op' B ⥤ Cat.{v, u}) :
+/-- The reindexing `ICatOpLax.reindex u G` of `G : Op' B ⥤ Cat` along `u : A ⥤ B`, sending `a` to
+`G (u a)` and `f` to `G.mapOp (u.map f)`. It is `opFunctor'.map u ⋙ G`, written out. -/
+def ICatOpLax.reindex {B : Type u₂} [Category.{v₂} B] (u : A ⥤ B) (G : Op' B ⥤ Cat.{v, u}) :
     Op' A ⥤ Cat.{v, u} :=
   Functor.mkOp (fun a => G.obj (u.obj a)) (fun f => G.mapOp (u.map f)) (fun _ => rfl)
     (fun _ _ => rfl)
 
-/-- A lax natural transformation between strict functors `F G : Op' A ⥤ Cat`: functors
+/-- An oplax natural transformation between strict functors `F G : Op' A ⥤ Cat`: functors
 `app a : F a ⥤ G a`, and natural 2-cells `F f ⋙ app a ⟶ app a' ⋙ G f` with components
 `naturality f y`, which are the identity at `𝟙 a` and compose at `f ≫ g`. -/
-structure LaxTrans (F G : Op' A ⥤ Cat.{v, u}) where
+structure OplaxTrans (F G : Op' A ⥤ Cat.{v, u}) where
   /-- The component functors. -/
   app : ∀ a : A, F.obj a ⥤ G.obj a
   /-- The components of the 2-cell `F f ⋙ app a ⟶ app a' ⋙ G f`. -/
@@ -76,14 +77,14 @@ structure LaxTrans (F G : Op' A ⥤ Cat.{v, u}) where
       naturality f ((F.mapOp g).toFunctor.obj y) ≫ (G.mapOp f).toFunctor.map (naturality g y)
     := by intros; rfl
 
-attribute [rewrite_rule] LaxTrans.naturality_id LaxTrans.naturality_comp
+attribute [rewrite_rule] OplaxTrans.naturality_id OplaxTrans.naturality_comp
 
-namespace LaxTrans
+namespace OplaxTrans
 
 variable {F G H : Op' A ⥤ Cat.{v, u}}
 
-/-- Lax transformations are determined by their components and 2-cells. -/
-theorem ext' {α β : LaxTrans F G}
+/-- Oplax transformations are determined by their components and 2-cells. -/
+theorem ext' {α β : OplaxTrans F G}
     (happ_obj : ∀ (a : A) (x : F.obj a), (α.app a).obj x = (β.app a).obj x)
     (happ_map : ∀ (a : A) {x y : F.obj a} (φ : x ⟶ y), (α.app a).map φ ≍ (β.app a).map φ)
     (hnat : ∀ {a a' : A} (f : a ⟶ a') (y : F.obj a'), α.naturality f y ≍ β.naturality f y) :
@@ -97,14 +98,14 @@ theorem ext' {α β : LaxTrans F G}
     exact eq_of_heq (hnat f y)
   rfl
 
-/-- The identity lax transformation. -/
-protected def id (F : Op' A ⥤ Cat.{v, u}) : LaxTrans F F where
+/-- The identity oplax transformation. -/
+protected def id (F : Op' A ⥤ Cat.{v, u}) : OplaxTrans F F where
   app _ := 𝟭 _
   naturality _ _ := 𝟙 _
   naturality_naturality {_ _} _ {_ _} _ := rfl
 
-/-- Vertical composition of lax transformations. -/
-def vcomp (α : LaxTrans F G) (β : LaxTrans G H) : LaxTrans F H where
+/-- Vertical composition of oplax transformations. -/
+def vcomp (α : OplaxTrans F G) (β : OplaxTrans G H) : OplaxTrans F H where
   app a := α.app a ⋙ β.app a
   naturality f y := (β.app _).map (α.naturality f y) ≫ β.naturality f ((α.app _).obj y)
   naturality_naturality {a a'} f {x y} φ := by
@@ -117,46 +118,46 @@ def vcomp (α : LaxTrans F G) (β : LaxTrans G H) : LaxTrans F H where
         t ≫ (H.mapOp f).toFunctor.map (β.naturality g ((α.app _).obj y)))
       (β.naturality_naturality f (α.naturality g y))
 
-/-- Restriction of a lax transformation along a functor `u : B ⥤ A`. -/
-def whiskerLeft {B : Type u₂} [Category.{v₂} B] (u : B ⥤ A) (α : LaxTrans F G) :
-    LaxTrans (reindex u F) (reindex u G) where
+/-- Restriction of an oplax transformation along a functor `u : B ⥤ A`. -/
+def whiskerLeft {B : Type u₂} [Category.{v₂} B] (u : B ⥤ A) (α : OplaxTrans F G) :
+    OplaxTrans (ICatOpLax.reindex u F) (ICatOpLax.reindex u G) where
   app b := α.app (u.obj b)
   naturality f y := α.naturality (u.map f) y
   naturality_naturality {_ _} f {_ _} φ := α.naturality_naturality (u.map f) φ
 
-end LaxTrans
+end OplaxTrans
 
-end LaxTrans
+end OplaxTrans
 
 /-! ## The displayed category of contravariant indexed categories -/
 
 -- The universes of the fibers `Cat.{v, u}` only occur in the levels of `ICatOpLax` through the
 -- `max` of the levels of its objects and morphisms.
 set_option linter.checkUnivs false in
-/-- The contravariant indexed categories and lax transformations, displayed over `Cat`: an object
-over `A` is a functor `Op' A ⥤ Cat`, and a morphism over `u : A ⟶ B` from `F` to `G` is a lax
-transformation `LaxTrans F (reindex u G)`. Composition restricts the second transformation along the
-first base functor. -/
+/-- The contravariant indexed categories and oplax transformations, displayed over `Cat`: an object
+over `A` is a functor `Op' A ⥤ Cat`, and a morphism over `u : A ⟶ B` from `F` to `G` is an oplax
+transformation `OplaxTrans F (ICatOpLax.reindex u G)`. Composition restricts the second
+transformation along the first base functor. -/
 def ICatOpLax : Displayed Cat.{v₁, u₁} where
   Ob A := Op' A ⥤ Cat.{v, u}
-  Hom u F G := LaxTrans F (reindex u.toFunctor G)
-  id F := LaxTrans.id F
-  comp {_ _ _ u _ _ _ _} α β := LaxTrans.vcomp α (LaxTrans.whiskerLeft u.toFunctor β)
+  Hom u F G := OplaxTrans F (ICatOpLax.reindex u.toFunctor G)
+  id F := OplaxTrans.id F
+  comp {_ _ _ u _ _ _ _} α β := OplaxTrans.vcomp α (OplaxTrans.whiskerLeft u.toFunctor β)
   -- The two sides agree componentwise by `rfl`, but the kernel does not see it on the whole
   -- structure, so we go through `ext'`, with the components compared in the kernel.
-  assoc _ _ _ := LaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl)
+  assoc _ _ _ := OplaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl)
     (fun _ _ => by kernel_rfl')
 
 namespace ICatOpLax
 
-/-- Reindexing `pull u G = reindex u G` of `G : Op' B ⥤ Cat` along `u : A ⟶ B`. -/
+/-- Reindexing `pull u G = ICatOpLax.reindex u G` of `G : Op' B ⥤ Cat` along `u : A ⟶ B`. -/
 def pull {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : Op' B ⥤ Cat.{v, u}) : Op' A ⥤ Cat.{v, u} :=
-  reindex u.toFunctor G
+  ICatOpLax.reindex u.toFunctor G
 
 /-- The cartesian lift `pull u G ⟶[u] G`: the identity transformation. -/
 def clift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : Op' B ⥤ Cat.{v, u}) :
     ICatOpLax.{v, u}.Hom u (pull u G) G :=
-  LaxTrans.id (reindex u.toFunctor G)
+  OplaxTrans.id (ICatOpLax.reindex u.toFunctor G)
 
 /-- The chosen lift is cartesian: a transformation over `g ≫ u` is its own factorization. -/
 def isCartesianClift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : Op' B ⥤ Cat.{v, u}) :
@@ -168,7 +169,7 @@ def isCartesianClift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : Op' B ⥤ Cat.{
 end ICatOpLax
 
 /-- **`ICatOpLax` is a split fibration over `Cat`**, cloven by reindexing
-`ICatOpLax.pull u G = reindex u G`, with the identity transformations as chosen lifts. -/
+`ICatOpLax.pull u G = ICatOpLax.reindex u G`, with the identity transformations as chosen lifts. -/
 instance ICatOpLax.preSplitFib : PreSplitFib ICatOpLax.{v, u, v₁, u₁} where
   pull u G := ICatOpLax.pull u G
   clift u G := ICatOpLax.clift u G
@@ -176,4 +177,4 @@ instance ICatOpLax.preSplitFib : PreSplitFib ICatOpLax.{v, u, v₁, u₁} where
 
 instance ICatOpLax.splitFib : SplitFib ICatOpLax.{v, u, v₁, u₁} := {}
 
-end Displayed.Fibration.Straightening
+end Displayed

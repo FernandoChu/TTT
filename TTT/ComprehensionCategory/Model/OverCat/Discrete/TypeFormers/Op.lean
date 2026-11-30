@@ -17,16 +17,16 @@ propositional equality here; it is a rewrite rule in `OverCat/Shared/OpDisc`, wh
 import. For the Hom-types, whose values are the discrete categories `discrete' S`, it holds without
 the axiom and is a rule (`OverCat.op_hom`, in `OverCat/Shared/Hom`).
 
-The notation `Aᵒᵖ` for `DiscreteModel.op A` is scoped in `ComprehensionCategory.DiscreteModel`. It
-overloads Mathlib's `Cᵒᵖ` and the opposite types of the category model, which are told apart by
-the type of `A`.
+The notation `Aᵒᵖ` for `DiscreteModel.op A` is scoped in
+`ComprehensionCategory.OverCat.DiscreteModel`. It overloads Mathlib's `Cᵒᵖ` and the opposite types
+of the category model, which are told apart by the type of `A`.
 -/
 
 universe u
 
-namespace ComprehensionCategory.DiscreteModel
+namespace ComprehensionCategory.OverCat.DiscreteModel
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete.Straightening
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
 open scoped Displayed
 
@@ -56,4 +56,4 @@ theorem pull_op {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : IDisc.{u, u}.Ty Γ) :
 theorem op_eq_self {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) : Aᵒᵖ = A :=
   IDiscOb.ext (comp_opFunctor'_of_isDiscrete A.toFunctor A.isDiscrete)
 
-end ComprehensionCategory.DiscreteModel
+end ComprehensionCategory.OverCat.DiscreteModel

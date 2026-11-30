@@ -24,8 +24,8 @@ We provide:
 * the class `Comprehension D` of comprehension structures on a fibration `[Fib D]`, and the
   class `FullComprehension D` of inverses to its comprehension functor on hom-types;
 * split comprehension categories, `SplitComprehension D`: a comprehension structure on a split
-  fibration (`SplitFib D`). A full split comprehension category is
-  `[SplitComprehension D] [FullComprehension D]`;
+  fibration (`SplitFib D`), and full split comprehension categories, `FullSplitComprehension D`,
+  which bundles `SplitComprehension D` and `FullComprehension D` as instance fields;
 * `Comprehension.ofClift`: it suffices that the chosen lifts go to cartesian morphisms;
 * `Comprehension.comap`: a comprehension structure pulled back along a vertical functor that
   preserves cartesian morphisms;
@@ -84,8 +84,7 @@ class FullComprehension (D : Displayed.{v₂, u₂} C) [Fib D] [Comprehension D]
 
 /-- A split comprehension category: a comprehension category whose fibration is split. As for
 `SplitFib`, the split fibration is an instance field, so that the comprehension structure is
-stated over it. A full split comprehension category is a `SplitComprehension D` with
-`FullComprehension D`. -/
+stated over it. A full split comprehension category is a `FullSplitComprehension D`. -/
 class SplitComprehension (D : Displayed.{v₂, u₂} C) where
   /-- The underlying split fibration. -/
   [toSplitFib : SplitFib D]
@@ -94,6 +93,18 @@ class SplitComprehension (D : Displayed.{v₂, u₂} C) where
 
 attribute [instance_reducible, instance] SplitComprehension.toSplitFib
   SplitComprehension.toComprehension
+
+/-- A full split comprehension category: a split comprehension category whose comprehension
+functor is fully faithful. Both structures are instance fields, so that the fullness is stated
+over the split comprehension structure, and each is found from a `FullSplitComprehension D`. -/
+class FullSplitComprehension (D : Displayed.{v₂, u₂} C) where
+  /-- The underlying split comprehension category. -/
+  [toSplitComprehension : SplitComprehension D]
+  /-- The comprehension functor is fully faithful. -/
+  [toFullComprehension : FullComprehension D]
+
+attribute [instance_reducible, instance] FullSplitComprehension.toSplitComprehension
+  FullSplitComprehension.toFullComprehension
 
 /-- A comprehension structure from a vertical functor that sends the chosen lifts to cartesian
 morphisms. -/

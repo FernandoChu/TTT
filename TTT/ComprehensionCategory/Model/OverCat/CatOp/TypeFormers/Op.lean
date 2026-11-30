@@ -9,12 +9,12 @@ The opposite of a type `A : Op' Γ ⥤ Cat` is the pointwise opposite, `Aᵒᵖ 
 category model (`OverCat/Cat/TypeFormers/Op.lean`), it is involutive and stable under substitution
 by `rfl`.
 
-The notation `Aᵒᵖ` for `CatOpModel.op A` is scoped in `ComprehensionCategory.CatOpModel`.
+The notation `Aᵒᵖ` for `CatOpModel.op A` is scoped in `ComprehensionCategory.OverCat.CatOpModel`.
 -/
 
 universe u
 
-namespace ComprehensionCategory.CatOpModel
+namespace ComprehensionCategory.OverCat.CatOpModel
 
 open CategoryTheory Displayed Displayed.Fibration.Straightening
 
@@ -42,4 +42,4 @@ theorem pull_op {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatOpLax.{u, u}.Ty �
     (Aᵒᵖ)⦃σ⦄ = A⦃σ⦄ᵒᵖ :=
   rfl
 
-end ComprehensionCategory.CatOpModel
+end ComprehensionCategory.OverCat.CatOpModel

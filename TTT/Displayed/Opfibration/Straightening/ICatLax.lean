@@ -23,7 +23,7 @@ fibration over `Cat`, whose splitting laws hold by `rfl`.
 
 universe v u v₁ u₁ v₂ u₂
 
-namespace Displayed.Opfibration.Straightening
+namespace Displayed
 
 open CategoryTheory Displayed
 
@@ -150,4 +150,4 @@ instance ICatLax.preSplitFib : PreSplitFib ICatLax.{v, u, v₁, u₁} where
 
 instance ICatLax.splitFib : SplitFib ICatLax.{v, u, v₁, u₁} := {}
 
-end Displayed.Opfibration.Straightening
+end Displayed

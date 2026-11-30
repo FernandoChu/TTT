@@ -44,22 +44,20 @@ The Hom-types of the category model are types of the discrete model (`OverCat/Sh
 
 universe u
 
-open CategoryTheory Displayed ComprehensionCategory DiscreteModel Opfibration.Straightening
+open CategoryTheory Displayed ComprehensionCategory OverCat DiscreteModel Opfibration.Straightening
   Displayed.Discrete.Straightening
 
 /-! ## Main results -/
 
 /-- **The discrete model** is a full split comprehension category over `Cat`. -/
-recall ComprehensionCategory.DiscreteModel.splitComprehension :
-    SplitComprehension IDisc.{u, u, u, u}
-
-recall ComprehensionCategory.DiscreteModel.fullComprehension : FullComprehension IDisc.{u, u, u, u}
+recall ComprehensionCategory.OverCat.DiscreteModel.fullSplitComprehension :
+    FullSplitComprehension IDisc.{u, u, u, u}
 
 /-- **The discrete model has Σ-types.** -/
-recall ComprehensionCategory.DiscreteModel.hasSigma : HasSigma IDisc.{u, u, u, u}
+recall ComprehensionCategory.OverCat.DiscreteModel.hasSigma : HasSigma IDisc.{u, u, u, u}
 
 /-- **The discrete model has unit types**, those of the category model. -/
-recall ComprehensionCategory.DiscreteModel.hasUnit : HasUnit IDisc.{u, u, u, u}
+recall ComprehensionCategory.OverCat.DiscreteModel.hasUnit : HasUnit IDisc.{u, u, u, u}
 
 /-- The Σ-types of the discrete model are those of the category model, on the nose. -/
 example {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) (B : IDisc.{u, u}.Ty (Γ ▹ A)) :
@@ -67,13 +65,14 @@ example {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) (B : IDisc.{u, u}.Ty (Γ ▹ 
   rfl
 
 /-- **The discrete model has opposite types**, involutive by `rfl`. -/
-recall ComprehensionCategory.DiscreteModel.op_op {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) :
+recall ComprehensionCategory.OverCat.DiscreteModel.op_op {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) :
     DiscreteModel.op (DiscreteModel.op A) = A
 
 /-- **op-Disc**: a discrete type is its own opposite, by uniqueness of empty types. -/
-recall ComprehensionCategory.DiscreteModel.op_eq_self {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) :
+recall ComprehensionCategory.OverCat.DiscreteModel.op_eq_self {Γ : Cat.{u, u}}
+    (A : IDisc.{u, u}.Ty Γ) :
     DiscreteModel.op A = A
 
 /-- A discrete category is its own opposite. -/
-recall ComprehensionCategory.DiscreteModel.opFunctor'_obj_discrete' (S : Type u) :
+recall ComprehensionCategory.OverCat.DiscreteModel.opFunctor'_obj_discrete' (S : Type u) :
     opFunctor'.obj (discrete' S) = discrete' S

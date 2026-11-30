@@ -38,7 +38,7 @@ open CategoryTheory Displayed DoubleDisplayed D2SFib
 
 open scoped Displayed DoubleDisplayed Displayed.Opfibration.Straightening
 
-open Displayed.Opfibration.Straightening (ICatStr StrictTrans)
+open Displayed (ICatStr StrictTrans)
 
 section Obj
 
@@ -47,8 +47,9 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Displayed.{v₂, u₂} A} [Spl
 set_option maxHeartbeats 400000 in
 -- `map_comp` holds by `rfl`, through the rules for `push`, `pull`, `pushMap` and `pullMap`;
 -- checking it unfolds both composites of functors.
-/-- **The straightening of a D2SFib** `C`: the functor `Bᵒᵖ.Total ⥤ Cat`, `⟨a, b⟩ ↦ C.Fiber b`,
-with a morphism `⟨α, β⟩` sent to `pushFunctor α ⋙ pullFunctor β`. -/
+/-- **The straightening of a D2SFib** `C`: taking the fibre at each `(a, b)` gives a functor `Ψ(C) :
+A ⊳ Bᵒᵖ → Cat`, here `Bᵒᵖ.Total ⥤ Cat`, `⟨a, b⟩ ↦ C.Fiber b`, with a morphism `⟨α, β⟩` sent to
+`pushFunctor α ⋙ pullFunctor β`, that is `β^* ∘ α_!`. -/
 def straightenObj (C : DoubleDisplayed.{v₃, u₃} B) [SplitD2SFib C] :
     Bᵒᵖ.Total ⥤ Cat.{v₃, u₃} where
   obj x := Cat.of (C.Fiber x.2)
@@ -113,9 +114,10 @@ def straightenMap {H : OpcartesianFunctor u.toFunctor B.toDisplayed B'.toDisplay
   app x := (straightenStrMap Φ).app x
   naturality _ _ _ := rfl
 
-/-- **The straightening of D2SFibs**, a doubly displayed functor over the straightening
-`SplitOpfibStr ⟶ ICatStr` of split opfibrations: a D2SFib goes to its straightening, and a map
-of D2SFibs over `H` to the morphism of dependent profunctors given by its fiber functors. -/
+/-- **Straightening of D2SFibs extends to a functor** `Ψ : D2SFib(A, B) → [A ⊳ Bᵒᵖ, Cat]`, here a
+doubly displayed functor over the straightening `SplitOpfibStr ⟶ ICatStr` of split opfibrations: a
+D2SFib goes to its straightening, and a map of D2SFibs over `H` to the morphism of dependent
+profunctors given by its fiber functors. -/
 def straighten :
     DDFunctor Opfibration.Straightening.straightenStr D2SFibStr.{v₃, u₃, v₂, u₂, v₁, u₁}
       DProf.{v₃, u₃, v₂, u₂, v₁, u₁} where

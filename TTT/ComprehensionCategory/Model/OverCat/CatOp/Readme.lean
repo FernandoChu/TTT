@@ -42,37 +42,34 @@ The folder mirrors `OverCat/Cat/`, file by file:
 
 universe u
 
-open CategoryTheory Displayed ComprehensionCategory Fibration.Straightening
+open CategoryTheory Displayed ComprehensionCategory OverCat Fibration.Straightening
 
 open scoped Displayed
 
 /-! ## Main results -/
 
 /-- **The contravariant category model** is a full split comprehension category over `Cat`. -/
-recall ComprehensionCategory.CatOpModel.splitComprehension :
-    SplitComprehension ICatOpLax.{u, u, u, u}
-
-recall ComprehensionCategory.CatOpModel.fullComprehension :
-    FullComprehension ICatOpLax.{u, u, u, u}
+recall ComprehensionCategory.OverCat.CatOpModel.fullSplitComprehension :
+    FullSplitComprehension ICatOpLax.{u, u, u, u}
 
 /-- The chosen lifts go to pullbacks: `A ⋉⁻ ICatOpLax.pull u G` is the pullback of `B ⋉⁻ G` along
 `u`. -/
-recall ComprehensionCategory.CatOpModel.isCartesianComprClift {A B : Cat.{u, u}}
+recall ComprehensionCategory.OverCat.CatOpModel.isCartesianComprClift {A B : Cat.{u, u}}
     (u : A ⟶ B) (G : Op' B ⥤ Cat.{u, u}) :
     IsCartesian (CatOpModel.compr.map (ICatOpLax.clift u G))
 
 /-- **The contravariant category model has Σ-types.** -/
-recall ComprehensionCategory.CatOpModel.hasSigma : HasSigma ICatOpLax.{u, u, u, u}
+recall ComprehensionCategory.OverCat.CatOpModel.hasSigma : HasSigma ICatOpLax.{u, u, u, u}
 
 /-- **The contravariant category model has unit types.** -/
-recall ComprehensionCategory.CatOpModel.hasUnit : HasUnit ICatOpLax.{u, u, u, u}
+recall ComprehensionCategory.OverCat.CatOpModel.hasUnit : HasUnit ICatOpLax.{u, u, u, u}
 
 /-- **The contravariant category model has opposite types**, involutive by `rfl`. -/
-recall ComprehensionCategory.CatOpModel.op_op {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ) :
+recall ComprehensionCategory.OverCat.CatOpModel.op_op {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ) :
     CatOpModel.op (CatOpModel.op A) = A
 
 /-- The terms of the constant type at `K` are the functors `Γ ⥤ K`. -/
-recall ComprehensionCategory.CatOpModel.Tm.constEquiv {Γ K : Cat.{u, u}} :
+recall ComprehensionCategory.OverCat.CatOpModel.Tm.constEquiv {Γ K : Cat.{u, u}} :
     Tm(Γ, CatOpModel.constTy Γ K) ≃ (Γ ⥤ K)
 
 section Small
@@ -80,7 +77,7 @@ section Small
 universe v
 
 /-- **The contravariant types of level `v`** form a full split comprehension category. -/
-recall ComprehensionCategory.CatOpModel.SmallICatOp.fullComprehension :
+recall ComprehensionCategory.OverCat.CatOpModel.SmallICatOp.fullComprehension :
     FullComprehension CatOpModel.SmallICatOp.{v}
 
 end Small

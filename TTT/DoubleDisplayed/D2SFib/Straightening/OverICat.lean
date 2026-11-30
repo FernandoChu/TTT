@@ -28,7 +28,8 @@ open CategoryTheory Displayed DoubleDisplayed D2SFib
 
 open scoped Displayed DoubleDisplayed Displayed.Opfibration.Straightening
 
-open Displayed.Opfibration.Straightening (ICatStr StrictTrans unstraightenStr)
+open Displayed (ICatStr StrictTrans)
+open Displayed.Opfibration.Straightening (unstraightenStr)
 
 -- The universes of the fibers only occur in the levels of `D2SFibICat` through the `max` of the
 -- levels of its objects and morphisms.

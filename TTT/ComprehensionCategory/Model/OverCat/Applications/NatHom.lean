@@ -58,7 +58,7 @@ universe u
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete CatModel
+open CategoryTheory Displayed Displayed.Opfibration.Straightening OverCat.CatModel
 
 open scoped Displayed
 
@@ -109,7 +109,7 @@ def twistedHomAtDisp (f g : (∫ B).Section) : Displayed.{u, u} Γ :=
 
 /-- **The twisted Hom-type `Γ ⊢ Hom_B(f̄, g)`** of two terms `f g : Tm(Γ, B)`, a type of the
 displayed model. -/
-def twistedHomAt (f g : Tm(Γ, B)) : Straightening.IProf.{u, u, u}.Ty Γ :=
+def twistedHomAt (f g : Tm(Γ, B)) : IProf.{u, u, u}.Ty Γ :=
   Straightening.straightenObj (twistedHomAtDisp (Tm.toSection f) (Tm.toSection g))
 
 /-- **The twisted Hom-type of two terms is derivable**: it is the twist of the Hom-type of `B`,
@@ -192,8 +192,8 @@ theorem twistedHomAt_pull (f g : Tm(Γ, B)) :
 /-- `natSectionEquiv` sends heterogeneously equal terms of equal types to heterogeneously equal
 natural transformations. -/
 theorem natSectionEquiv_hcongr {f f' g g' : (∫ B).Section} (hf : f = f') (hg : g = g')
-    {X : Straightening.IProf.Tm (Γ := Γ) (Straightening.straightenObj (twistedHomAtDisp f g))}
-    {Y : Straightening.IProf.Tm (Γ := Γ) (Straightening.straightenObj (twistedHomAtDisp f' g'))}
+    {X : IProf.Tm (Γ := Γ) (Straightening.straightenObj (twistedHomAtDisp f g))}
+    {Y : IProf.Tm (Γ := Γ) (Straightening.straightenObj (twistedHomAtDisp f' g'))}
     (h : X ≍ Y) :
     natSectionEquiv (DisplayedModel.Tm.toSection (D := twistedHomAtDisp f g) X) ≍
       natSectionEquiv (DisplayedModel.Tm.toSection (D := twistedHomAtDisp f' g') Y) := by

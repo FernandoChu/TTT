@@ -186,7 +186,7 @@ universe v
 /-- **The universe of discrete types is Coquand-style**: its terms are the functors into discrete
 categories of `Cat.{v, v}`. -/
 recall ComprehensionCategory.OverCat.ElDisc_codeDisc {Γ : Cat.{v + 1, v + 1}}
-    (A : Discrete.Straightening.IDiscOb.{v, v} Γ) : ElDisc (codeDisc A) = A
+    (A : IDiscOb.{v, v} Γ) : ElDisc (codeDisc A) = A
 
 recall ComprehensionCategory.OverCat.codeDisc_ElDisc {Γ : Cat.{v + 1, v + 1}}
     (t : Tm(Γ, UDisc Γ)) : codeDisc (ElDisc t) = t
@@ -217,7 +217,7 @@ recall ComprehensionCategory.OverCat.hasUniverseOp :
 /-- A term of the universe of contravariant types decodes to a type of the contravariant category
 model. -/
 example {Γ : Cat.{v + 1, v + 1}} (t : Tm(Γ, Uop Γ)) :
-    Fibration.Straightening.ICatOpLax.{v + 1, v + 1}.Ty Γ :=
+    ICatOpLax.{v + 1, v + 1}.Ty Γ :=
   decode liftOpComprehensionMap t
 
 end Universe
@@ -263,16 +263,16 @@ recall ComprehensionCategory.OverCat.reflAt_pull {Γ Δ : Cat.{u, u}} (σ : Δ �
 
 /-- **The category model has Π-types over the contravariant model.** -/
 recall ComprehensionCategory.OverCat.hasPi :
-    HasPi Fibration.Straightening.ICatOpLax.{u, u, u, u} ICatLax.{u, u, u, u}
+    HasPi ICatOpLax.{u, u, u, u} ICatLax.{u, u, u, u}
 
 /-- The Π-type of `A` and `B` sends `γ` to the category of sections of `∫ B` over `A γ`. -/
-example {Γ : Cat.{u, u}} (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ)
+example {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ)
     (B : ICatLax.{u, u}.Ty (Γ ▹ A)) (γ : Γ) :
     ((Π[A] B : ICatLax.{u, u}.Ty Γ).obj γ : Type u) = PiFib A B γ :=
   rfl
 
 /-- Π-types are stable under substitution by `rfl`. -/
-example {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ)
+example {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatOpLax.{u, u}.Ty Γ)
     (B : ICatLax.{u, u}.Ty (Γ ▹ A)) :
     (Π[A] B : ICatLax.{u, u}.Ty Γ)⦃σ⦄ = Π[A⦃σ⦄] B⦃𝐪(σ, A)⦄ :=
   rfl
@@ -403,7 +403,7 @@ end HomElim
 
 /-- **◇-Swap-Ty**: the contravariant types in the empty context are the covariant ones. -/
 recall ComprehensionCategory.OverCat.ty_ctx₀_eq :
-    Fibration.Straightening.ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀
+    ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀
 
 /-- ◇-Swap on types is the identity, across this equality. -/
 recall ComprehensionCategory.OverCat.swapTy_heq (A : ICatLax.{u, u}.Ty ctx₀.{u}) : swapTy A ≍ A
@@ -414,7 +414,7 @@ recall ComprehensionCategory.OverCat.compr_swapTy (A : ICatLax.{u, u}.Ty ctx₀.
 
 /-- **◇-Swap-Ty**: the covariant and the contravariant types in the empty context are the same. -/
 recall ComprehensionCategory.OverCat.swapTyEquiv :
-    ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀
+    ICatLax.{u, u}.Ty ctx₀ ≃ ICatOpLax.{u, u}.Ty ctx₀
 
 /-- The fibres over the empty context are isomorphic: `swapFiber` is fully faithful. -/
 recall ComprehensionCategory.OverCat.swapFiberFullyFaithful : swapFiber.{u}.FullyFaithful
@@ -423,7 +423,7 @@ recall ComprehensionCategory.OverCat.swapFiberFullyFaithful : swapFiber.{u}.Full
 recall ComprehensionCategory.OverCat.swapExtIso_naturality {A B : ICatLax.{u, u}.Fiber ctx₀}
     (α : A ⟶ B) :
     ICatLax.extMap α ≫ (swapExtIso B).hom =
-      (swapExtIso A).hom ≫ Fibration.Straightening.ICatOpLax.extMap (swapFiber.map α)
+      (swapExtIso A).hom ≫ ICatOpLax.extMap (swapFiber.map α)
 
 /-- **◇-Swap-Tm**: the terms in the empty context are the same in both models. -/
 recall ComprehensionCategory.OverCat.swapTmEquiv (A : ICatLax.{u, u}.Ty ctx₀) :

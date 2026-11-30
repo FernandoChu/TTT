@@ -26,7 +26,8 @@ The files give its ingredients:
   `A ⥤ Cat` of its fibres, and a displayed functor `H` to the lax transformation with components
   `H` and 2-cells the opcartesian factorizations of the images of the chosen lifts.
 * `Equivalence`: the unit, which is the identity, the counit, and the equivalence
-  `straighteningEquivLax`.
+  `straighteningEquivLax`, whose unstraightening preserves the chosen cartesian lifts
+  (`unstraightenCartesian`).
 
 The same holds with strict morphisms, between `ICatStr`, whose morphisms are the strict
 transformations, and `SplitOpfibStr` (`Opfibration/SplitOpfibStr.lean`), whose morphisms are the
@@ -49,7 +50,11 @@ open CategoryTheory Displayed Displayed.Opfibration.Straightening
 recall Displayed.Opfibration.Straightening.straighteningEquivLax :
     VertEquivalence ICatLax.{v, u, v₁, u₁} SplitOpfibLax.{v, u, v₁, u₁}
 
-recall Displayed.Opfibration.Straightening.ICatLax.splitFib : SplitFib ICatLax.{v, u, v₁, u₁}
+/-- The unstraightening preserves the chosen cartesian lifts. -/
+recall Displayed.Opfibration.Straightening.unstraightenCartesian :
+    CartesianFunctor (𝟭 Cat.{v₁, u₁}) ICatLax.{v, u, v₁, u₁} SplitOpfibLax.{v, u, v₁, u₁}
+
+recall Displayed.ICatLax.splitFib : SplitFib ICatLax.{v, u, v₁, u₁}
 
 /-- **Straightening–unstraightening for split opfibrations, with strict morphisms**. -/
 recall Displayed.Opfibration.Straightening.straighteningEquivStr :

@@ -43,7 +43,8 @@ open CategoryTheory Displayed DoubleDisplayed D2SFib
 
 open scoped Displayed DoubleDisplayed Displayed.Opfibration.Straightening
 
-open Displayed.Opfibration.Straightening (ICatStr StrictTrans counitStrHom counitStrInv)
+open Displayed (ICatStr StrictTrans)
+open Displayed.Opfibration.Straightening (counitStrHom counitStrInv)
 
 /-! ## The unit -/
 

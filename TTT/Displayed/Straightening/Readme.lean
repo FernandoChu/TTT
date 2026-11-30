@@ -60,7 +60,7 @@ recall Displayed.Straightening.straightenObj_unstraightenObj {A : Cat.{v₁, u�
     straightenObj (unstraightenObj F) = F
 
 /-- `IProf` and `DisplayedCat` are split fibrations over `Cat`, by restriction. -/
-recall Displayed.Straightening.splitFibIProf : SplitFib IProf.{u, v₁, u₁}
+recall Displayed.IProf.splitFib : SplitFib IProf.{u, v₁, u₁}
 
 recall Displayed.DisplayedCat.splitFib : SplitFib DisplayedCat.{u, u, v₁, u₁}
 

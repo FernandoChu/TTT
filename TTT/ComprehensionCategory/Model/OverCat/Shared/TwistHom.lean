@@ -25,7 +25,7 @@ universe u
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed CatModel Displayed.Opfibration.Straightening
+open CategoryTheory Displayed OverCat.CatModel Displayed.Opfibration.Straightening
 
 open scoped Displayed
 

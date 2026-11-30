@@ -1,6 +1,7 @@
 import Displayed.Opfibration.Straightening.Straighten
 import Displayed.Opfibration.Straightening.Unstraighten
 import Displayed.Displayed.Equivalence
+import Displayed.Fibration.CartesianFunctor
 
 /-!
 # Straightening–unstraightening for split opfibrations
@@ -100,6 +101,15 @@ def straighteningEquivLax :
   inverse := straighten
   unitIso := unitNatIso
   counitIso := counitNatIso
+
+/-- **The unstraightening is a cartesian functor**: it preserves the chosen cartesian lifts, on
+the nose, since the unstraightening of the reindexing `u ⋙ G` is the reindexing of the
+unstraightening of `G`, and both lifts are identities. -/
+def unstraightenCartesian :
+    CartesianFunctor (𝟭 Cat.{v₁, u₁}) ICatLax.{v₂, u₂, v₁, u₁} SplitOpfibLax.{v₂, u₂, v₁, u₁} where
+  toPre.toDispFunctor := unstraighten
+  toPre.obj_pull _ _ := by kernel_rfl'
+  map_clift _ _ := by kernel_rfl'
 
 /-- **The unstraightening is fully faithful**, as the functor of an equivalence: displayed
 functors between unstraightenings over `u` are lax transformations. -/

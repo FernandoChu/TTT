@@ -12,14 +12,14 @@ involutive and stable under substitution by `rfl`: `(A ⋙ opFunctor') ⋙ opFun
 towards the opposite of the substitution, so that the substitution of `Aᵒᵖ` reaches the rules
 for the substitution of `A`.
 
-The notation `Aᵒᵖ` for `CatModel.op A` is scoped in `ComprehensionCategory.CatModel`. It overloads
-Mathlib's `Cᵒᵖ` for opposite categories, and the opposite types of the discrete model, which are
-told apart by the type of `A`.
+The notation `Aᵒᵖ` for `CatModel.op A` is scoped in `ComprehensionCategory.OverCat.CatModel`. It
+overloads Mathlib's `Cᵒᵖ` for opposite categories, and the opposite types of the discrete model,
+which are told apart by the type of `A`.
 -/
 
 universe u
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
@@ -51,4 +51,4 @@ theorem pull_op {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatLax.{u, u}.Ty Γ)
     (Aᵒᵖ)⦃σ⦄ = A⦃σ⦄ᵒᵖ :=
   rfl
 
-end ComprehensionCategory.CatModel
+end ComprehensionCategory.OverCat.CatModel

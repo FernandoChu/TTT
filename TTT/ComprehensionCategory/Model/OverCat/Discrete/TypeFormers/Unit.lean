@@ -14,10 +14,10 @@ So forgetting the discreteness preserves unit types strictly, by `rfl`
 
 universe u
 
-namespace ComprehensionCategory.DiscreteModel
+namespace ComprehensionCategory.OverCat.DiscreteModel
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete
-  Displayed.Discrete.Straightening
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
+ 
 
 open scoped Displayed
 
@@ -36,4 +36,4 @@ instance hasUnit : HasUnit IDisc.{u, u, u, u} where
   star Γ := ⟨(CatModel.star Γ).sec, rfl⟩
   proj_star _ := rfl
 
-end ComprehensionCategory.DiscreteModel
+end ComprehensionCategory.OverCat.DiscreteModel

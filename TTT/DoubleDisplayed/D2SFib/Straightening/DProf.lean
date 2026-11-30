@@ -172,9 +172,10 @@ end DProf
 -- The universes of the fibers only occur in the levels of `DProf` through the `max` of the levels
 -- of its objects and morphisms.
 set_option linter.checkUnivs false in
-/-- **The category of dependent profunctors**, doubly displayed over `ICatStr`: over `F : A ⥤ Cat`,
-the functors `(∫ (F ⋙ opFunctor')).Total ⥤ Cat`, and over a strict transformation `τ`, the natural
-transformations `P ⟶ totalMap τ ⋙ P'`. -/
+/-- **Dependent profunctors**: the category `DProf` of the triples `(A, B, C)` with `C : A ⊳ Bᵒᵖ →
+Cat`, here doubly displayed over `ICatStr`, the category `ICat` of indexed categories and strict
+transformations: over `F : A ⥤ Cat`, the functors `(∫ (F ⋙ opFunctor')).Total ⥤ Cat`, from `A ⊳
+Fᵒᵖ`, and over a strict transformation `τ`, the natural transformations `P ⟶ totalMap τ ⋙ P'`. -/
 abbrev DProf : DoubleDisplayed ICatStr.{v₂, u₂, v₁, u₁} where
   Ob {A} (F : A ⥤ Cat.{v₂, u₂}) := (∫ (F ⋙ opFunctor')).Total ⥤ Cat.{v₃, u₃}
   Hom {_ _ u F G} (τ : StrictTrans F (u.toFunctor ⋙ G)) P P' :=

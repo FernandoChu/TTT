@@ -61,13 +61,13 @@ open scoped Displayed
 
 /-- The vertical functor from the category model to the displayed category model: unstraighten,
 forget the opcleavage, and straighten. -/
-def catToDispFunctor : VertFunctor ICatLax.{u, u, u, u} Straightening.IProf.{u, u, u} :=
+def catToDispFunctor : VertFunctor ICatLax.{u, u, u, u} IProf.{u, u, u} :=
   unstraighten ⋙ᵥ SplitOpfibLax.forget ⋙ᵥ Straightening.straighten
 
 /-- A type `C` of the category model as a type of the displayed model: the straightening of its
 unstraightening `∫ C`. -/
 def catToDisp {Γ : Cat.{u, u}} (C : ICatLax.{u, u}.Ty Γ) :
-    Straightening.IProf.{u, u, u}.Ty Γ :=
+    IProf.{u, u, u}.Ty Γ :=
   Straightening.straightenObj (∫ C)
 
 /-- `catToDisp` is the action of `catToDispFunctor` on objects. -/
@@ -80,7 +80,7 @@ axioms of the strict map, `obj_pull` in particular, time out when they are check
 literal of the pre-strict map, while they hold by `rfl` against this constant. -/
 def catToDispPre :
     PreStrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u}
-      Straightening.IProf.{u, u, u} where
+      IProf.{u, u, u} where
   toDispFunctor := catToDispFunctor
   isCartesianMap H :=
     DisplayedModel.comprFullyFaithful.isCartesianOfMap (isCartesianComprMap ICatLax H)
@@ -90,7 +90,7 @@ def catToDispPre :
 comprehension categories**: the comprehension functors commute on the nose. -/
 def catToDispComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u}
-      Straightening.IProf.{u, u, u} where
+      IProf.{u, u, u} where
   toPre := catToDispPre
 
 /-- **Lift-Intro and Lift-Elim**: the terms of `C` are those of `catToDisp C`. -/
@@ -128,7 +128,7 @@ theorem comp_total_toCatHom_heq {Γ : Cat.{u, u}} {D E : Displayed.{u, u} Γ} (h
 
 section Sigma
 
-open CatModel
+open OverCat.CatModel
 
 variable {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) (B : ICatLax.{u, u}.Ty (Γ ▹ A))
 

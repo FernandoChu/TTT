@@ -1,6 +1,7 @@
 import Displayed.Fibration.Straightening.Straighten
 import Displayed.Fibration.Straightening.Unstraighten
 import Displayed.Displayed.Equivalence
+import Displayed.Fibration.CartesianFunctor
 
 /-!
 # Straightening–unstraightening for split fibrations
@@ -85,13 +86,13 @@ def unitIso {A : Cat.{v₁, u₁}} (F : ICatOpLax.{v₂, u₂}.Ob A) :
       naturality_naturality := fun _ _ _ _ => rfl
       naturality_id := fun _ => rfl
       naturality_comp := fun _ _ _ => rfl }
-  hom_inv_id := LaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (fun _ _ => HEq.rfl)
-  inv_hom_id := LaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (fun _ _ => HEq.rfl)
+  hom_inv_id := OplaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (fun _ _ => HEq.rfl)
+  inv_hom_id := OplaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (fun _ _ => HEq.rfl)
 
 /-- **The unit** `𝟭 ≅ unstraighten ⋙ straighten`, by identities. -/
 def unitNatIso : VertFunctor.id ICatOpLax.{v₂, u₂, v₁, u₁} ≅ unstraighten ⋙ᵥ straighten :=
   VertNatIso.ofComponents (fun F => unitIso F) fun _ =>
-    LaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (fun _ _ => HEq.rfl)
+    OplaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (fun _ _ => HEq.rfl)
 
 /-! ## Straightening–unstraightening -/
 
@@ -105,8 +106,17 @@ def straighteningEquivLax :
   unitIso := unitNatIso
   counitIso := counitNatIso
 
+/-- **The unstraightening is a cartesian functor**: it preserves the chosen cartesian lifts, on
+the nose, since the unstraightening of the reindexing `reindex u G` is the reindexing of the
+unstraightening of `G`, and both lifts are identities. -/
+def unstraightenCartesian :
+    CartesianFunctor (𝟭 Cat.{v₁, u₁}) ICatOpLax.{v₂, u₂, v₁, u₁} SplitFibLax.{v₂, u₂, v₁, u₁} where
+  toPre.toDispFunctor := unstraighten
+  toPre.obj_pull _ _ := by kernel_rfl'
+  map_clift _ _ := by kernel_rfl'
+
 /-- **The unstraightening is fully faithful**, as the functor of an equivalence: displayed
-functors between unstraightenings over `u` are lax transformations. -/
+functors between unstraightenings over `u` are oplax transformations. -/
 def unstraightenFullyFaithful : unstraighten.{v₂, u₂, v₁, u₁}.FullyFaithful :=
   straighteningEquivLax.fullyFaithful
 

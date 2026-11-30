@@ -261,10 +261,9 @@ theorem yonedaInv_yonedaFun : yonedaInv (yonedaFun θ) = θ :=
     (eq_of_homDiscAt (toDisc θ) (toDisc (yonedaInv (yonedaFun θ))) (roundTripHomTm θ))).symm
 
 variable (F a₀) in
-/-- **The paper's lemma before the Yoneda corollary**: for a type `A` in the empty context and
-terms `F : A → U_s` and `a₀ : A` in context `Γ`, the terms of `F b` in context
-`Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` are those of `F a₀` in context `Γ`, by substitution along the
-reflexivity and Hom-Elim. -/
+/-- **The weak Yoneda lemma, before the corollary**: for a type `A : U` in the empty context, a
+context `Γ` and terms `Γ ⊢ F : A → U_s` and `Γ ⊢ a₀ : A`, `Tm(Γ ▹ b : A ▹ᵈ f : Hom_A(ā₀, b), Fb) ≅
+Tm(Γ, Fa₀)`, by substitution along `Refl_a₀` and Hom-Elim. -/
 def yonedaEquiv : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄) ≃ Tm(Γ, appAt F a₀) where
   toFun := yonedaFun
   invFun := yonedaInv

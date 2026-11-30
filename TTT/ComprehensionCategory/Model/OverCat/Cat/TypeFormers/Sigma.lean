@@ -32,7 +32,7 @@ the elaborator first tries to unify the two composites as a whole.
 
 universe u
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
@@ -100,4 +100,4 @@ instance hasSigma : HasSigma ICatLax.{u, u, u, u} where
   pair_proj _ _ := rfl
   pair_q _ _ _ := Cat.Hom.ext (Functor.hext (fun _ => by kernel_rfl') fun _ _ _ => by kernel_rfl')
 
-end ComprehensionCategory.CatModel
+end ComprehensionCategory.OverCat.CatModel

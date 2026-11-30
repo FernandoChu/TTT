@@ -24,7 +24,7 @@ elaborator, unifying the two lax normal functors as a whole, times out.
 
 universe u
 
-namespace ComprehensionCategory.DisplayedModel
+namespace ComprehensionCategory.OverCat.DisplayedModel
 
 open CategoryTheory Displayed Displayed.Straightening
 
@@ -76,4 +76,4 @@ theorem pairHom_straightenObj (D₁ : Displayed.{u, u} Γ) (D₂ : Displayed.{u,
     pairHom (straightenObj D₁) (straightenObj D₂) ≍ (D₁.sigmaUnassoc D₂).toCatHom :=
   HEq.rfl
 
-end ComprehensionCategory.DisplayedModel
+end ComprehensionCategory.OverCat.DisplayedModel

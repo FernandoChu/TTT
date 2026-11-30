@@ -15,7 +15,8 @@ the functor laws as rules, including those of `Functor.mapOp` (`Rules.OpFunctor`
 * `∫⁻ F` is a split fibration (`unstraightenSplitFib`): the chosen pullback of `y` along `f` is
   `F f y`, with the identity as chosen lift, and a morphism over `g ≫ f` is its own factorization.
   The laws hold by `rfl`.
-* A lax transformation `α : LaxTrans F (reindex u G)` over `u : A ⥤ B` gives the displayed functor
+* An oplax transformation `α : OplaxTrans F (ICatOpLax.reindex u G)` over `u : A ⥤ B` gives the
+  displayed functor
   over `u` sending `φ : x ⟶ F f y` to `α φ ≫ α.naturality f y` (`unstraightenMap`).
 * `unstraighten : VertFunctor ICatOpLax SplitFibLax`, whose functor laws hold by `rfl`.
 
@@ -103,10 +104,11 @@ end UnstraightenObj
 
 /-! ## The unstraightening functor -/
 
-/-- The unstraightening of a lax transformation `α : LaxTrans F (reindex u G)`: the displayed
+/-- The unstraightening of an oplax transformation `α : OplaxTrans F (ICatOpLax.reindex u G)`: the
+displayed
 functor over `u` sending `φ : x ⟶ F f y` to `α φ ≫ α.naturality f y`. -/
 def unstraightenMap {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B] {u : A ⥤ B}
-    {F : Op' A ⥤ Cat.{v, u}} {G : Op' B ⥤ Cat.{v, u}} (α : LaxTrans F (reindex u G)) :
+    {F : Op' A ⥤ Cat.{v, u}} {G : Op' B ⥤ Cat.{v, u}} (α : OplaxTrans F (ICatOpLax.reindex u G)) :
     DispFunctor u (∫⁻ F) (∫⁻ G) where
   obj {a} x := (α.app a).obj x
   map {a a' f x y} φ := ((α.app a).map φ ≫ α.naturality f y :

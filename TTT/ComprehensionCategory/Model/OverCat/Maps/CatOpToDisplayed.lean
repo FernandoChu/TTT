@@ -34,13 +34,13 @@ open scoped Displayed
 /-- The vertical functor from the contravariant category model to the displayed category model:
 unstraighten, forget the cleavage, and straighten. -/
 def catOpToDispFunctor :
-    VertFunctor ICatOpLax.{u, u, u, u} Straightening.IProf.{u, u, u} :=
+    VertFunctor ICatOpLax.{u, u, u, u} IProf.{u, u, u} :=
   unstraighten ⋙ᵥ SplitFibLax.forget ⋙ᵥ Straightening.straighten
 
 /-- A type `C` of the contravariant category model as a type of the displayed model: the
 straightening of its unstraightening `∫⁻ C`. -/
 def catOpToDisp {Γ : Cat.{u, u}} (C : ICatOpLax.{u, u}.Ty Γ) :
-    Straightening.IProf.{u, u, u}.Ty Γ :=
+    IProf.{u, u, u}.Ty Γ :=
   Straightening.straightenObj (∫⁻ C)
 
 /-- `catOpToDisp` is the action of `catOpToDispFunctor` on objects. -/
@@ -52,7 +52,7 @@ theorem catOpToDispFunctor_obj {Γ : Cat.{u, u}} (C : ICatOpLax.{u, u}.Ty Γ) :
 `catToDispPre`. -/
 def catOpToDispPre :
     PreStrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
-      Straightening.IProf.{u, u, u} where
+      IProf.{u, u, u} where
   toDispFunctor := catOpToDispFunctor
   isCartesianMap H :=
     DisplayedModel.comprFullyFaithful.isCartesianOfMap (isCartesianComprMap ICatOpLax H)
@@ -69,11 +69,11 @@ are compared on their components (`ReprHom.hext`), which are identities on both 
 compares them as wholes, with their domains, and times out. -/
 def catOpToDispComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
-      Straightening.IProf.{u, u, u} where
+      IProf.{u, u, u} where
   toPre := catOpToDispPre
   obj_pull := catOpToDispPre_obj_pull
   map_clift σ A :=
-    Straightening.ReprHom.hext (catOpToDispPre_obj_pull σ A) rfl (fun _ _ h => h)
+    ReprHom.hext (catOpToDispPre_obj_pull σ A) rfl (fun _ _ h => h)
       (fun _ _ _ _ h => h)
 
 /-- **Lift-Intro and Lift-Elim**: the terms of `C` are those of `catOpToDisp C`. -/
@@ -95,7 +95,7 @@ theorem catOpToDispComprehensionMap_preservesUnit :
 
 section Sigma
 
-open CatOpModel
+open OverCat.CatOpModel
 
 -- Functors rather than types of the contravariant model, on which no instance applies.
 variable {Γ : Cat.{u, u}} (A : Op' Γ ⥤ Cat.{u, u}) (B : Op' (Γ ⋉⁻ A) ⥤ Cat.{u, u})

@@ -29,10 +29,10 @@ transformation is sent to one with the same components (`ReprHom.hext`). Consequ
 * `IProf` and `DisplayedCat` are split fibrations over `Cat`, by restriction along `u`
   (`Displayed/Fibration/DisplayedCat` for `DisplayedCat`), and both functors are cartesian
   functors, preserving the chosen lifts strictly (`unstraightenCartesian`, `straightenCartesian`).
-  `straightenObj (DisplayedCat.pull u E)` is `pullback u (straightenObj E)` by `rfl`, and
-  `unstraightenObj (pullback u G)` is `DisplayedCat.pull u (unstraightenObj G)` on each component
-  by `rfl` (`unstraightenObj_pullback`), but the kernel does not accept `rfl` for the whole
-  displayed categories, as explained there;
+  `straightenObj (DisplayedCat.pull u E)` is `IProf.pullback u (straightenObj E)` by `rfl`, and
+  `unstraightenObj (IProf.pullback u G)` is `DisplayedCat.pull u (unstraightenObj G)` on each
+  component by `rfl` (`unstraightenObj_pullback`), but the kernel does not accept `rfl` for the
+  whole displayed categories, as explained there;
 * both functors preserve all cartesian morphisms (`isCartesianUnstraightenMap`,
   `isCartesianStraightenMap`).
 -/
@@ -220,9 +220,9 @@ theorem straighteningEquivTotal_inverse_comp_functor :
 /-- **Unstraightening sends pullbacks to reindexings.** The two displayed categories agree on each
 component by `rfl`, but not as a whole in the kernel. The rules for the laws of displayed categories
 reduce the laws of `DisplayedCat.pull u (unstraightenObj G)` to `rfl`, while those of
-`unstraightenObj (pullback u G)` are the laws of `G`, which hold only propositionally. -/
+`unstraightenObj (IProf.pullback u G)` are the laws of `G`, which hold only propositionally. -/
 theorem unstraightenObj_pullback {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) :
-    unstraightenObj (pullback u G) = DisplayedCat.pull u (unstraightenObj G) :=
+    unstraightenObj (IProf.pullback u G) = DisplayedCat.pull u (unstraightenObj G) :=
   Displayed.ext_heq rfl HEq.rfl HEq.rfl HEq.rfl
 
 /-- **`unstraighten` is a cartesian functor**: it sends the chosen pullbacks and lifts of

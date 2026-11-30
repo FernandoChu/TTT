@@ -59,7 +59,7 @@ universe u
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening CatModel
+open CategoryTheory Displayed Displayed.Opfibration.Straightening OverCat.CatModel
 
 open scoped Displayed
 
@@ -74,7 +74,7 @@ def twistDisp {B : ICatLax.{u, u}.Ty Γ} (C : ICatLax.{u, u}.Ty (Γ ▹ Bᵒᵖ)
 /-- **The twist of a type `C` in context `Γ ▹ Bᵒᵖ`** (Twist): the type of the displayed model of
 `twistDisp C`, in context `Γ ▹ B`. -/
 def twist {B : ICatLax.{u, u}.Ty Γ} (C : ICatLax.{u, u}.Ty (Γ ▹ Bᵒᵖ)) :
-    Straightening.IProf.{u, u, u}.Ty (Γ ▹ B) :=
+    IProf.{u, u, u}.Ty (Γ ▹ B) :=
   Straightening.straightenObj (twistDisp C)
 
 /-- The context extension of the displayed model by the twist of `C` is the total category of

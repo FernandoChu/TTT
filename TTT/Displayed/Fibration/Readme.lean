@@ -17,7 +17,9 @@ factors through the comma objects `B/f` (`TwoCategory/Factorization/SplitFib`), 
 in the namespace `Displayed.Fibration`.
 
 * `Basic`: cartesian morphisms (`IsCartesian`), displayed functors preserving them
-  (`DispFunctor.PreservesCartesian`), and cloven fibrations (`Fib`), with chosen
+  (`DispFunctor.PreservesCartesian`), fibred equivalences (`FibredEquivalence`), equivalences over
+  the base whose functor and inverse preserve them, as every equivalence over the base does
+  (`VertEquivalence.fibred`), and cloven fibrations (`Fib`), with chosen
   `pull f y` and `clift f y : pull f y ⟶[f] y`, the cartesian factorization, the transport
   `pullMap` and its functors, and split versions (`PreSplitFib`, `SplitFib`). Cleavages transfer
   along equivalences over the base.
@@ -53,6 +55,11 @@ open scoped Displayed
 /-- A vertical equivalence preserves cartesian morphisms. -/
 recall Displayed.VertEquivalence.isCartesianMap {A : Type u₁} [Category.{v₁} A]
     {D E : Displayed A} (e : VertEquivalence D E) : e.functor.PreservesCartesian
+
+/-- **Every equivalence over the base is a fibred equivalence.** -/
+recall Displayed.VertEquivalence.fibred {A : Type u₁} [Category.{v₁} A]
+    {D : Displayed.{v₂, u₂} A} {E : Displayed.{v₃, u₃} A} (e : VertEquivalence D E) :
+    FibredEquivalence D E
 
 /-- A cleavage transfers along a vertical equivalence. -/
 recall Displayed.VertEquivalence.fib {A : Type u₁} [Category.{v₁} A] {D E : Displayed A}

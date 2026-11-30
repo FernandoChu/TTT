@@ -25,7 +25,7 @@ This is the dual of `OverCat/Cat/Basic.lean`.
 
 universe u
 
-namespace ComprehensionCategory.CatOpModel
+namespace ComprehensionCategory.OverCat.CatOpModel
 
 open CategoryTheory Displayed Fibration.Straightening
 
@@ -56,4 +56,7 @@ instance splitComprehension : SplitComprehension ICatOpLax.{u, u, u, u} where
 instance fullComprehension : FullComprehension ICatOpLax.{u, u, u, u} where
   comprFullyFaithful := comprFullyFaithful
 
-end ComprehensionCategory.CatOpModel
+/-- **The contravariant category model is a full split comprehension category** over `Cat`. -/
+instance fullSplitComprehension : FullSplitComprehension ICatOpLax.{u, u, u, u} where
+
+end ComprehensionCategory.OverCat.CatOpModel

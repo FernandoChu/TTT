@@ -26,7 +26,7 @@ fibre is never compared to the discrete category on its objects.
 
 universe u
 
-namespace ComprehensionCategory.DiscreteModel
+namespace ComprehensionCategory.OverCat.DiscreteModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete.Straightening
 
@@ -63,4 +63,4 @@ instance hasSigma : HasSigma IDisc.{u, u, u, u} where
   pair_proj A B := HasSigma.pair_proj (D := ICatLax.{u, u, u, u}) A.toFunctor B.toFunctor
   pair_q σ A B := HasSigma.pair_q (D := ICatLax.{u, u, u, u}) σ A.toFunctor B.toFunctor
 
-end ComprehensionCategory.DiscreteModel
+end ComprehensionCategory.OverCat.DiscreteModel

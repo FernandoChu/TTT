@@ -24,7 +24,7 @@ points of `Γ`.
 
 universe u
 
-namespace ComprehensionCategory.CatOpModel
+namespace ComprehensionCategory.OverCat.CatOpModel
 
 open CategoryTheory Opposite Displayed Displayed.Fibration.Straightening
 
@@ -153,4 +153,4 @@ def Tm.sectionEquiv {A : ICatOpLax.{u, u}.Ty Γ} : Tm(Γ, A) ≃ (∫⁻ A).Sect
   right_inv S := Section.ofFunctor_total S
 
 
-end ComprehensionCategory.CatOpModel
+end ComprehensionCategory.OverCat.CatOpModel

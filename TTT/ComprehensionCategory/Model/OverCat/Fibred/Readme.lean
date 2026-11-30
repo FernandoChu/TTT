@@ -24,16 +24,16 @@ open CategoryTheory Displayed ComprehensionCategory
 /-! ## Main results -/
 
 /-- **The four models of fibrations** are full split comprehension categories over `Cat`. -/
-recall ComprehensionCategory.FibredModel.displayedCatFullComprehension :
+recall ComprehensionCategory.OverCat.FibredModel.displayedCatFullComprehension :
     FullComprehension DisplayedCat.{u, u, u, u}
 
-recall ComprehensionCategory.FibredModel.splitOpfibFullComprehension :
+recall ComprehensionCategory.OverCat.FibredModel.splitOpfibFullComprehension :
     FullComprehension SplitOpfibLax.{u, u, u, u}
 
-recall ComprehensionCategory.FibredModel.splitFibFullComprehension :
+recall ComprehensionCategory.OverCat.FibredModel.splitFibFullComprehension :
     FullComprehension SplitFibLax.{u, u, u, u}
 
-recall ComprehensionCategory.FibredModel.discOpfibFullComprehension :
+recall ComprehensionCategory.OverCat.FibredModel.discOpfibFullComprehension :
     FullComprehension DiscOpfibCat.{u, u, u, u}
 
 example : SplitComprehension SplitOpfibLax.{u, u, u, u} := inferInstance

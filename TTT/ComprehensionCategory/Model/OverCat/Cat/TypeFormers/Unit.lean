@@ -19,7 +19,7 @@ its own opposite, by `propext` (`opFunctor'_obj_discrete'`).
 
 universe u
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
@@ -44,4 +44,4 @@ instance hasUnit : HasUnit ICatLax.{u, u, u, u} where
   star Γ := CatModel.star Γ
   proj_star _ := rfl
 
-end ComprehensionCategory.CatModel
+end ComprehensionCategory.OverCat.CatModel

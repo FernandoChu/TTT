@@ -27,7 +27,8 @@ open CategoryTheory Displayed DoubleDisplayed D2SFib
 
 open scoped Displayed DoubleDisplayed Displayed.Opfibration.Straightening
 
-open Displayed.Opfibration.Straightening (ICatStr StrictTrans counitStrHom counitStrInv)
+open Displayed (ICatStr StrictTrans)
+open Displayed.Opfibration.Straightening (counitStrHom counitStrInv)
 
 variable {A : Type u₁} [Category.{v₁} A] (F : A ⥤ Cat.{v₂, u₂})
 

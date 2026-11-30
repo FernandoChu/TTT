@@ -70,7 +70,7 @@ theorem homAt_vars_obj (X : (Γ ▹ Aᵒᵖ ▹ A⦃𝐩 Aᵒᵖ⦄ : Cat.{u, u}
 /-- **The paper's Hom-type `Hom_A(a, b)`** in context `Γ ▹ a : Aᵒᵖ ▹ b : A`, the Hom-type of the
 two variables, is the Hom-type `Hom[Aᵒᵖ]` of the library for `Aᵒᵖ`. -/
 theorem homAt_vars : homAt (varOp A) (varCo A) = Hom[Aᵒᵖ] :=
-  Discrete.Straightening.IDiscOb.ext
+  IDiscOb.ext
     (Functor.hext (fun X => homAt_vars_obj A X) fun _ _ _ => by kernel_rfl')
 
 /-- The context `Γ ▹ a : Aᵒᵖ ▹ b : A ▹ f : Hom_A(a, b)`. -/

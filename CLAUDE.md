@@ -80,6 +80,17 @@ The categories displayed over `Cat` of indexed categories and of (op)fibrations 
   suffix, as in `straighteningEquivLax : VertEquivalence ICatLax SplitOpfibLax`. On `ICat` these
   are the lax, pseudonatural and strict transformations. On `ICatOp`, `Lax` follows `SplitFibLax`:
   its transformations are the oplax ones of `[Aᵒᵖ, Cat]` (Mathlib's `Oplax.OplaxTrans`).
+- The structures of morphisms are named after what they are, not after the suffix: `LaxTrans`
+  (`ICatLax`), `StrictTrans` (`ICatStr`), `OplaxTrans` (`ICatOpLax`) and `ReprHom` (`IProf`).
+
+These categories, with their objects and morphisms, are in the namespace `Displayed`, both sides
+alike (`Displayed.ICatLax`, `Displayed.SplitOpfibLax`, `Displayed.OplaxTrans`, …), and those
+doubly displayed over them in `DoubleDisplayed` (`DProf`, `D2SFibStr`). Only the straightenings
+are in the namespaces of their folders, `Displayed.Opfibration.Straightening`,
+`Displayed.Fibration.Straightening`, `Displayed.Discrete.Straightening` and
+`Displayed.Straightening` (for `IProf`), where `straighten`, `unstraighten` and
+`straighteningEquiv(Lax)` repeat. Give reindexings their own names when `X.pull` would shadow the
+generic `Displayed.pull X` that dot notation finds (`IProf.pullback`, `ICatOpLax.reindex`).
 
 A morphism suffix appears exactly when there is a choice of morphisms. `DisplayedCat`, `IProf`,
 `DiscOpfibCat` and `IDisc` have one class of morphisms and no suffix: their objects have no chosen

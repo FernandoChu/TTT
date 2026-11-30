@@ -69,10 +69,11 @@ class PreSplitD2SFib (C : DoubleDisplayed.{v₃, u₃} B) extends D2SFib C where
 attribute [rewrite_rule] PreSplitD2SFib.pull_id PreSplitD2SFib.pull_comp PreSplitD2SFib.push_id
   PreSplitD2SFib.push_comp PreSplitD2SFib.push_pull
 
-/-- A dependent 2-sided split fibration: a pre-split D2SFib whose chosen lifts are strictly
-functorial and interchange. As for `SplitOpfib`, the pre-split structure is an instance field rather
-than a parent, so that its rules apply to the axioms on lifts. Its axioms default to
-`by intros; rfl`, as they hold definitionally in most instances. -/
+/-- **D2SFib**: a split dependent 2-sided fibration from `A` to `B`, here doubly displayed over the
+split opfibration `B`: a pre-split D2SFib whose chosen lifts are strictly functorial and
+interchange. As for `SplitOpfib`, the pre-split structure is an instance field rather than a parent,
+so that its rules apply to the axioms on lifts. Its axioms default to `by intros; rfl`, as they hold
+definitionally in most instances. -/
 class SplitD2SFib (C : DoubleDisplayed.{v₃, u₃} B) where
   /-- The underlying pre-split D2SFib. -/
   [toPreSplitD2SFib : PreSplitD2SFib C]
@@ -245,7 +246,8 @@ section Interchange
 
 variable {a a' : A}
 
-/-- The push/pull interchange on morphisms. -/
+/-- **`α_! β^* f = (B(α)β)^* α_! f`**, for a D2SFib: the pushforward and the pullback interchange on
+morphisms. -/
 theorem pushMap_pullMap (α : a ⟶ a') {b b' : B.Ob a} (β : b ⟶[𝟙 a] b') {c c' : C.Fiber b'}
     (f : c ⟶ c') : pushMap α (pullMap β f) = pullMap (B.pushMap α β) (pushMap α f) := by
   refine pull_hom_ext (β := B.pushMap α β) (c := push α c') ?_

@@ -27,7 +27,7 @@ comprehension categories, while `cod Cat`, with the pullbacks as chosen lifts, i
 
 universe u
 
-namespace ComprehensionCategory.FibredModel
+namespace ComprehensionCategory.OverCat.FibredModel
 
 open CategoryTheory Displayed
 
@@ -104,4 +104,4 @@ instance discOpfibFullComprehension : FullComprehension DiscOpfibCat.{u, u, u, u
   comprFullyFaithful := DiscOpfibCat.forgetFullyFaithful.comp
     (SplitOpfibLax.forgetFullyFaithful.comp DisplayedCat.totalFullyFaithful)
 
-end ComprehensionCategory.FibredModel
+end ComprehensionCategory.OverCat.FibredModel

@@ -44,17 +44,21 @@ this is also the action of the component functors on morphisms) and the composit
 
 `IProf` is a category displayed over `Cat`, with laws holding by `rfl` (`map_id` and
 `map_mul` are rewrite rules). Mathlib's `Functor.map_id` and `Functor.map_comp` are rules too, so
-the pullback `pullback u G` of `G` along `u` satisfies
-`pullback (v ⋙ u) G = pullback v (pullback u G)` by `rfl`. The morphism `pullback u G ⟶[u] G` given
-by identities is cartesian, and these lifts make `IProf` a split fibration (a `SplitFib`
-instance).
+the pullback `IProf.pullback u G` of `G` along `u` satisfies
+`IProf.pullback (v ⋙ u) G = IProf.pullback v (IProf.pullback u G)` by `rfl`. The morphism
+`IProf.pullback u G ⟶[u] G` given by identities is cartesian, and these lifts make `IProf` a split
+fibration (a `SplitFib` instance).
+
+`IProf`, its objects `LaxNormal A` and its morphisms `ReprHom` are in the namespace `Displayed`,
+with the other categories displayed over `Cat`; the elements of lax normal functors (`prof`, `Elem`,
+`mul` and their laws) are in `Displayed.Straightening`.
 -/
 
 universe u v₁ u₁
 
-namespace Displayed.Straightening
+namespace Displayed
 
-open CategoryTheory Bicategory Opposite Displayed
+open CategoryTheory Bicategory Opposite
 
 open scoped Displayed
 
@@ -63,6 +67,8 @@ open scoped Displayed
 /-- Lax normal functors from `Aᵒᵖ` to the bicategory of categories and profunctors. -/
 abbrev LaxNormal (A : Cat.{v₁, u₁}) : Type (max (u + 1) u₁ v₁) :=
   StrictlyUnitaryLaxFunctor (LocallyDiscrete Aᵒᵖ) ProfCat.{u, u}
+
+namespace Straightening
 
 section LaxNormal
 
@@ -167,6 +173,10 @@ private theorem profunctor_ext {X Y : Type u} [Category.{u} X] [Category.{u} Y]
       typeHom_hext (hobj x _) (hobj x _) fun s s' => hlmap x k.unop s s'
   exact Functor.hext h fun x x' k => natTrans_hext (h x) (h x') fun y =>
     typeHom_hext (hobj x y.unop) (hobj x' y.unop) fun s s' => hrmap k y.unop s s'
+
+end Straightening
+
+open Straightening
 
 /-- **Lax normal functors are determined by their elements**: the categories `F.obj a`, the
 elements of the profunctors `prof F f` with their actions, and the composition constraints on
@@ -274,13 +284,13 @@ def IProf : Displayed Cat.{v₁, u₁} where
 
 /-! ## Pullbacks and the fibration property -/
 
-/-- The pullback of a lax normal functor along `u : A ⟶ B`. -/
-def pullback {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) : LaxNormal A where
+/-- The pullback `IProf.pullback u G` of a lax normal functor along `u : A ⟶ B`. -/
+def IProf.pullback {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) : LaxNormal A where
   obj a := G.obj ⟨op (u.toFunctor.obj a.as.unop)⟩
   map f := G.map (u.toFunctor.map f.as.unop).op.toLoc
   -- The 2-cell is built with the constructor of the hom-types of `LocallyDiscrete Bᵒᵖ`, rather
-  -- than as an `eqToHom`, so that by eta it agrees with any 2-cell: `pullback (𝟙 A) G` is then `G`
-  -- on the nose.
+  -- than as an `eqToHom`, so that by eta it agrees with any 2-cell: `IProf.pullback (𝟙 A) G` is
+  -- then `G` on the nose.
   map₂ η := G.map₂ ⟨by obtain rfl := LocallyDiscrete.eq_of_hom η; rfl⟩
   map₂_id _ := rfl
   map₂_comp η θ := G.map₂_comp _ _
@@ -301,15 +311,15 @@ def pullback {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) : LaxNorma
   map_id _ := rfl
   mapId_eq_eqToHom _ := rfl
 
-/-- The cartesian lift of `G` along `u`: identities `pullback u G ⟶[u] G`. -/
-def pullbackLift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) :
-    IProf.Hom u (pullback u G) G where
+/-- The cartesian lift of `G` along `u`: identities `IProf.pullback u G ⟶[u] G`. -/
+def IProf.pullbackLift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) :
+    IProf.Hom u (IProf.pullback u G) G where
   obj x := x
   map s := s
 
 /-- The chosen lift is cartesian: a transformation over `v ≫ u` is its own factorization. -/
-def isCartesianPullbackLift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) :
-    IsCartesian (D := IProf) (pullbackLift u G) where
+def IProf.isCartesianPullbackLift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNormal B) :
+    IsCartesian (D := IProf) (IProf.pullbackLift u G) where
   lift _ _ χ := ⟨χ.obj, χ.map, χ.map_id, χ.map_mul⟩
   lift_fac _ _ _ := rfl
   lift_uniq _ hψ := by
@@ -318,11 +328,11 @@ def isCartesianPullbackLift {A B : Cat.{v₁, u₁}} (u : A ⟶ B) (G : LaxNorma
 
 /-- **`IProf` is a split fibration over `Cat`**, cloven by the pullbacks. Pullback along the
 identity and along composites holds on the nose. -/
-instance preSplitFibIProf : PreSplitFib IProf.{u, v₁, u₁} where
-  pull u G := pullback u G
-  clift u G := pullbackLift u G
-  isCartesianClift u G := isCartesianPullbackLift u G
+instance IProf.preSplitFib : PreSplitFib IProf.{u, v₁, u₁} where
+  pull u G := IProf.pullback u G
+  clift u G := IProf.pullbackLift u G
+  isCartesianClift u G := IProf.isCartesianPullbackLift u G
 
-instance splitFibIProf : SplitFib IProf.{u, v₁, u₁} := {}
+instance IProf.splitFib : SplitFib IProf.{u, v₁, u₁} := {}
 
-end Displayed.Straightening
+end Displayed

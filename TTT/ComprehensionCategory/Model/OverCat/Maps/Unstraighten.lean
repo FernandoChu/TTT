@@ -18,9 +18,9 @@ unstraightening, an equivalence over `Cat` (straightening–unstraightening):
 * the displayed category model `IProf` and the displayed categories `DisplayedCat`.
 
 **The equivalences are fibred**: each unstraightening sends the chosen lifts to the chosen lifts, on
-the nose (`unstraightenCatCartesian`, …), since the unstraightening of the reindexing `u ⋙ G` is
-the reindexing of the unstraightening of `G`, and both lifts are identities; their laws hold by
-`rfl`. Being equivalences, they preserve all cartesian morphisms (`VertEquivalence.isCartesianMap`).
+the nose (`unstraightenCartesian`, in the straightening folders). Being equivalences, they
+preserve all cartesian morphisms (`VertEquivalence.isCartesianMap`), and are fibred equivalences
+(`VertEquivalence.fibred`).
 
 **Each category model is the model of fibrations, along the unstraightening**: the unstraightening
 is a strict map of comprehension categories over the identity of `Cat`
@@ -36,32 +36,12 @@ namespace ComprehensionCategory.OverCat
 
 open CategoryTheory Displayed
 
-/-! ## The unstraightenings preserve the chosen lifts -/
-
-/-- **The unstraightening of indexed categories preserves the chosen lifts.** -/
-def unstraightenCatCartesian :
-    CartesianFunctor (𝟭 Cat.{u, u}) Opfibration.Straightening.ICatLax.{u, u, u, u}
-      SplitOpfibLax.{u, u, u, u} where
-  toPre := { toDispFunctor := Opfibration.Straightening.unstraighten }
-
-/-- **The unstraightening of contravariant indexed categories preserves the chosen lifts.** -/
-def unstraightenCatOpCartesian :
-    CartesianFunctor (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
-      SplitFibLax.{u, u, u, u} where
-  toPre := { toDispFunctor := Fibration.Straightening.unstraighten }
-
-/-- **The unstraightening of indexed discrete categories preserves the chosen lifts.** -/
-def unstraightenDiscCartesian :
-    CartesianFunctor (𝟭 Cat.{u, u}) Discrete.Straightening.IDisc.{u, u, u, u}
-      DiscOpfibCat.{u, u, u, u} where
-  toPre := { toDispFunctor := Discrete.Straightening.unstraighten }
-
 /-! ## The unstraightenings are strict maps of comprehension categories -/
 
 /-- **The category model is the split opfibration model**, along the unstraightening, a strict map
 of comprehension categories. -/
 def unstraightenCatComprehensionMap :
-    StrictComprehensionMap (𝟭 Cat.{u, u}) Opfibration.Straightening.ICatLax.{u, u, u, u}
+    StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u}
       SplitOpfibLax.{u, u, u, u} where
   toPre.toDispFunctor := Opfibration.Straightening.unstraighten
   toPre.isCartesianMap := Opfibration.Straightening.straighteningEquivLax.isCartesianMap
@@ -70,7 +50,7 @@ def unstraightenCatComprehensionMap :
 /-- **The contravariant category model is the split fibration model**, along the unstraightening,
 a strict map of comprehension categories. -/
 def unstraightenCatOpComprehensionMap :
-    StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
+    StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
       SplitFibLax.{u, u, u, u} where
   toPre.toDispFunctor := Fibration.Straightening.unstraighten
   toPre.isCartesianMap := Fibration.Straightening.straighteningEquivLax.isCartesianMap
@@ -79,7 +59,7 @@ def unstraightenCatOpComprehensionMap :
 /-- **The discrete model is the discrete opfibration model**, along the unstraightening, a strict
 map of comprehension categories. -/
 def unstraightenDiscComprehensionMap :
-    StrictComprehensionMap (𝟭 Cat.{u, u}) Discrete.Straightening.IDisc.{u, u, u, u}
+    StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u}
       DiscOpfibCat.{u, u, u, u} where
   toPre.toDispFunctor := Discrete.Straightening.unstraighten
   toPre.isCartesianMap := Discrete.Straightening.straighteningEquiv.isCartesianMap
@@ -88,7 +68,7 @@ def unstraightenDiscComprehensionMap :
 /-- **The displayed category model is the model of displayed categories**, along the
 unstraightening, a strict map of comprehension categories. -/
 def unstraightenDisplayedComprehensionMap :
-    StrictComprehensionMap (𝟭 Cat.{u, u}) Straightening.IProf.{u, u, u}
+    StrictComprehensionMap (𝟭 Cat.{u, u}) IProf.{u, u, u}
       DisplayedCat.{u, u, u, u} where
   toPre.toDispFunctor := Straightening.unstraighten
   toPre.isCartesianMap := Straightening.isCartesianUnstraightenMap

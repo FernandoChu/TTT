@@ -28,11 +28,11 @@ of `ICatStr`, as rules.
 
 universe v u v₁ u₁ v₂ u₂ v₃ u₃
 
-namespace Displayed.Opfibration.Straightening
+namespace Displayed
 
-open CategoryTheory Displayed
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
-open scoped Displayed
+open scoped Displayed Displayed.Opfibration.Straightening
 
 section StrictTrans
 
@@ -182,4 +182,4 @@ theorem unstraighten_comp {u : A ⟶ A'} {u' : A' ⟶ A''} (τ : StrictTrans F (
 
 end ICatStr
 
-end Displayed.Opfibration.Straightening
+end Displayed

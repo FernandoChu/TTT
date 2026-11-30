@@ -28,7 +28,7 @@ types of level `v` into the category model, a strict map of comprehension catego
 
 universe v
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
@@ -88,4 +88,4 @@ instance hasUniverse : HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} SmallICa
   code_El t := code_El t
   El_pull σ t := El_pull σ t
 
-end ComprehensionCategory.CatModel
+end ComprehensionCategory.OverCat.CatModel

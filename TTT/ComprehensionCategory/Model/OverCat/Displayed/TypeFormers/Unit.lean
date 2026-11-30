@@ -21,7 +21,7 @@ they would be different types.
 
 universe u
 
-namespace ComprehensionCategory.DisplayedModel
+namespace ComprehensionCategory.OverCat.DisplayedModel
 
 open CategoryTheory Displayed Displayed.Straightening
 
@@ -54,4 +54,4 @@ instance hasUnit : HasUnit IProf.{u, u, u} where
   star Γ := DisplayedModel.star Γ
   proj_star _ := rfl
 
-end ComprehensionCategory.DisplayedModel
+end ComprehensionCategory.OverCat.DisplayedModel

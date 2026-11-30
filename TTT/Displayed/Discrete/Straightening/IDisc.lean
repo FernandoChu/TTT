@@ -32,9 +32,9 @@ how the discrete model gets its Σ-types (`ComprehensionCategory/Model/OverCat/D
 
 universe v₂ u₂ v₁ u₁
 
-namespace Displayed.Discrete.Straightening
+namespace Displayed
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening
+open CategoryTheory Displayed
 
 open scoped Displayed
 
@@ -174,4 +174,4 @@ theorem pullMap_homOfNatTrans {B : Cat.{v₁, u₁}} (u : B ⟶ A) (e : X.toFunc
 
 end IDisc
 
-end Displayed.Discrete.Straightening
+end Displayed

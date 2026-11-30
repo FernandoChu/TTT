@@ -28,7 +28,7 @@ a full split comprehension category. Every functor into `Γ` is, up to isomorphi
 
 universe u
 
-namespace ComprehensionCategory.DisplayedModel
+namespace ComprehensionCategory.OverCat.DisplayedModel
 
 open CategoryTheory Displayed Displayed.Straightening
 
@@ -58,4 +58,7 @@ instance splitComprehension : SplitComprehension IProf.{u, u, u} where
 instance fullComprehension : FullComprehension IProf.{u, u, u} where
   comprFullyFaithful := comprFullyFaithful
 
-end ComprehensionCategory.DisplayedModel
+/-- **The displayed category model is a full split comprehension category** over `Cat`. -/
+instance fullSplitComprehension : FullSplitComprehension IProf.{u, u, u} where
+
+end ComprehensionCategory.OverCat.DisplayedModel

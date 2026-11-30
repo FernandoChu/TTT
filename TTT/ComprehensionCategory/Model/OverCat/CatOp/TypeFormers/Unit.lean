@@ -15,7 +15,7 @@ This is the dual of `OverCat/Cat/TypeFormers/Unit.lean`.
 
 universe u
 
-namespace ComprehensionCategory.CatOpModel
+namespace ComprehensionCategory.OverCat.CatOpModel
 
 open CategoryTheory Displayed Displayed.Fibration.Straightening
 
@@ -40,4 +40,4 @@ instance hasUnit : HasUnit ICatOpLax.{u, u, u, u} where
   star Γ := CatOpModel.star Γ
   proj_star _ := rfl
 
-end ComprehensionCategory.CatOpModel
+end ComprehensionCategory.OverCat.CatOpModel

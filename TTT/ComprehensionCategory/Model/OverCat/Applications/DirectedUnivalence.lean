@@ -71,7 +71,7 @@ open scoped Displayed
 
 section Disc
 
-variable {Γ : Cat.{u, u}} (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ)
+variable {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ)
   (B : IDisc.{u, u}.Ty Γ)
 
 /-- The codomain of the function type: the discrete type `B`, seen in the category model and
@@ -124,7 +124,7 @@ theorem homU_obj (γ : Γ) :
 
 /-- **`Hom_U(A, B)` is stable under substitution**, by `rfl` in the kernel. -/
 theorem homU_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (homU A B)⦃σ⦄ = homU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
+    (homU A B)⦃σ⦄ = homU (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
   kernel_rfl'
 
 /-- **The function type `A → B`**, for `A` contravariant and `B` discrete of level `v`: the
@@ -134,7 +134,7 @@ abbrev funU : IDisc.{v + 1, v + 1}.Ty Γ :=
 
 /-- **`A → B` is stable under substitution**, by `rfl` in the kernel. -/
 theorem funU_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (funU A B)⦃σ⦄ = funU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
+    (funU A B)⦃σ⦄ = funU (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
   kernel_rfl'
 
 variable {A B}
@@ -238,7 +238,7 @@ def dunivIso : (funU A B).toFunctor ≅ (homU A B).toFunctor :=
 that of `σ ⋙ A` and `σ ⋙ B`, up to the equalities `funU_pull` and `homU_pull` of its functors. -/
 theorem dunivIso_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
     Functor.isoWhiskerLeft σ.toFunctor (dunivIso A B) ≍
-      dunivIso (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
+      dunivIso (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
   kernel_rfl'
 
 variable (A B) in
@@ -250,7 +250,7 @@ def dunivTmEquiv : Tm(Γ, funU A B) ≃ Tm(Γ, homU A B) :=
 /-- **The bijection is natural in `Γ`**, up to the equalities `funU_pull` and `homU_pull`. -/
 theorem dunivTmEquiv_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) (t : Tm(Γ, funU A B)) :
     (dunivTmEquiv A B t)⦃σ⦄.castTy (homU_pull A B σ) =
-      dunivTmEquiv (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
+      dunivTmEquiv (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
         (t⦃σ⦄.castTy (funU_pull A B σ)) := by
   -- Stated in steps: elaborated as one term, the unification of the types times out.
   have h1 := Tm.mapEquiv_pull σ (IDisc.isoOfNatIso (dunivIso A B))

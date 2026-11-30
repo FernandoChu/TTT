@@ -20,7 +20,7 @@ structures.
 
 universe u
 
-namespace ComprehensionCategory.DiscreteModel
+namespace ComprehensionCategory.OverCat.DiscreteModel
 
 open CategoryTheory
 
@@ -39,4 +39,4 @@ theorem opFunctor'_map_discreteMap' {S T : Type u} (k : S → T) :
   catHom_heq_of_obj (opCategory'_discreteCategory' S) (opCategory'_discreteCategory' T) _ _
     fun _ => rfl
 
-end ComprehensionCategory.DiscreteModel
+end ComprehensionCategory.OverCat.DiscreteModel

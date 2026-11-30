@@ -50,38 +50,37 @@ The files give its ingredients:
 
 universe u
 
-open CategoryTheory Displayed ComprehensionCategory Opfibration.Straightening
+open CategoryTheory Displayed ComprehensionCategory OverCat Opfibration.Straightening
 
 open scoped Displayed
 
 /-! ## Main results -/
 
 /-- **The category model** is a full split comprehension category over `Cat`. -/
-recall ComprehensionCategory.CatModel.splitComprehension : SplitComprehension ICatLax.{u, u, u, u}
-
-recall ComprehensionCategory.CatModel.fullComprehension : FullComprehension ICatLax.{u, u, u, u}
+recall ComprehensionCategory.OverCat.CatModel.fullSplitComprehension :
+    FullSplitComprehension ICatLax.{u, u, u, u}
 
 /-- The chosen lifts go to pullbacks: `A ⋉ ICatLax.pull u G` is the pullback of `B ⋉ G` along `u`.
 -/
-recall ComprehensionCategory.CatModel.isCartesianComprClift {A B : Cat.{u, u}}
+recall ComprehensionCategory.OverCat.CatModel.isCartesianComprClift {A B : Cat.{u, u}}
     (u : A ⟶ B) (G : B ⥤ Cat.{u, u}) : IsCartesian (CatModel.compr.map (ICatLax.clift u G))
 
 /-- The comprehension functor is fully faithful: functors `A ⋉ F ⥤ B ⋉ G` over `u` are lax
 transformations `LaxTrans F (u ⋙ G)`. -/
-recall ComprehensionCategory.CatModel.comprFullyFaithful : CatModel.compr.{u}.FullyFaithful
+recall ComprehensionCategory.OverCat.CatModel.comprFullyFaithful : CatModel.compr.{u}.FullyFaithful
 
 /-- **The category model has Σ-types.** -/
-recall ComprehensionCategory.CatModel.hasSigma : HasSigma ICatLax.{u, u, u, u}
+recall ComprehensionCategory.OverCat.CatModel.hasSigma : HasSigma ICatLax.{u, u, u, u}
 
 /-- **The category model has unit types.** -/
-recall ComprehensionCategory.CatModel.hasUnit : HasUnit ICatLax.{u, u, u, u}
+recall ComprehensionCategory.OverCat.CatModel.hasUnit : HasUnit ICatLax.{u, u, u, u}
 
 /-- **The category model has opposite types**, involutive by `rfl`. -/
-recall ComprehensionCategory.CatModel.op_op {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) :
+recall ComprehensionCategory.OverCat.CatModel.op_op {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) :
     CatModel.op (CatModel.op A) = A
 
 /-- The terms of the constant type at `K` are the functors `Γ ⥤ K`. -/
-recall ComprehensionCategory.CatModel.Tm.constEquiv {Γ K : Cat.{u, u}} :
+recall ComprehensionCategory.OverCat.CatModel.Tm.constEquiv {Γ K : Cat.{u, u}} :
     Tm(Γ, CatModel.constTy Γ K) ≃ (Γ ⥤ K)
 
 section Universe
@@ -89,22 +88,23 @@ section Universe
 universe v
 
 /-- **The universe is Coquand-style**: its terms are the functors into `Cat.{v, v}`. -/
-recall ComprehensionCategory.CatModel.El_code {Γ : Cat.{v + 1, v + 1}} (A : Γ ⥤ Cat.{v, v}) :
+recall ComprehensionCategory.OverCat.CatModel.El_code {Γ : Cat.{v + 1, v + 1}}
+    (A : Γ ⥤ Cat.{v, v}) :
     CatModel.El (CatModel.code A) = A
 
-recall ComprehensionCategory.CatModel.code_El {Γ : Cat.{v + 1, v + 1}}
+recall ComprehensionCategory.OverCat.CatModel.code_El {Γ : Cat.{v + 1, v + 1}}
     (t : Tm(Γ, CatModel.U Γ)) : CatModel.code (CatModel.El t) = t
 
 /-- The universe is closed, and `El` commutes with substitution. -/
-recall ComprehensionCategory.CatModel.pull_U {Γ Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
+recall ComprehensionCategory.OverCat.CatModel.pull_U {Γ Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
     (CatModel.U Γ)⦃σ⦄ = CatModel.U Δ
 
-recall ComprehensionCategory.CatModel.El_pull {Γ Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ)
+recall ComprehensionCategory.OverCat.CatModel.El_pull {Γ Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ)
     (t : Tm(Γ, CatModel.U Γ)) :
     CatModel.El (Γ := Δ) t⦃σ⦄ = σ.toFunctor ⋙ CatModel.El t
 
 /-- **The category model has a universe of the types of level `v`**, along their lift. -/
-recall ComprehensionCategory.CatModel.hasUniverse :
+recall ComprehensionCategory.OverCat.CatModel.hasUniverse :
     HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatModel.SmallICat.{v}
 
 /-- The universe and its maps are those of the category model. -/

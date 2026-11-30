@@ -34,19 +34,16 @@ open CategoryTheory Displayed ComprehensionCategory Straightening
 /-! ## Main results -/
 
 /-- **The displayed category model** is a full split comprehension category over `Cat`. -/
-recall ComprehensionCategory.DisplayedModel.splitComprehension :
-    SplitComprehension IProf.{u, u, u}
-
-recall ComprehensionCategory.DisplayedModel.fullComprehension :
-    FullComprehension IProf.{u, u, u}
+recall ComprehensionCategory.OverCat.DisplayedModel.fullSplitComprehension :
+    FullSplitComprehension IProf.{u, u, u}
 
 /-- Its comprehension functor is the composite equivalence `IProf ≃ DisplayedCat ≃ cod Cat`.
 -/
-recall ComprehensionCategory.DisplayedModel.compr :
+recall ComprehensionCategory.OverCat.DisplayedModel.compr :
     VertFunctor IProf.{u, u, u} (cod Cat.{u, u})
 
 /-- **The displayed category model has Σ-types.** -/
-recall ComprehensionCategory.DisplayedModel.hasSigma : HasSigma IProf.{u, u, u}
+recall ComprehensionCategory.OverCat.DisplayedModel.hasSigma : HasSigma IProf.{u, u, u}
 
 /-- **The displayed category model has unit types.** -/
-recall ComprehensionCategory.DisplayedModel.hasUnit : HasUnit IProf.{u, u, u}
+recall ComprehensionCategory.OverCat.DisplayedModel.hasUnit : HasUnit IProf.{u, u, u}

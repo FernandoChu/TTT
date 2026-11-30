@@ -32,7 +32,7 @@ points of `Γ`. Substitution of terms is reindexing of sections (`Tm.toSection_p
 
 universe u
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
@@ -221,4 +221,4 @@ theorem var_pull_sec {A : ICatLax.{u, u}.Ty Γ} (t : Tm(Γ, A)) : (var A)⦃t.se
   obtain ⟨S, rfl⟩ : ∃ S, Tm.ofSection S = t := ⟨_, Tm.sectionEquiv.left_inv t⟩
   exact heq_of_eq (var_pull_ofSection S)
 
-end ComprehensionCategory.CatModel
+end ComprehensionCategory.OverCat.CatModel

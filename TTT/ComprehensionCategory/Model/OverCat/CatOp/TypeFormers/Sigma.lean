@@ -32,7 +32,7 @@ This is the dual of `OverCat/Cat/TypeFormers/Sigma.lean`.
 
 universe u
 
-namespace ComprehensionCategory.CatOpModel
+namespace ComprehensionCategory.OverCat.CatOpModel
 
 open CategoryTheory Opposite Displayed Displayed.Fibration.Straightening
 
@@ -100,4 +100,4 @@ instance hasSigma : HasSigma ICatOpLax.{u, u, u, u} where
   pair_proj _ _ := rfl
   pair_q _ _ _ := Cat.Hom.ext (Functor.hext (fun _ => by kernel_rfl') fun _ _ _ => by kernel_rfl')
 
-end ComprehensionCategory.CatOpModel
+end ComprehensionCategory.OverCat.CatOpModel

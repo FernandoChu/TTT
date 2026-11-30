@@ -20,7 +20,8 @@ universe v
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening CatModel DiscreteModel
+open CategoryTheory Displayed Displayed.Opfibration.Straightening OverCat.CatModel
+  OverCat.DiscreteModel
 
 /-- **The lift of the types of level `v` is a strict map of comprehension categories** into the
 category model. -/
@@ -44,7 +45,7 @@ def liftDiscComprehensionMap :
 categories** into the contravariant category model. -/
 def liftOpComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{v + 1, v + 1}) CatOpModel.SmallICatOp.{v}
-    Fibration.Straightening.ICatOpLax.{v + 1, v + 1, v + 1, v + 1} where
+    ICatOpLax.{v + 1, v + 1, v + 1, v + 1} where
   toPre.toDispFunctor := CatOpModel.SmallICatOp.lift.toDispFunctor
   toPre.isCartesianMap := CatOpModel.SmallICatOp.lift.isCartesianMap
   toPre.compr_obj _ := rfl

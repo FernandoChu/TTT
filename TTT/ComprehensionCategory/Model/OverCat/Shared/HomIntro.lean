@@ -70,7 +70,7 @@ universe u
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete CatModel
+open CategoryTheory Displayed Displayed.Opfibration.Straightening OverCat.CatModel
 
 open scoped Displayed
 
@@ -83,11 +83,11 @@ def twistedHomDisp (A : ICatLax.{u, u}.Ty Γ) :
   DisplayedCat.pull (diag A) (twistDisp (homFunctor A))
 
 /-- **The twisted Hom-type of `A`**, `Γ ▹ a : A ⊢ Homₐ(ā, a)`, a type of the displayed model. -/
-def twistedHom (A : ICatLax.{u, u}.Ty Γ) : Straightening.IProf.{u, u, u}.Ty (Γ ▹ A) :=
+def twistedHom (A : ICatLax.{u, u}.Ty Γ) : IProf.{u, u, u}.Ty (Γ ▹ A) :=
   Straightening.straightenObj (twistedHomDisp A)
 
-/-- **The twisted Hom-type is derivable**: it is the twist of the Hom-type of `A`, substituted along
-the diagonal. -/
+/-- **`Γ ▹ a : A ⊢ Hom_A(ā, a) Ty_d` is derivable**: the twisted Hom-type is the twist of the
+Hom-type of `A`, substituted along the diagonal. -/
 theorem twistedHom_eq (A : ICatLax.{u, u}.Ty Γ) :
     twistedHom A = (twist (homFunctor A))⦃diag A⦄ :=
   (DisplayedModel.straightenObj_pull (diag A) (twistDisp (homFunctor A))).symm

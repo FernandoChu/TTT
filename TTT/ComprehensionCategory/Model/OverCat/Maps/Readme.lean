@@ -24,10 +24,9 @@ formers, one file per pair of models.
   model at level `v + 1`, and of the contravariant types into the contravariant category model,
   are strict maps, along which the terms of the universes of these types decode.
 * `Unstraighten`: the unstraightenings, from the category, contravariant, discrete and displayed
-  category models to the models of fibrations (`OverCat/Fibred`), preserve the chosen lifts on the
-  nose, so that the straightening–unstraightening equivalences are fibred, and are strict maps of
-  comprehension categories: each category model is a model of fibrations along its
-  unstraightening.
+  category models to the models of fibrations (`OverCat/Fibred`), are strict maps of comprehension
+  categories: each category model is a model of fibrations along its unstraightening. They also
+  preserve the chosen lifts on the nose (`unstraightenCartesian`, in the straightening folders).
 -/
 
 universe u
@@ -60,7 +59,7 @@ recall ComprehensionCategory.OverCat.forgetComprehensionMap_obj_op {Γ : Cat.{u,
 comprehension categories.** -/
 recall ComprehensionCategory.OverCat.catToDispComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u}
-      Straightening.IProf.{u, u, u}
+      IProf.{u, u, u}
 
 /-- **Lift-Intro and Lift-Elim**: the terms of `C` are those of `catToDisp C`. -/
 recall ComprehensionCategory.OverCat.tmEquivCatToDisp {Γ : Cat.{u, u}}
@@ -77,8 +76,8 @@ recall ComprehensionCategory.OverCat.catToDispComprehensionMap_preservesSigma :
 /-- **The inclusion of the contravariant category model into the displayed model is a strict map of
 comprehension categories**, preserving unit types and Σ-types strictly. -/
 recall ComprehensionCategory.OverCat.catOpToDispComprehensionMap :
-    StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
-      Straightening.IProf.{u, u, u}
+    StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
+      IProf.{u, u, u}
 
 recall ComprehensionCategory.OverCat.catOpToDispComprehensionMap_preservesUnit :
     catOpToDispComprehensionMap.{u}.PreservesUnit
@@ -86,16 +85,15 @@ recall ComprehensionCategory.OverCat.catOpToDispComprehensionMap_preservesUnit :
 recall ComprehensionCategory.OverCat.catOpToDispComprehensionMap_preservesSigma :
     catOpToDispComprehensionMap.{u}.PreservesSigma
 
-/-- **The unstraightenings preserve the chosen lifts**: the straightening–unstraightening
-equivalences are fibred. -/
-recall ComprehensionCategory.OverCat.unstraightenCatCartesian :
+/-- **The unstraightenings preserve the chosen lifts**: they are cartesian functors. -/
+recall Displayed.Opfibration.Straightening.unstraightenCartesian :
     CartesianFunctor (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} SplitOpfibLax.{u, u, u, u}
 
-recall ComprehensionCategory.OverCat.unstraightenCatOpCartesian :
-    CartesianFunctor (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
+recall Displayed.Fibration.Straightening.unstraightenCartesian :
+    CartesianFunctor (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
       SplitFibLax.{u, u, u, u}
 
-recall ComprehensionCategory.OverCat.unstraightenDiscCartesian :
+recall Displayed.Discrete.Straightening.unstraightenCartesian :
     CartesianFunctor (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} DiscOpfibCat.{u, u, u, u}
 
 /-- **The category models are the models of fibrations along the unstraightenings**, strict maps
@@ -104,14 +102,14 @@ recall ComprehensionCategory.OverCat.unstraightenCatComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} SplitOpfibLax.{u, u, u, u}
 
 recall ComprehensionCategory.OverCat.unstraightenCatOpComprehensionMap :
-    StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
+    StrictComprehensionMap (𝟭 Cat.{u, u}) ICatOpLax.{u, u, u, u}
       SplitFibLax.{u, u, u, u}
 
 recall ComprehensionCategory.OverCat.unstraightenDiscComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} DiscOpfibCat.{u, u, u, u}
 
 recall ComprehensionCategory.OverCat.unstraightenDisplayedComprehensionMap :
-    StrictComprehensionMap (𝟭 Cat.{u, u}) Straightening.IProf.{u, u, u}
+    StrictComprehensionMap (𝟭 Cat.{u, u}) IProf.{u, u, u}
       DisplayedCat.{u, u, u, u}
 
 section Small
@@ -129,6 +127,6 @@ recall ComprehensionCategory.OverCat.liftDiscComprehensionMap :
 
 recall ComprehensionCategory.OverCat.liftOpComprehensionMap :
     StrictComprehensionMap (𝟭 Cat.{v + 1, v + 1}) CatOpModel.SmallICatOp.{v}
-    Fibration.Straightening.ICatOpLax.{v + 1, v + 1, v + 1, v + 1}
+    ICatOpLax.{v + 1, v + 1, v + 1, v + 1}
 
 end Small

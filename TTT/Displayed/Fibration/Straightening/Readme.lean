@@ -8,8 +8,8 @@ The dual of `Opfibration/Straightening/`. In this folder we compare two categori
 `Cat`:
 
 * `ICatOpLax`: which has as objects over a category `A` the functors `Op' A ⥤ Cat`; a morphism over
-  `u : A ⟶ B` is a lax transformation `LaxTrans F (reindex u G)`, where `reindex u G` is
-  `opFunctor'.map u ⋙ G` written out;
+  `u : A ⟶ B` is an oplax transformation `OplaxTrans F (ICatOpLax.reindex u G)`, where `reindex u G`
+  is `opFunctor'.map u ⋙ G` written out;
 * `SplitFibLax` (`Fibration/SplitFibLax.lean`): an object over `A` is a displayed category over
   `A` with a split cleavage, and a morphism over `u` is any displayed functor over `u`, not
   necessarily preserving the chosen lifts.
@@ -33,10 +33,11 @@ The files give its ingredients:
 * `Unstraighten`: the functor `unstraighten`, and the inverse of its action on morphisms. Transport
   in `∫⁻ F` along `f` is `F.mapOp f`, as a rule (`unstraightenPullMap`).
 * `Straighten`: the straightening `straighten`, sending a split fibration `D` to the functor
-  `Op' A ⥤ Cat` of its fibres, and a displayed functor `H` to the lax transformation with components
-  `H` and 2-cells the cartesian factorizations of the images of the chosen lifts.
+  `Op' A ⥤ Cat` of its fibres, and a displayed functor `H` to the oplax transformation with
+  components `H` and 2-cells the cartesian factorizations of the images of the chosen lifts.
 * `Equivalence`: the unit, which is the identity, the counit, and the equivalence
-  `straighteningEquivLax`.
+  `straighteningEquivLax`, whose unstraightening preserves the chosen cartesian lifts
+  (`unstraightenCartesian`).
 * `Pi`: the dependent product `piDisp A E` along `∫⁻ A` of a displayed category `E` over its total
   category, whose objects over `γ` are the sections of `E` over the fibre `A γ`, and whose
   sections are those of `E` (`piSectionEquiv`). It has no dual in `Opfibration/Straightening/`.
@@ -55,14 +56,18 @@ open CategoryTheory Displayed Displayed.Fibration.Straightening
 recall Displayed.Fibration.Straightening.straighteningEquivLax :
     VertEquivalence ICatOpLax.{v, u, v₁, u₁} SplitFibLax.{v, u, v₁, u₁}
 
-recall Displayed.Fibration.Straightening.ICatOpLax.splitFib : SplitFib ICatOpLax.{v, u, v₁, u₁}
+/-- The unstraightening preserves the chosen cartesian lifts. -/
+recall Displayed.Fibration.Straightening.unstraightenCartesian :
+    CartesianFunctor (𝟭 Cat.{v₁, u₁}) ICatOpLax.{v, u, v₁, u₁} SplitFibLax.{v, u, v₁, u₁}
+
+recall Displayed.ICatOpLax.splitFib : SplitFib ICatOpLax.{v, u, v₁, u₁}
 
 /-- The unstraightening `∫⁻ F` of `F : Op' A ⥤ Cat` is a split fibration. -/
 recall Displayed.Fibration.Straightening.unstraightenSplitFib {A : Type u₁}
     [Category.{v₁} A] (F : Op' A ⥤ Cat.{v, u}) : SplitFib (∫⁻ F)
 
 /-- The unstraightening is fully faithful: displayed functors from `∫⁻ F` to `∫⁻ G` over `u` are
-lax transformations `LaxTrans F (reindex u G)`. -/
+oplax transformations `OplaxTrans F (ICatOpLax.reindex u G)`. -/
 recall Displayed.Fibration.Straightening.unstraightenFullyFaithful :
     unstraighten.{v, u, v₁, u₁}.FullyFaithful
 

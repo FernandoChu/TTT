@@ -11,11 +11,11 @@ and its composites `(f ≫ g, φ ≫ F f ψ)`, by `rfl`.
 This is the dual of `OverCat/Cat/Extension.lean`.
 -/
 
-namespace ComprehensionCategory.CatOpModel
+namespace ComprehensionCategory.OverCat.CatOpModel
 
 open CategoryTheory Displayed Displayed.Fibration.Straightening
 
 /-- `A ⋉⁻ F` is the total category of the unstraightening of `F : Op' A ⥤ Cat`. -/
 scoped notation:65 Γ:65 " ⋉⁻ " F:66 => Displayed.Total (A := Γ) (unstraightenObj F)
 
-end ComprehensionCategory.CatOpModel
+end ComprehensionCategory.OverCat.CatOpModel

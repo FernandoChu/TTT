@@ -21,7 +21,7 @@ This is the dual of `OverCat/Cat/Small.lean`.
 
 universe v
 
-namespace ComprehensionCategory.CatOpModel
+namespace ComprehensionCategory.OverCat.CatOpModel
 
 open CategoryTheory Displayed Displayed.Fibration.Straightening
 
@@ -36,7 +36,7 @@ def lift (A : Op' Γ ⥤ Cat.{v, v}) : ICatOpLax.{v + 1, v + 1}.Ty Γ :=
 
 /-- `lift` commutes with substitution. -/
 theorem lift_pull (σ : Δ ⟶ Γ) (A : Op' Γ ⥤ Cat.{v, v}) :
-    lift (Fibration.Straightening.reindex σ.toFunctor A) = (lift A)⦃σ⦄ :=
+    lift (ICatOpLax.reindex σ.toFunctor A) = (lift A)⦃σ⦄ :=
   rfl
 
 /-- **The contravariant types of level `v`** over the contexts of level `v + 1`, displayed over
@@ -52,7 +52,7 @@ namespace SmallICatOp
 
 /-- The chosen lift of `u` at `A`: that of the contravariant category model at `lift A`. -/
 def clift {A B : Cat.{v + 1, v + 1}} (u : A ⟶ B) (X : Op' B ⥤ Cat.{v, v}) :
-    SmallICatOp.Hom u (Fibration.Straightening.reindex u.toFunctor X) X :=
+    SmallICatOp.Hom u (ICatOpLax.reindex u.toFunctor X) X :=
   Fib.clift (D := ICatOpLax) u (lift X)
 
 /-- The chosen lift is cartesian, since it is in the contravariant category model and the
@@ -69,7 +69,7 @@ end SmallICatOp
 /-- **`SmallICatOp` is a split fibration**, reindexing by precomposition, with the chosen lifts of
 the contravariant category model. -/
 instance SmallICatOp.preSplitFib : PreSplitFib SmallICatOp.{v} where
-  pull u X := Fibration.Straightening.reindex u.toFunctor X
+  pull u X := ICatOpLax.reindex u.toFunctor X
   clift u X := SmallICatOp.clift u X
   isCartesianClift u X := SmallICatOp.isCartesianClift u X
 
@@ -102,4 +102,4 @@ instance SmallICatOp.splitComprehension : SplitComprehension SmallICatOp.{v} := 
 instance SmallICatOp.fullComprehension : FullComprehension SmallICatOp.{v} where
   comprFullyFaithful := SmallICatOp.liftFullyFaithful.comp comprFullyFaithful
 
-end ComprehensionCategory.CatOpModel
+end ComprehensionCategory.OverCat.CatOpModel

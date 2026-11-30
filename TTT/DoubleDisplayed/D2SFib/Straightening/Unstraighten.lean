@@ -50,7 +50,7 @@ open CategoryTheory Displayed DoubleDisplayed D2SFib DProf
 
 open scoped Displayed DoubleDisplayed Displayed.Opfibration.Straightening
 
-open Displayed.Opfibration.Straightening (ICatStr StrictTrans)
+open Displayed (ICatStr StrictTrans)
 
 
 
@@ -229,12 +229,11 @@ end Generators
 end Unstraightening
 
 open Unstraightening in
-/-- **The unstraightening of `P`**, the dependent 2-sided Grothendieck construction: the doubly
-displayed category over `∫ F` associated with a dependent profunctor
-`P : (∫ (F ⋙ opFunctor')).Total ⥤ Cat`. Its objects over `b : F a` are those of `P ⟨a, b⟩`, its
-morphisms over `g : (∫ F).Hom α b b'` are those of `P(a', F(α)b)` from `P(α,id)c` to `P(id,β)c'`,
-for `β` the opcartesian factorization of `g`, and the composite of `θ` and `θ'` over `g` and `g'` is
-`P(α',id)θ ≫ P(id, F(α')β)θ'`. -/
+/-- **Unstraightening of dependent profunctors**: for `P : A ⊳ Fᵒᵖ → Cat`, the category `A ⊳ F ▶ P`,
+here doubly displayed over `∫ F`, the dependent 2-sided Grothendieck construction. Its objects over
+`b : F a` are those of `P ⟨a, b⟩`, its morphisms over `g : (∫ F).Hom α b b'` are those of `P(a',
+F(α)b)` from `P(α,id)c` to `P(id,β)c'`, for `β` the opcartesian factorization of `g`, and the
+composite of `θ` and `θ'` over `g` and `g'` is `P(α',id)θ ≫ P(id, F(α')β)θ'`. -/
 def Unstraightening (P : (∫ (F ⋙ opFunctor')).Total ⥤ Cat.{v₃, u₃}) :
     DoubleDisplayed.{v₃, u₃} (∫ F) where
   Ob b := P.obj ((∫ (F ⋙ opFunctor')).tot b)
@@ -258,8 +257,12 @@ instance instD2SFib : D2SFib (Unstraightening P) where
   pushLift _ _ _ := 𝟙 _
   isOpcartesianPushLift _ _ _ := ⟨fun _ _ χ => χ, fun _ _ _ => rfl, fun _ h => h⟩
 
+/-- The unstraightening of a dependent profunctor is a pre-split D2SFib, by `rfl`. -/
 instance instPreSplitD2SFib : PreSplitD2SFib (Unstraightening P) := {}
 
+/-- **The unstraightening of a dependent profunctor is a D2SFib**: the projection `π₂ : A ⊳ B ▶ C →
+A ⊳ B` is a split D2SFib, whose chosen lifts are identities (`instD2SFib`), and whose splitting and
+interchange laws hold by `rfl`. -/
 instance instSplitD2SFib : SplitD2SFib (Unstraightening P) := {}
 
 /-- The unstraightening of a dependent profunctor over an object of `ICatStr` is a split D2SFib.
@@ -408,10 +411,11 @@ def unstraightenStrMap (κ : P ⟶ totalMap τ ⋙ P') :
     { obj := fun c => tobj κ c
       map := fun θ => tmor κ θ }
 
-/-- **The unstraightening of dependent profunctors**, a doubly displayed functor over the
-unstraightening `ICatStr ⟶ SplitOpfibStr` of indexed categories: a dependent profunctor `P` over
-`F` goes to its unstraightening, a split D2SFib over `∫ F`, and a morphism over `τ` to the map of
-D2SFibs over `τ.unstraighten` given by its components. -/
+/-- **Unstraightening of dependent profunctors extends to a functor** `Φ : [A ⊳ Bᵒᵖ, Cat] →
+D2SFib(A, B)`, here a doubly displayed functor over the unstraightening `ICatStr ⟶ SplitOpfibStr` of
+indexed categories: a dependent profunctor `P` over `F` goes to its unstraightening, a split D2SFib
+over `∫ F`, and a morphism over `τ` to the map of D2SFibs over `τ.unstraighten` given by its
+components. -/
 def unstraighten :
     DDFunctor Displayed.Opfibration.Straightening.unstraightenStr DProf.{v₃, u₃, v₂, u₂, v₁, u₁}
       D2SFibStr.{v₃, u₃, v₂, u₂, v₁, u₁} where

@@ -77,7 +77,7 @@ section DirectedUnivalence
 
 /-- The function type into a discrete type is discrete, a type of the discrete model whose functor
 is the Π-type. -/
-example {Γ : Cat.{u, u}} (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ)
+example {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ)
     (B : IDisc.{u, u}.Ty Γ) : (funDisc A B).toFunctor = Π[A] (funCodDisc A B) :=
   rfl
 
@@ -89,16 +89,16 @@ recall ComprehensionCategory.OverCat.dunivIso {Γ : Cat.{v + 1, v + 1}} (A : Op'
 isomorphism. -/
 recall ComprehensionCategory.OverCat.funU_pull {Γ : Cat.{v + 1, v + 1}}
     (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (funU A B)⦃σ⦄ = funU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
+    (funU A B)⦃σ⦄ = funU (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
 
 recall ComprehensionCategory.OverCat.homU_pull {Γ : Cat.{v + 1, v + 1}}
     (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (homU A B)⦃σ⦄ = homU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
+    (homU A B)⦃σ⦄ = homU (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
 
 recall ComprehensionCategory.OverCat.dunivIso_pull {Γ : Cat.{v + 1, v + 1}}
     {A : Op' Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ} {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
     Functor.isoWhiskerLeft σ.toFunctor (dunivIso A B) ≍
-      dunivIso (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
+      dunivIso (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
 
 /-- **Directed univalence for terms**, natural in `Γ`. -/
 recall ComprehensionCategory.OverCat.dunivTmEquiv {Γ : Cat.{v + 1, v + 1}}
@@ -108,7 +108,7 @@ recall ComprehensionCategory.OverCat.dunivTmEquiv_pull {Γ : Cat.{v + 1, v + 1}}
     {A : Op' Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ} {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ)
     (t : Tm(Γ, funU A B)) :
     (dunivTmEquiv A B t)⦃σ⦄.castTy (homU_pull A B σ) =
-      dunivTmEquiv (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
+      dunivTmEquiv (ICatOpLax.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
         (t⦃σ⦄.castTy (funU_pull A B σ))
 
 end DirectedUnivalence

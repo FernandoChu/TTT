@@ -8,7 +8,8 @@ import Mathlib.Tactic.IrreducibleDef
 The exact dual of `Opfibration/Basic.lean`, whose sections this file mirrors. It starts with
 cartesian morphisms (`IsCartesian`, whose factorizations are data), and displayed functors that
 preserve them (`DispFunctor.PreservesCartesian`), such as vertical equivalences
-(`VertEquivalence.isCartesianMap`). Fully faithful vertical functors reflect them
+(`VertEquivalence.isCartesianMap`), which are therefore fibred equivalences
+(`FibredEquivalence`, `VertEquivalence.fibred`). Fully faithful vertical functors reflect them
 (`VertFunctor.FullyFaithful.isCartesianOfMap`).
 
 A `Fib` structure on a displayed category `D` is a cloven fibration: a chosen pullback `pull f y`
@@ -141,6 +142,24 @@ def isCartesianMap : e.functor.PreservesCartesian := fun {_ _ _ _ _ φ} H => {
       (congrArg (ε.inv.app z ≫ᵈ ·) ((e.map_preimage _).symm.trans (congrArg e.functor.map h₂))) :) }
 
 end VertEquivalence
+
+/-- **A fibred equivalence** between displayed categories over `A`: an equivalence over `A` whose
+functor and inverse preserve cartesian morphisms, an equivalence of fibred categories. Every
+equivalence over `A` is one (`VertEquivalence.fibred`). -/
+structure FibredEquivalence (D : Displayed.{v₂, u₂} A) (E : Displayed.{v₃, u₃} A) extends
+    VertEquivalence D E where
+  /-- The functor preserves cartesian morphisms. -/
+  functorCartesian : functor.PreservesCartesian
+  /-- The inverse preserves cartesian morphisms. -/
+  inverseCartesian : inverse.PreservesCartesian
+
+/-- **Every equivalence over the base is fibred**: its functor and its inverse, the functor of the
+inverse equivalence, preserve cartesian morphisms (`VertEquivalence.isCartesianMap`). -/
+def VertEquivalence.fibred {E : Displayed.{v₃, u₃} A} (e : VertEquivalence D E) :
+    FibredEquivalence D E where
+  toVertEquivalence := e
+  functorCartesian := e.isCartesianMap
+  inverseCartesian := e.symm.isCartesianMap
 
 namespace VertFunctor.FullyFaithful
 

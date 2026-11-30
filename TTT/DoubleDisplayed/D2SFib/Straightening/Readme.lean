@@ -82,6 +82,6 @@ recall DoubleDisplayed.D2SFib.Straightening.fiberEquiv {A : Type u₁} [Category
 `ICatStr`. -/
 recall DoubleDisplayed.D2SFib.Straightening.straighteningEquivICat :
     DoubleDisplayed.EquivalenceOver
-      (Displayed.VertEquivalence.refl Displayed.Opfibration.Straightening.ICatStr.{v₂, u₂, v₁, u₁})
+      (Displayed.VertEquivalence.refl Displayed.ICatStr.{v₂, u₂, v₁, u₁})
       DoubleDisplayed.DProf.{v₃, u₃, v₂, u₂, v₁, u₁}
       DoubleDisplayed.D2SFib.Straightening.D2SFibICat.{v₃, u₃, v₂, u₂, v₁, u₁}

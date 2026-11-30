@@ -283,11 +283,11 @@ def appAtValueEquiv : ((appAt (copresheafTm F) (ptTm a₀)).obj star : Type (v +
     (fun G : IDiscOb.{v, v} (ctxA A) => (G.toFunctor.obj ⟨star, upObj a₀⟩ : Type v))
     (appDisc_copresheafTm F))).trans discreteEquiv)
 
-/-- **The paper's Yoneda corollary**: for a small category `A`, a copresheaf `F : A ⥤ Type v` and
-an object `a₀`, the natural transformations `hom(a₀, -) ⟶ F` are the elements of `F a₀`. As in the
-paper, for the copresheaves as terms `λb. Hom_A(a₀, b)` and `F` of `A → U_s` and the term
-`a₀ : A`, by `natPiEquiv` for these terms, and the lemma before the corollary, in the empty
-context. -/
+/-- **Weak Yoneda**: for a category `A`, a copresheaf `F : A → Set` and an object `a₀ ∈ A`, a
+bijection between the natural transformations `hom_A(a₀, -) → F` and the elements of `F a₀`; here
+for a small category `A` and `F : A ⥤ Type v`. As in the paper, for the copresheaves as terms `λb.
+Hom_A(a₀, b)` and `F` of `A → U_s` and the term `a₀ : A`, by `natPiEquiv` for these terms, and the
+lemma before the corollary, in the empty context. -/
 def yonedaCorollary : (coyoneda.obj (op a₀) ⟶ F) ≃ F.obj a₀ :=
   calc (coyoneda.obj (op a₀) ⟶ F)
       -- `≅ Nat(⟦λb. Hom_A(a₀, b)⟧, ⟦F⟧)`

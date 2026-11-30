@@ -139,11 +139,11 @@ def piFunctorSectionEquiv :
 
 section Model
 
-variable {Γ : Cat.{u, u}} (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ)
-  (B : Opfibration.Straightening.ICatLax.{u, u}.Ty (Γ ▹ A))
+variable {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ)
+  (B : ICatLax.{u, u}.Ty (Γ ▹ A))
 
 /-- **The Π-type** of `B` over `A`, a type of the category model. -/
-def piTy : Opfibration.Straightening.ICatLax.{u, u}.Ty Γ :=
+def piTy : ICatLax.{u, u}.Ty Γ :=
   piFunctor A B
 
 /-- The Π-type is stable under substitution, by `rfl` in the kernel. -/
@@ -154,15 +154,15 @@ theorem pull_piTy {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) :
 end Model
 
 /-- The Π-types of the category model over the contravariant one, stable under substitution. -/
-instance prePi : PrePi Fibration.Straightening.ICatOpLax.{u, u, u, u}
-    Opfibration.Straightening.ICatLax.{u, u, u, u} where
+instance prePi : PrePi ICatOpLax.{u, u, u, u}
+    ICatLax.{u, u, u, u} where
   pi A B := piTy A B
   pull_pi σ A B := pull_piTy A B σ
 
 section Model
 
-variable {Γ : Cat.{u, u}} {A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ}
-  {B : Opfibration.Straightening.ICatLax.{u, u}.Ty (Γ ▹ A)}
+variable {Γ : Cat.{u, u}} {A : ICatOpLax.{u, u}.Ty Γ}
+  {B : ICatLax.{u, u}.Ty (Γ ▹ A)}
 
 /-- **Abstraction**: a term of `B` in context `Γ ▹ A` as a term of the Π-type, through the
 sections of `B`, of `piDisp` and of the Π-type. -/
@@ -274,10 +274,12 @@ theorem piLam_pull {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (t : Tm(Γ ▹ A, B)) :
 
 end Model
 
-/-- **The category model has Π-types over the contravariant one**: abstraction and application
-are inverse, through the sections of `B` over the fibres of `A`, and stable under substitution. -/
-instance hasPi : HasPi Fibration.Straightening.ICatOpLax.{u, u, u, u}
-    Opfibration.Straightening.ICatLax.{u, u, u, u} where
+/-- **Π-types**: for a contravariant type `Γ ⊢ A` and a covariant type `Γ ▹⁻ a : A ⊢ B`, the
+covariant category model has a strictly stable Π-type `Π_{a:A} B`, with `λ : Tm(Γ ▹⁻ a : A, B) ≅
+Tm(Γ, Π_{a:A} B) : app`: abstraction and application are inverse, through the sections of `B` over
+the fibres of `A`, and stable under substitution. -/
+instance hasPi : HasPi ICatOpLax.{u, u, u, u}
+    ICatLax.{u, u, u, u} where
   lam t := piLam t
   app t := piApp t
   app_lam t := piApp_piLam t

@@ -30,7 +30,8 @@ The files give its ingredients:
 * `Straighten`: the straightening `straighten`, sending a discrete opfibration `X` to the functor of
   its fibres, and a displayed functor to its straightening as one between split opfibrations.
 * `Equivalence`: the unit, which is the identity, the counit, and the equivalence
-  `straighteningEquiv`.
+  `straighteningEquiv`, whose unstraightening preserves the chosen cartesian lifts
+  (`unstraightenCartesian`).
 -/
 
 universe v₂ u₂ v₁ u₁
@@ -43,6 +44,10 @@ open CategoryTheory Displayed Displayed.Discrete.Straightening
 recall Displayed.Discrete.Straightening.straighteningEquiv :
     VertEquivalence IDisc.{v₂, u₂, v₁, u₁} DiscOpfibCat.{v₂, u₂, v₁, u₁}
 
+/-- The unstraightening preserves the chosen cartesian lifts. -/
+recall Displayed.Discrete.Straightening.unstraightenCartesian :
+    CartesianFunctor (𝟭 Cat.{v₁, u₁}) IDisc.{v₂, u₂, v₁, u₁} DiscOpfibCat.{v₂, u₂, v₁, u₁}
+
 /-- Straightening undoes unstraightening on the nose. -/
 recall Displayed.Discrete.Straightening.straightenObj_unstraightenObj {A : Cat.{v₁, u₁}}
     (X : IDiscOb A) : straightenObj (unstraightenObj X) = X
@@ -51,13 +56,13 @@ recall Displayed.Discrete.Straightening.straightenObj_unstraightenObj {A : Cat.{
 recall Displayed.Discrete.Straightening.unstraightenFullyFaithful :
     unstraighten.{v₂, u₂, v₁, u₁}.FullyFaithful
 
-recall Displayed.Discrete.Straightening.IDisc.splitFib : SplitFib IDisc.{v₂, u₂, v₁, u₁}
+recall Displayed.IDisc.splitFib : SplitFib IDisc.{v₂, u₂, v₁, u₁}
 
 /-- Forgetting the discreteness of the functors into discrete categories is a fully faithful
 cartesian functor. -/
-recall Displayed.Discrete.Straightening.IDisc.forget :
+recall Displayed.IDisc.forget :
     CartesianFunctor (𝟭 Cat.{v₁, u₁}) IDisc.{v₂, u₂, v₁, u₁}
-    Opfibration.Straightening.ICatLax.{v₂, u₂, v₁, u₁}
+    ICatLax.{v₂, u₂, v₁, u₁}
 
-recall Displayed.Discrete.Straightening.IDisc.forgetFullyFaithful :
+recall Displayed.IDisc.forgetFullyFaithful :
     VertFunctor.FullyFaithful IDisc.forget.{v₂, u₂, v₁, u₁}.toDispFunctor

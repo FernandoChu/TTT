@@ -11,11 +11,11 @@ and a morphism `(a, x) ⟶ (a', y)` is a pair `(f, φ)` with `φ : F f x ⟶ y`.
 `(f, φ)` to `(u f, α.naturality f x ≫ α φ)`.
 -/
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
 /-- `A ⋉ F` is the total category of the unstraightening of `F : A ⥤ Cat`. -/
 scoped notation:65 Γ:65 " ⋉ " F:66 => Displayed.Total (A := Γ) (unstraightenObj F)
 
-end ComprehensionCategory.CatModel
+end ComprehensionCategory.OverCat.CatModel

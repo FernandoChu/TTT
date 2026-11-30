@@ -64,8 +64,8 @@ universe v
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete
-  Displayed.Discrete.Straightening CatModel DiscreteModel
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
+  CatModel DiscreteModel
 
 open scoped Displayed
 
@@ -83,7 +83,7 @@ abbrev FunFib (γ : Γ) :=
 variable (A B) in
 /-- **`Hom_U(Ā, B)`**: the twisted Hom-type of the universe at the codes of `A` and `B`, a type of
 the displayed model. -/
-abbrev twistedHomU : Straightening.IProf.{v + 1, v + 1, v + 1}.Ty Γ :=
+abbrev twistedHomU : IProf.{v + 1, v + 1, v + 1}.Ty Γ :=
   twistedHomAt (B := U Γ) (code A) (code B.toFunctor)
 
 variable (A B) in

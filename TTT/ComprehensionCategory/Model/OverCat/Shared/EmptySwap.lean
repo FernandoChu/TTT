@@ -28,12 +28,12 @@ The comprehensions agree on these types, and so do the terms:
   on objects (`swapExtIso`, `swapExtIso_hom_proj`), so the terms are the same (`swapTmEquiv`): this
   is ◇-Swap-Tm.
 * The fibres are isomorphic: `swapFiber : ICatLax.Fiber ctx₀ ⥤ ICatOpLax.Fiber ctx₀` is `swapTy` on
-  objects, and sends a lax transformation to the one with the same components, its 2-cells, at the
-  identity of `ctx₀`, being identities. It is bijective on objects and fully faithful
+  objects, and sends a lax transformation to the oplax one with the same components, its 2-cells, at
+  the identity of `ctx₀`, being identities. It is bijective on objects and fully faithful
   (`swapFiberFullyFaithful`), and `swapExtIso` is natural in its morphisms
   (`swapExtIso_naturality`). The fibres are not equal: the morphisms of the category model are lax
-  transformations (`Opfibration.Straightening.LaxTrans`), and those of the contravariant model
-  oplax ones (`Fibration.Straightening.LaxTrans`), different structures.
+  transformations (`LaxTrans`), and those of the contravariant model
+  oplax ones (`OplaxTrans`), different structures.
 
 None of these equalities hold by `rfl`: `A.map f` is the identity for every morphism `f` of `ctx₀`,
 which is `𝟙 ⟨⟩` by eta, but the rule `Functor.map_id` only rewrites `A.map (𝟙 ⟨⟩)`, and the rules
@@ -312,7 +312,7 @@ identities. -/
 theorem swapFiberMap_obj_eq (α : A ⟶ B) {a a' : ctx₀.{u}} (f : a ⟶ a')
     (y : (swapTy A).obj a') :
     (α.app a).obj (((swapTy A).map f).toFunctor.obj y) =
-      ((reindex (𝟭 _) (swapTy B)).map f).toFunctor.obj ((α.app a').obj y) := by
+      ((ICatOpLax.reindex (𝟭 _) (swapTy B)).map f).toFunctor.obj ((α.app a').obj y) := by
   cases a; cases a'
   obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
   rfl
@@ -326,7 +326,7 @@ theorem unswapFiberMap_obj_eq (β : swapTy A ⟶ swapTy B) {a a' : ctx₀.{u}} (
   obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
   rfl
 
-/-- A lax transformation `α : A ⟶ B` over `ctx₀` as one `swapTy A ⟶ swapTy B`: the same
+/-- A lax transformation `α : A ⟶ B` over `ctx₀` as an oplax one `swapTy A ⟶ swapTy B`: the same
 components, and the identity 2-cells. -/
 def swapFiberMap (α : A ⟶ B) : swapTy A ⟶ swapTy B where
   app a := α.app a
@@ -342,8 +342,8 @@ def swapFiberMap (α : A ⟶ B) : swapTy A ⟶ swapTy B where
     obtain rfl : g = 𝟙 _ := discrete'_hom_ext _ _
     rfl
 
-/-- A lax transformation `β : swapTy A ⟶ swapTy B` as one `A ⟶ B`: the same components, and the
-identity 2-cells. -/
+/-- An oplax transformation `β : swapTy A ⟶ swapTy B` as a lax one `A ⟶ B`: the same components, and
+the identity 2-cells. -/
 def unswapFiberMap (β : swapTy A ⟶ swapTy B) : A ⟶ B where
   app a := β.app a
   naturality f x := eqToHom (unswapFiberMap_obj_eq β f x)
@@ -365,12 +365,12 @@ the contravariant model, `swapTy` on objects, keeping the components of lax tran
 def swapFiber : ICatLax.{u, u}.Fiber ctx₀ ⥤ ICatOpLax.{u, u}.Fiber ctx₀ where
   obj A := swapTy A
   map α := swapFiberMap α
-  map_id _ := Fibration.Straightening.LaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (by
+  map_id _ := OplaxTrans.ext' (fun _ _ => rfl) (fun _ _ _ _ => HEq.rfl) (by
     intro a a' f y
     cases a; cases a'
     obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
     rfl)
-  map_comp _ _ := Fibration.Straightening.LaxTrans.ext' (fun _ _ => rfl)
+  map_comp _ _ := OplaxTrans.ext' (fun _ _ => rfl)
     (fun _ _ _ _ => HEq.rfl) (by
       intro a a' f y
       cases a; cases a'
@@ -385,13 +385,13 @@ theorem swapFiber_obj (A : ICatLax.{u, u}.Fiber ctx₀) : swapFiber.obj A = swap
 `swapTyEquiv`, it is an isomorphism of categories. -/
 def swapFiberFullyFaithful : swapFiber.{u}.FullyFaithful where
   preimage β := unswapFiberMap β
-  map_preimage _ := Fibration.Straightening.LaxTrans.ext' (fun _ _ => rfl)
+  map_preimage _ := OplaxTrans.ext' (fun _ _ => rfl)
     (fun _ _ _ _ => HEq.rfl) (by
       intro a a' f y
       cases a; cases a'
       obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
       rfl)
-  preimage_map _ := Opfibration.Straightening.LaxTrans.ext' (fun _ _ => rfl)
+  preimage_map _ := LaxTrans.ext' (fun _ _ => rfl)
     (fun _ _ _ _ => HEq.rfl) (by
       intro a a' f y
       cases a; cases a'

@@ -56,9 +56,9 @@ and opposite types (`TypeFormers/Op`).
 
 universe u
 
-namespace ComprehensionCategory.DiscreteModel
+namespace ComprehensionCategory.OverCat.DiscreteModel
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete.Straightening
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
   CatModel
 
 open scoped Displayed
@@ -78,4 +78,7 @@ instance splitComprehension : SplitComprehension IDisc.{u, u, u, u} where
 instance fullComprehension : FullComprehension IDisc.{u, u, u, u} where
   comprFullyFaithful := IDisc.forgetFullyFaithful.comp comprFullyFaithful
 
-end ComprehensionCategory.DiscreteModel
+/-- **The discrete category model is a full split comprehension category** over `Cat`. -/
+instance fullSplitComprehension : FullSplitComprehension IDisc.{u, u, u, u} where
+
+end ComprehensionCategory.OverCat.DiscreteModel

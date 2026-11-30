@@ -31,7 +31,7 @@ unfoldings (`Shared/HomDisc`, `Shared/Pi`) no longer check.
 
 universe u
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Displayed.Opfibration.Straightening
 
@@ -60,4 +60,4 @@ theorem Tm.pull_sec {A : ICatLax.{u, u}.Ty Γ} (σ : Δ ⟶ Γ) (t : Tm(Γ, A)) 
   congrArg Displayed.Tm.sec ((Tm.sectionEquiv.left_inv t⦃σ⦄).symm.trans
     (congrArg (Tm.ofSection (A := A⦃σ⦄)) (Tm.toSection_pull σ t)))
 
-end ComprehensionCategory.CatModel
+end ComprehensionCategory.OverCat.CatModel

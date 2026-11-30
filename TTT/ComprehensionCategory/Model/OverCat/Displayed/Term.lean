@@ -24,7 +24,7 @@ that they are checked without unfolding a particular `D`, which can be slow, as 
 
 universe u
 
-namespace ComprehensionCategory.DisplayedModel
+namespace ComprehensionCategory.OverCat.DisplayedModel
 
 open CategoryTheory Displayed Displayed.Straightening
 
@@ -118,4 +118,4 @@ theorem Tm.ofSection_hext {D D' : Displayed.{u, u} Γ} (hD : D = D') {S : D.Sect
   cases h
   rfl
 
-end ComprehensionCategory.DisplayedModel
+end ComprehensionCategory.OverCat.DisplayedModel

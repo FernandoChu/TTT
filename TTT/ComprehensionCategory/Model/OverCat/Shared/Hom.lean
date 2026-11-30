@@ -83,8 +83,8 @@ universe u
 
 namespace ComprehensionCategory.OverCat
 
-open CategoryTheory Displayed Displayed.Opfibration.Straightening Displayed.Discrete
-  Displayed.Discrete.Straightening CatModel DiscreteModel
+open CategoryTheory Displayed Displayed.Opfibration.Straightening
+  CatModel DiscreteModel
 
 open scoped Displayed
 

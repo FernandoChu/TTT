@@ -23,7 +23,7 @@ pullbacks (`DisplayedCat.isCartesianTotalMapClift`), which gives the comprehensi
 
 universe u
 
-namespace ComprehensionCategory.CatModel
+namespace ComprehensionCategory.OverCat.CatModel
 
 open CategoryTheory Displayed Opfibration.Straightening
 
@@ -54,4 +54,7 @@ instance splitComprehension : SplitComprehension ICatLax.{u, u, u, u} where
 instance fullComprehension : FullComprehension ICatLax.{u, u, u, u} where
   comprFullyFaithful := comprFullyFaithful
 
-end ComprehensionCategory.CatModel
+/-- **The covariant category model is a full split comprehension category** over `Cat`. -/
+instance fullSplitComprehension : FullSplitComprehension ICatLax.{u, u, u, u} where
+
+end ComprehensionCategory.OverCat.CatModel
