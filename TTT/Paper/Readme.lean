@@ -148,40 +148,45 @@ recall ComprehensionCategory.OverCat.hasPi :
 /-- **Proposition 20** (Opposite types): op-Form, op-Inv, op-Disc and Lift-op, for `k ∈ {s, +, -}`.
 -/
 recall Paper.proposition20 :
-    (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op (DiscreteModel.op A) = A) ∧
-      (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ), CatModel.op (CatModel.op A) = A) ∧
-      (∀ {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ),
-        CatOpModel.op (CatOpModel.op A) = A) ∧
+    -- Discrete types (`k = s`): op-Inv, stability under substitution, and op-Disc.
+    ((∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op (DiscreteModel.op A) = A) ∧
       (∀ {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : IDisc.{u, u}.Ty Γ),
         (DiscreteModel.op A)⦃σ⦄ = DiscreteModel.op A⦃σ⦄) ∧
+      (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op A = A)) ∧
+    -- Covariant types (`k = +`): op-Inv and stability under substitution.
+    ((∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ), CatModel.op (CatModel.op A) = A) ∧
       (∀ {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatLax.{u, u}.Ty Γ),
-        (CatModel.op A)⦃σ⦄ = CatModel.op A⦃σ⦄) ∧
+        (CatModel.op A)⦃σ⦄ = CatModel.op A⦃σ⦄)) ∧
+    -- Contravariant types (`k = -`): op-Inv and stability under substitution.
+    ((∀ {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ), CatOpModel.op (CatOpModel.op A) = A) ∧
       (∀ {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatOpLax.{u, u}.Ty Γ),
-        (CatOpModel.op A)⦃σ⦄ = CatOpModel.op A⦃σ⦄) ∧
-      (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op A = A) ∧
-      (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ),
-        forgetComprehensionMap.toPre.obj (DiscreteModel.op A) =
-          CatModel.op (forgetComprehensionMap.toPre.obj A))
+        (CatOpModel.op A)⦃σ⦄ = CatOpModel.op A⦃σ⦄)) ∧
+    -- The inclusion of the discrete types into the covariant ones: Lift-op.
+    (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ),
+      forgetComprehensionMap.toPre.obj (DiscreteModel.op A) =
+        CatModel.op (forgetComprehensionMap.toPre.obj A))
 
 /-- **Proposition 22** (Hom-types): Hom-Form, Lift-Hom and Hom-Disc, for `k ∈ {s, +}`. -/
 recall Paper.proposition22 :
+    -- Discrete types (`k = s`): Hom-Disc.
+    (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A)),
+      Tm(Γ, homDiscAt (OverCat.Tm.toOp a) b) → a = b) ∧
+    -- Covariant types (`k = +`): Hom-Form, stable under substitution.
     (∀ {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a : Tm(Γ, CatModel.op A))
-        (b : Tm(Γ, A)), (homAt a b)⦃σ⦄ = homAt (A := A⦃σ⦄) a⦃σ⦄ b⦃σ⦄) ∧
-      (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, DiscreteModel.op A)) (b : Tm(Γ, A)),
-        homDiscAt a b = homAt (A := forgetComprehensionMap.toPre.obj A)
-          (forgetComprehensionMap.tmEquiv a) (forgetComprehensionMap.tmEquiv b)) ∧
-      (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A)),
-        Tm(Γ, homDiscAt (OverCat.Tm.toOp a) b) → a = b)
+      (b : Tm(Γ, A)), (homAt a b)⦃σ⦄ = homAt (A := A⦃σ⦄) a⦃σ⦄ b⦃σ⦄) ∧
+    -- The inclusion of the discrete types into the covariant ones: Lift-Hom.
+    (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, DiscreteModel.op A)) (b : Tm(Γ, A)),
+      homDiscAt a b = homAt (A := forgetComprehensionMap.toPre.obj A)
+        (forgetComprehensionMap.tmEquiv a) (forgetComprehensionMap.tmEquiv b))
 
 /-! ## Section 3: dependent 2-sided fibrations and twisted types -/
 
 /-- **Example 24**: for a covariant type `A` in the empty context, the interpretation of the context
-`a : Aᵒᵖ ▹ b : A ▹ f : Hom_A(a, b)` is the twisted arrow category of `A ⟨⟩`, the category of
-elements of its hom-functor. -/
+`a : Aᵒᵖ ▹ b : A ▹ f : Hom_A(a, b)` is the twisted arrow category of `A ⟨⟩`. -/
 recall Paper.twistedArrowIso (A : ICatLax.{u, u}.Ty ctx₀) :
     (ctx₀ ▹ Aᵒᵖ ▹ A⦃𝐩 Aᵒᵖ⦄ ▹
         forgetComprehensionMap.toPre.obj (homAt (Paper.varOp A) (Paper.varCo A)) : Cat.{u, u}) ≅
-      Cat.of (Functor.hom (A.obj pt₀)).Elements
+      Cat.of (TwistedArrow (A.obj pt₀))
 
 /-- **Definition 25** (Dependent profunctors): the category `DProf`, whose objects are the triples
 `(A, B, C)` with `C : A ⊳ Bᵒᵖ → Cat`; here doubly displayed over `ICatStr`, the category `ICat` of

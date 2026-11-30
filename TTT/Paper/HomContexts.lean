@@ -2,8 +2,7 @@ import ComprehensionCategory.Model.OverCat.Shared.Hom
 import ComprehensionCategory.Model.OverCat.Maps.DiscreteToCat
 import ComprehensionCategory.Model.OverCat.Shared.EmptySwap
 import ComprehensionCategory.CwF
-import Mathlib.CategoryTheory.Elements
-import Mathlib.CategoryTheory.Functor.Hom
+import CategoryTheory.TwistedArrow
 import Tactic.KernelTactic
 
 /-!
@@ -29,8 +28,8 @@ whose values, the morphisms `b ⟶ a` of `Aᵒᵖ γ`, are the morphisms `a ⟶ 
 For a category `K`, the context `a : Kᵒᵖ ▹ b : K ▹ f : Hom_K(a, b)`, with `K` the constant type
 `closedTy K`, has the triples `(a, b, f : a ⟶ b)` as objects, and as morphisms
 `(a, b, f) ⟶ (a', b', f')` the triples `(α, β, e)` with `α : a' ⟶ a`, `β : b ⟶ b'` and
-`e : α ≫ f ≫ β = f'`. So it is **the twisted arrow category of `K`**, the category of elements of
-the hom-functor `Kᵒᵖ × K ⥤ Type` (`twistedArrowIsoConst`). The equations of the morphisms, in the
+`e : α ≫ f ≫ β = f'`. So it is **the twisted arrow category of `K`** (`TwistedArrow K`,
+`CategoryTheory/TwistedArrow`), by `twistedArrowIsoConst`. The equations of the morphisms, in the
 discrete categories of the Hom-types, are extracted once for variable morphisms (`homCtxConst_w`),
 and the inverse laws are checked in the kernel.
 
@@ -103,22 +102,22 @@ theorem homCtxConst_w {X Y : homCtxConst K} (F : X ⟶ Y) :
   PLift.down (ULift.down F.fiber)
 
 /-- The context `a : Kᵒᵖ ▹ b : K ▹ f : Hom_K(a, b)` to the twisted arrow category:
-`(a, b, f) ↦ f`. -/
-def twistedArrowTo : homCtxConst K ⥤ (Functor.hom K).Elements where
-  obj X := Functor.elementsMk _ (Opposite.op X.1.1.2, X.1.2) X.2
-  map F := ⟨(Quiver.Hom.op F.base.base.fiber, F.base.fiber), homCtxConst_w F⟩
-  map_id _ := Functor.Elements.Hom.ext (by kernel_rfl')
-  map_comp _ _ := Functor.Elements.Hom.ext (by kernel_rfl')
+`(a, b, f) ↦ f`, and `(α, β, e) ↦ (α, β)`. -/
+def twistedArrowTo : homCtxConst K ⥤ TwistedArrow K where
+  obj X := ⟨X.1.1.2, X.1.2, X.2⟩
+  map F := ⟨F.base.base.fiber, F.base.fiber, homCtxConst_w F⟩
+  map_id _ := TwistedArrow.hom_ext (by kernel_rfl') (by kernel_rfl')
+  map_comp _ _ := TwistedArrow.hom_ext (by kernel_rfl') (by kernel_rfl')
 
 /-- The twisted arrow category to the context `a : Kᵒᵖ ▹ b : K ▹ f : Hom_K(a, b)`. -/
-def twistedArrowFrom : (Functor.hom K).Elements ⥤ homCtxConst K where
-  obj X := ⟨⟨⟨PUnit.unit, X.obj.1.unop⟩, X.obj.2⟩, X.val⟩
-  map F := ⟨⟨⟨𝟙 _, F.hom.1.unop⟩, F.hom.2⟩, ⟨⟨F.map_val⟩⟩⟩
+def twistedArrowFrom : TwistedArrow K ⥤ homCtxConst K where
+  obj X := ⟨⟨⟨PUnit.unit, X.dom⟩, X.cod⟩, X.hom⟩
+  map F := ⟨⟨⟨𝟙 _, F.left⟩, F.right⟩, ⟨⟨F.w⟩⟩⟩
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- The context `a : Kᵒᵖ ▹ b : K ▹ f : Hom_K(a, b)` is the twisted arrow category of `K`. -/
-def twistedArrowIsoConst : homCtxConst K ≅ Cat.of (Functor.hom K).Elements where
+def twistedArrowIsoConst : homCtxConst K ≅ Cat.of (TwistedArrow K) where
   hom := (twistedArrowTo K).toCatHom
   inv := (twistedArrowFrom K).toCatHom
   hom_inv_id := by kernel_rfl'
@@ -139,10 +138,9 @@ theorem homCtx_eq (A : ICatLax.{u, u}.Ty ctx₀) : homCtx A = homCtxConst (A.obj
       (homAt_vars (closedTy (A.obj pt₀))))
 
 /-- **Example 24**: for a type `A` in the empty context, the context
-`a : Aᵒᵖ ▹ b : A ▹ f : Hom_A(a, b)` is the twisted arrow category of `A ⟨⟩`, the category of
-elements of its hom-functor. -/
+`a : Aᵒᵖ ▹ b : A ▹ f : Hom_A(a, b)` is the twisted arrow category of `A ⟨⟩`. -/
 def twistedArrowIso (A : ICatLax.{u, u}.Ty ctx₀) :
-    homCtx A ≅ Cat.of (Functor.hom (A.obj pt₀)).Elements :=
+    homCtx A ≅ Cat.of (TwistedArrow (A.obj pt₀)) :=
   eqToIso (homCtx_eq A) ≪≫ twistedArrowIsoConst (A.obj pt₀)
 
 end TwistedArrow

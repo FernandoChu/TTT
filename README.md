@@ -42,7 +42,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   `discrete' S`, whose morphisms are the proofs of equalities. `Opposite/` has the opposite functor
   `opFunctor' : Cat ⥤ Cat`, which takes the opposite structure on the same objects, so that
   `opFunctor' ⋙ opFunctor' = 𝟭 Cat` by `rfl`, and the opposite of a discrete category, which is
-  the category itself by uniqueness of empty types.
+  the category itself by uniqueness of empty types. `TwistedArrow` has the twisted arrow category,
+  which Example 24 of the paper is about.
 - `TwoCategory/`: 2-categories (strict bicategories), whose laws are rules, so the coherence laws
   hold by `rfl`. `Basic` has `TwoCategory`, strict pseudofunctors and adjunctions are at the top
   level, and there are four folders: `Constructions/` (the arrow 2-category and strict slices),

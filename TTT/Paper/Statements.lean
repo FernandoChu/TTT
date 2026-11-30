@@ -169,36 +169,42 @@ def proposition16 :
 the rules for opposite types: op-Form (`DiscreteModel.op`, `CatModel.op`, `CatOpModel.op`), stable
 under substitution, op-Inv, op-Disc and Lift-op. -/
 theorem proposition20 :
-    (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op (DiscreteModel.op A) = A) ∧
-      (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ), CatModel.op (CatModel.op A) = A) ∧
-      (∀ {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ),
-        CatOpModel.op (CatOpModel.op A) = A) ∧
+    -- Discrete types (`k = s`): op-Inv, stability under substitution, and op-Disc.
+    ((∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op (DiscreteModel.op A) = A) ∧
       (∀ {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : IDisc.{u, u}.Ty Γ),
         (DiscreteModel.op A)⦃σ⦄ = DiscreteModel.op A⦃σ⦄) ∧
+      (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op A = A)) ∧
+    -- Covariant types (`k = +`): op-Inv and stability under substitution.
+    ((∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ), CatModel.op (CatModel.op A) = A) ∧
       (∀ {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatLax.{u, u}.Ty Γ),
-        (CatModel.op A)⦃σ⦄ = CatModel.op A⦃σ⦄) ∧
+        (CatModel.op A)⦃σ⦄ = CatModel.op A⦃σ⦄)) ∧
+    -- Contravariant types (`k = -`): op-Inv and stability under substitution.
+    ((∀ {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ), CatOpModel.op (CatOpModel.op A) = A) ∧
       (∀ {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : ICatOpLax.{u, u}.Ty Γ),
-        (CatOpModel.op A)⦃σ⦄ = CatOpModel.op A⦃σ⦄) ∧
-      (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op A = A) ∧
-      (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ),
-        forgetComprehensionMap.toPre.obj (DiscreteModel.op A) =
-          CatModel.op (forgetComprehensionMap.toPre.obj A)) :=
-  ⟨DiscreteModel.op_op, CatModel.op_op, CatOpModel.op_op, DiscreteModel.pull_op,
-    CatModel.pull_op, CatOpModel.pull_op, DiscreteModel.op_eq_self,
+        (CatOpModel.op A)⦃σ⦄ = CatOpModel.op A⦃σ⦄)) ∧
+    -- The inclusion of the discrete types into the covariant ones: Lift-op.
+    (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ),
+      forgetComprehensionMap.toPre.obj (DiscreteModel.op A) =
+        CatModel.op (forgetComprehensionMap.toPre.obj A)) :=
+  ⟨⟨DiscreteModel.op_op, DiscreteModel.pull_op, DiscreteModel.op_eq_self⟩,
+    ⟨CatModel.op_op, CatModel.pull_op⟩, ⟨CatOpModel.op_op, CatOpModel.pull_op⟩,
     forgetComprehensionMap_obj_op⟩
 
 /-- **Proposition 22** (Hom-types): for `k ∈ {s, +}`, the category model of TTT₀ validates the rules
 for Hom-types: Hom-Form (`homAt`, a discrete type stable under substitution, and `homDiscAt` for
 discrete types), Lift-Hom and Hom-Disc. -/
 theorem proposition22 :
+    -- Discrete types (`k = s`): Hom-Disc.
+    (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A)),
+      Tm(Γ, homDiscAt (OverCat.Tm.toOp a) b) → a = b) ∧
+    -- Covariant types (`k = +`): Hom-Form, stable under substitution.
     (∀ {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a : Tm(Γ, CatModel.op A))
-        (b : Tm(Γ, A)), (homAt a b)⦃σ⦄ = homAt (A := A⦃σ⦄) a⦃σ⦄ b⦃σ⦄) ∧
-      (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, DiscreteModel.op A)) (b : Tm(Γ, A)),
-        homDiscAt a b = homAt (A := forgetComprehensionMap.toPre.obj A)
-          (forgetComprehensionMap.tmEquiv a) (forgetComprehensionMap.tmEquiv b)) ∧
-      (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A)),
-        Tm(Γ, homDiscAt (OverCat.Tm.toOp a) b) → a = b) :=
-  ⟨pull_homAt, homDiscAt_eq, eq_of_homDiscAt⟩
+      (b : Tm(Γ, A)), (homAt a b)⦃σ⦄ = homAt (A := A⦃σ⦄) a⦃σ⦄ b⦃σ⦄) ∧
+    -- The inclusion of the discrete types into the covariant ones: Lift-Hom.
+    (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, DiscreteModel.op A)) (b : Tm(Γ, A)),
+      homDiscAt a b = homAt (A := forgetComprehensionMap.toPre.obj A)
+        (forgetComprehensionMap.tmEquiv a) (forgetComprehensionMap.tmEquiv b)) :=
+  ⟨eq_of_homDiscAt, pull_homAt, homDiscAt_eq⟩
 
 /-! ## Section 3: dependent 2-sided fibrations and twisted types -/
 
