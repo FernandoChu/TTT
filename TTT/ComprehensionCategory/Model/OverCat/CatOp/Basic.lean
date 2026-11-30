@@ -8,8 +8,8 @@ import ComprehensionCategory.Basic
 # The contravariant category model
 
 The *contravariant category model* is the full split comprehension category over `Cat` given by
-the split fibration `ICatOpLax` of functors `Aᵒᵖ ⥤ Cat` and lax transformations. Its
-comprehension functor `compr : ICatOpLax ⟶ cod Cat` sends `F : Aᵒᵖ ⥤ Cat` to the projection
+the split fibration `ICatOpLax` of functors `Op' A ⥤ Cat` and lax transformations. Its
+comprehension functor `compr : ICatOpLax ⟶ cod Cat` sends `F : Op' A ⥤ Cat` to the projection
 `π : A ⋉⁻ F ⥤ A` of the total category of its unstraightening. It is the composite of
 
 * the unstraightening `ICatOpLax ⟶ SplitFibLax` (`Displayed/Fibration/Straightening`),
@@ -17,7 +17,7 @@ comprehension functor `compr : ICatOpLax ⟶ cod Cat` sends `F : Aᵒᵖ ⥤ Cat
 * the total category functor `DisplayedCat ⟶ cod Cat`,
 
 all three fully faithful, which gives the fullness. The unstraightening of the reindexing
-`u.op ⋙ G` is the reindexing of the unstraightening of `G`, by `rfl`, and reindexing goes to
+`reindex u G` is the reindexing of the unstraightening of `G`, by `rfl`, and reindexing goes to
 pullbacks (`DisplayedCat.isCartesianTotalMapClift`), which gives the comprehension structure.
 
 This is the dual of `OverCat/Cat/Basic.lean`.
@@ -36,7 +36,7 @@ def compr : VertFunctor ICatOpLax.{u, u, u, u} (cod Cat.{u, u}) :=
 
 /-- **The comprehension functor sends the chosen lifts to cartesian morphisms**:
 `A ⋉⁻ ICatOpLax.pull u G` is the pullback of `B ⋉⁻ G` along `u`. -/
-def isCartesianComprClift {A B : Cat.{u, u}} (u : A ⟶ B) (G : Bᵒᵖ ⥤ Cat.{u, u}) :
+def isCartesianComprClift {A B : Cat.{u, u}} (u : A ⟶ B) (G : Op' B ⥤ Cat.{u, u}) :
     IsCartesian (compr.map (ICatOpLax.clift u G)) :=
   DisplayedCat.isCartesianTotalMapClift (u := u) (E := ∫⁻ G)
 

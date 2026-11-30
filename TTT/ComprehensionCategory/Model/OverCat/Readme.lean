@@ -17,7 +17,7 @@ Four full split comprehension categories over `Cat`, one folder each, with a `Re
   Σ-types, unit types, opposite types, and a Coquand-style universe of the types of a lower
   level, the functors into smaller categories, which form a comprehension category `SmallICat`.
 * `CatOp/`: the contravariant category model `ICatOpLax`, whose types in context `Γ` are the
-  functors `Γᵒᵖ ⥤ Cat`, and whose context extension is the total category of the unstraightening,
+  functors `Op' Γ ⥤ Cat`, and whose context extension is the total category of the unstraightening,
   a split fibration. It mirrors `Cat/`: it has Σ-types, unit types and opposite types, and its
   types of a lower level form a comprehension category `SmallICatOp`.
 * `Discrete/`: the discrete model `IDisc`, the full sub-comprehension category of the category

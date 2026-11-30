@@ -42,12 +42,14 @@ the library is recalled with its value, so that the recall names them.
 Differences from the paper:
 
 * ◇-Swap (Proposition 13): the paper has the fibres of the covariant and contravariant models over
-  the terminal category equal. Here they are isomorphic (`swapFiber`, bijective on objects and
-  fully faithful), and the context extensions are isomorphic over `ctx₀`, naturally
-  (`OverCat/Shared/EmptySwap`): the transports along the morphisms of `ctx₀`, identities by eta,
-  are identities only propositionally. The library also has, in any context `Γ`, the constant
-  type at a category `A` in both models, with the same terms, the functors `Γ ⥤ A`
-  (`CatModel.Tm.constEquiv`, `CatOpModel.Tm.constEquiv`).
+  the terminal category equal. Here their objects are: the contravariant types are indexed over
+  `Op' ctx₀`, which is `ctx₀` by `propext` (`ty_ctx₀_eq`, and `swapTy` is the identity across it).
+  Their morphisms, lax and oplax transformations, are different structures, so the fibres are
+  isomorphic (`swapFiber`, bijective on objects and fully faithful), and the context extensions are
+  isomorphic over `ctx₀`, naturally (`OverCat/Shared/EmptySwap`): the transports along the morphisms
+  of `ctx₀`, identities by eta, are identities only propositionally. The library also has, in any
+  context `Γ`, the constant type at a category `A` in both models, with the same terms, the functors
+  `Γ ⥤ A` (`CatModel.Tm.constEquiv`, `CatOpModel.Tm.constEquiv`).
 * Definition 2 does not ask for a terminal object of the category of contexts. That of `Cat`, which
   interprets the empty context, is in Proposition 10.
 * Remark 7: only its last sentence, that `DispCat(A)` is isomorphic to the category of displayed
@@ -181,6 +183,8 @@ recall Paper.proposition13 :
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
         Straightening.IProf.{u, u, u} ×'
       (ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀) ×'
+      (Fibration.Straightening.ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀) ×'
+      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, swapTy A ≍ A) ×'
       swapFiber.{u}.FullyFaithful ×'
       ((∀ A : ICatLax.{u, u}.Ty ctx₀, (swapExtIso A).hom ≫ 𝐩 (swapTy A) = 𝐩 A) ∧
         ∀ {A B : ICatLax.{u, u}.Fiber ctx₀} (α : A ⟶ B),
@@ -451,12 +455,12 @@ recall Paper.corollary43 :
 
 /-- **Proposition 44** (directed univalence and its twisted form), naturally in `Γ`. -/
 recall Paper.proposition44 :
-    (∀ {Γ : Cat.{v + 1, v + 1}} (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
+    (∀ {Γ : Cat.{v + 1, v + 1}} (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
         Tm(Γ, funU A B) ≃ Tm(Γ, homU A B)) ×'
-      (∀ {Γ : Cat.{v + 1, v + 1}} {A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ}
+      (∀ {Γ : Cat.{v + 1, v + 1}} {A : Op' Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ}
         {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) (t : Tm(Γ, funU A B)),
         (dunivTmEquiv A B t)⦃σ⦄.castTy (homU_pull A B σ) =
-          dunivTmEquiv (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B)
+          dunivTmEquiv (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
             (t⦃σ⦄.castTy (funU_pull A B σ))) ×'
       (∀ {Γ : Cat.{v + 1, v + 1}} (A : Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
         Tm(Γ, funTwist A B.toFunctor) ≃ Tm(Γ, twistedHomU A B)) ×'

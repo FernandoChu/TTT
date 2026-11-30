@@ -137,7 +137,8 @@ def proposition10 :
 /-- **Proposition 13**: strict maps from the discrete model to the category model, and from the
 covariant and contravariant category models to the displayed model. ◇-Swap: the fibres of the
 category model and of the contravariant one over the empty context `ctx₀` are isomorphic, by
-`swapFiber`, bijective on objects (◇-Swap-Ty, `swapTyEquiv`) and fully faithful, and the
+`swapFiber`, bijective on objects (◇-Swap-Ty, `swapTyEquiv`, and the types are equal,
+`ty_ctx₀_eq`, with `swapTy` the identity across the equality) and fully faithful, and the
 comprehensions agree on them: the context extensions are isomorphic over `ctx₀`, naturally, so the
 terms are the same (◇-Swap-Tm). Lift-Intro and Lift-Elim: along a strict map over the
 identity, the terms of `A` are those of its image. Lift-Ext: the context extensions are the same.
@@ -148,6 +149,8 @@ def proposition13 :
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
         Straightening.IProf.{u, u, u} ×'
       (ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀) ×'
+      (Fibration.Straightening.ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀) ×'
+      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, swapTy A ≍ A) ×'
       swapFiber.{u}.FullyFaithful ×'
       ((∀ A : ICatLax.{u, u}.Ty ctx₀, (swapExtIso A).hom ≫ 𝐩 (swapTy A) = 𝐩 A) ∧
         ∀ {A B : ICatLax.{u, u}.Fiber ctx₀} (α : A ⟶ B),
@@ -163,7 +166,8 @@ def proposition13 :
         (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} (A : D.Ty Γ),
         Γ ▹ M.toPre.obj A = Γ ▹ A) :=
   ⟨forgetComprehensionMap, catToDispComprehensionMap, catOpToDispComprehensionMap,
-    swapTyEquiv, swapFiberFullyFaithful, ⟨swapExtIso_hom_proj, swapExtIso_naturality⟩,
+    swapTyEquiv, ty_ctx₀_eq, swapTy_heq, swapFiberFullyFaithful,
+    ⟨swapExtIso_hom_proj, swapExtIso_naturality⟩,
     swapTmEquiv, fun M => M.tmEquiv, by intros; rfl⟩
 
 /-- **Proposition 14** (universes): Coquand-style universes in the category model of the discrete,
@@ -421,12 +425,12 @@ def corollary43 :
 the terms of `A → B` are those of `Hom_U(A, B)`, and for a covariant `A`, the terms of `Ā → B`
 are those of `Hom_U(Ā, B)`, both naturally in `Γ`. -/
 def proposition44 :
-    (∀ {Γ : Cat.{v + 1, v + 1}} (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
+    (∀ {Γ : Cat.{v + 1, v + 1}} (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
         Tm(Γ, funU A B) ≃ Tm(Γ, homU A B)) ×'
-      (∀ {Γ : Cat.{v + 1, v + 1}} {A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ}
+      (∀ {Γ : Cat.{v + 1, v + 1}} {A : Op' Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ}
         {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) (t : Tm(Γ, funU A B)),
         (dunivTmEquiv A B t)⦃σ⦄.castTy (homU_pull A B σ) =
-          dunivTmEquiv (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B)
+          dunivTmEquiv (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
             (t⦃σ⦄.castTy (funU_pull A B σ))) ×'
       (∀ {Γ : Cat.{v + 1, v + 1}} (A : Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
         Tm(Γ, funTwist A B.toFunctor) ≃ Tm(Γ, twistedHomU A B)) ×'

@@ -6,7 +6,7 @@ import ComprehensionCategory.Model.OverCat.Maps.CatToDisplayed
 /-!
 # From the contravariant category model to the displayed category model
 
-A type `C : Γᵒᵖ ⥤ Cat` of the contravariant category model is a type of the displayed category
+A type `C : Op' Γ ⥤ Cat` of the contravariant category model is a type of the displayed category
 model (`catOpToDisp C`), the straightening of its unstraightening `∫⁻ C`, seen as a displayed
 category over `Γ`. This is the action on objects of the vertical functor `catOpToDispFunctor`, the
 composite of the unstraightening `ICatOpLax ⟶ SplitFibLax`, forgetting the cleavage, and the
@@ -98,7 +98,7 @@ section Sigma
 open CatOpModel
 
 -- Functors rather than types of the contravariant model, on which no instance applies.
-variable {Γ : Cat.{u, u}} (A : Γᵒᵖ ⥤ Cat.{u, u}) (B : (Γ ⋉⁻ A)ᵒᵖ ⥤ Cat.{u, u})
+variable {Γ : Cat.{u, u}} (A : Op' Γ ⥤ Cat.{u, u}) (B : Op' (Γ ⋉⁻ A) ⥤ Cat.{u, u})
 
 /-- The second components of the morphisms of `sigmaOb A B` over `f` and of its counit image: over
 `φ`, the morphisms `b ⟶ B(f, φ) b'` and `b ⟶ B(𝟙, φ) (B(f, 𝟙) b')`, equal by `B.map_comp`. -/

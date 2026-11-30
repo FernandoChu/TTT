@@ -9,7 +9,7 @@ import ComprehensionCategory.Model.OverCat.CatOp.TypeFormers.Unit
 # The contravariant category model
 
 In this folder we define the contravariant category model: the comprehension category `ICatOpLax`
-over `Cat`, whose types in context `Γ` are the functors `Γᵒᵖ ⥤ Cat`, and whose context extension
+over `Cat`, whose types in context `Γ` are the functors `Op' Γ ⥤ Cat`, and whose context extension
 `Γ ▹ A` is the total category `Γ ⋉⁻ A` of the unstraightening of `A`, a split fibration over `Γ`.
 It is full and split, and it has Σ-types: `Σ[A] B` is the straightening of the composite of the
 split fibrations `∫⁻ A` over `Γ` and `∫⁻ B` over `Γ ⋉⁻ A`. It has unit types, the constant types at
@@ -20,7 +20,7 @@ functors `Γ ⥤ K`.
 The morphisms of `ICatOpLax` are called lax transformations, after the displayed functors they
 unstraighten to (`Lax` in the names of the categories of (op)fibrations). Their 2-cells
 `F f ⋙ app a ⟶ app a' ⋙ G f` go the other way from those of `ICatLax` relative to the morphisms
-`f.op` of `Γᵒᵖ`: they are the oplax transformations of the paper's `[Γᵒᵖ, Cat]_oplax`.
+of `Op' Γ`: they are the oplax transformations of the paper's `[Γᵒᵖ, Cat]_oplax`.
 
 The folder mirrors `OverCat/Cat/`, file by file:
 
@@ -36,7 +36,7 @@ The folder mirrors `OverCat/Cat/`, file by file:
 * `TypeFormers/Op`: opposite types, `A ⋙ opFunctor'`, whose rules hold by `rfl`.
 * `TypeFormers/Unit`: unit types, the constant types at `discrete' PUnit`, whose η holds by `rfl`.
 * `Small`: at level `v + 1`, the contravariant types of level `v`, the functors
-  `Γᵒᵖ ⥤ Cat.{v, v}`, as a full split comprehension category `SmallICatOp`, along their lift into
+  `Op' Γ ⥤ Cat.{v, v}`, as a full split comprehension category `SmallICatOp`, along their lift into
   the contravariant category model.
 -/
 
@@ -58,7 +58,7 @@ recall ComprehensionCategory.CatOpModel.fullComprehension :
 /-- The chosen lifts go to pullbacks: `A ⋉⁻ ICatOpLax.pull u G` is the pullback of `B ⋉⁻ G` along
 `u`. -/
 recall ComprehensionCategory.CatOpModel.isCartesianComprClift {A B : Cat.{u, u}}
-    (u : A ⟶ B) (G : Bᵒᵖ ⥤ Cat.{u, u}) :
+    (u : A ⟶ B) (G : Op' B ⥤ Cat.{u, u}) :
     IsCartesian (CatOpModel.compr.map (ICatOpLax.clift u G))
 
 /-- **The contravariant category model has Σ-types.** -/

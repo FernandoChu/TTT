@@ -5,7 +5,7 @@ import Displayed.Displayed.Section
 /-!
 # Terms in the contravariant category model
 
-A term `t : Tm(Γ, A)` of a type `A : Γᵒᵖ ⥤ Cat` is a section of the projection `Γ ⋉⁻ A ⥤ Γ`. The
+A term `t : Tm(Γ, A)` of a type `A : Op' Γ ⥤ Cat` is a section of the projection `Γ ⋉⁻ A ⥤ Γ`. The
 term `tmMk obj map _ _` is the section `γ ↦ (γ, obj γ)`, from values `obj γ : A γ` and transports
 `map f : obj γ ⟶ A f (obj γ')`, compatible with identities and composites; its equation
 `sec ≫ 𝐩 A = 𝟙 Γ` holds by `rfl`. The variable `var A : Tm(Γ ▹ A, A⦃𝐩 A⦄)` is `(γ, a) ↦ a`, and
@@ -34,11 +34,11 @@ variable {Γ Δ : Cat.{u, u}}
 
 /-- **The term of `A` with values `obj γ : A γ`** and transports `map f : obj γ ⟶ A f (obj γ')`:
 the section `γ ↦ (γ, obj γ)` of the projection, which is a section by `rfl`. -/
-def tmMk {A : ICatOpLax.{u, u}.Ty Γ} (obj : ∀ γ : Γ, A.obj (op γ))
-    (map : ∀ {γ γ' : Γ} (f : γ ⟶ γ'), obj γ ⟶ (A.map f.op).toFunctor.obj (obj γ'))
+def tmMk {A : ICatOpLax.{u, u}.Ty Γ} (obj : ∀ γ : Γ, A.obj γ)
+    (map : ∀ {γ γ' : Γ} (f : γ ⟶ γ'), obj γ ⟶ (A.mapOp f).toFunctor.obj (obj γ'))
     (map_id : ∀ γ : Γ, map (𝟙 γ) = 𝟙 (obj γ))
     (map_comp : ∀ {γ γ' γ'' : Γ} (f : γ ⟶ γ') (g : γ' ⟶ γ''),
-      map (f ≫ g) = map f ≫ (A.map f.op).toFunctor.map (map g)) : Tm(Γ, A) where
+      map (f ≫ g) = map f ≫ (A.mapOp f).toFunctor.map (map g)) : Tm(Γ, A) where
   sec := (show Γ ⥤ Γ ⋉⁻ A from
     { obj γ := (∫⁻ A).tot (obj γ)
       map f := (∫⁻ A).totalMk f (map f)

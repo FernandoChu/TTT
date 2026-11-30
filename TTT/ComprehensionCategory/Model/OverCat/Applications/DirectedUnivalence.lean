@@ -32,7 +32,7 @@ which are unique. So `A → B` is a type of the discrete model (`funDisc`), whos
 
 ## Directed univalence
 
-For `A : Γᵒᵖ ⥤ Cat.{v, v}` and a discrete `B : IDiscOb.{v, v} Γ` of level `v`, over a context
+For `A : Op' Γ ⥤ Cat.{v, v}` and a discrete `B : IDiscOb.{v, v} Γ` of level `v`, over a context
 `Γ : Cat.{v + 1, v + 1}`:
 
 * `Hom_U(A, B)` is the Hom-type of the universe `U Γ` at the codes `codeOp A` of `A`, a term of
@@ -108,7 +108,7 @@ end Disc
 
 section Small
 
-variable {Γ : Cat.{v + 1, v + 1}} (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ)
+variable {Γ : Cat.{v + 1, v + 1}} (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ)
 
 /-- **`Hom_U(A, B)`**, the Hom-type of the universe at the codes of a contravariant type `A`, a term
 of `Uᵒᵖ`, and of a discrete type `B`, of level `v`. A discrete type. -/
@@ -119,12 +119,12 @@ def homU : IDisc.{v + 1, v + 1}.Ty Γ :=
 `ULift`ed functors, by `rfl`. -/
 theorem homU_obj (γ : Γ) :
     (homU A B).toFunctor.obj γ =
-      discrete' (ULift.{v + 1} (A.obj (Opposite.op γ) ⟶ B.toFunctor.obj γ)) :=
+      discrete' (ULift.{v + 1} (A.obj γ ⟶ B.toFunctor.obj γ)) :=
   rfl
 
 /-- **`Hom_U(A, B)` is stable under substitution**, by `rfl` in the kernel. -/
 theorem homU_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (homU A B)⦃σ⦄ = homU (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B) := by
+    (homU A B)⦃σ⦄ = homU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
   kernel_rfl'
 
 /-- **The function type `A → B`**, for `A` contravariant and `B` discrete of level `v`: the
@@ -134,21 +134,21 @@ abbrev funU : IDisc.{v + 1, v + 1}.Ty Γ :=
 
 /-- **`A → B` is stable under substitution**, by `rfl` in the kernel. -/
 theorem funU_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (funU A B)⦃σ⦄ = funU (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B) := by
+    (funU A B)⦃σ⦄ = funU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
   kernel_rfl'
 
 variable {A B}
 
 /-- The functor `A γ ⥤ B γ` of a section of the constant family `B γ` over `A γ`. -/
 def secToFun {γ : Γ} (s : (funU A B).toFunctor.obj γ) :
-    A.obj (Opposite.op γ) ⥤ B.toFunctor.obj γ where
+    A.obj γ ⥤ B.toFunctor.obj γ where
   obj x := ULift.down (s.obj (ULift.up.{v + 1} x))
   map f := ULift.down (s.map (ULift.up.{v + 1} f))
   map_id x := congrArg ULift.down (s.map_id (ULift.up.{v + 1} x))
   map_comp f g := congrArg ULift.down (s.map_comp (ULift.up.{v + 1} f) (ULift.up.{v + 1} g))
 
 /-- The section of the constant family `B γ` over `A γ` of a functor `A γ ⥤ B γ`. -/
-def funToSec {γ : Γ} (F : A.obj (Opposite.op γ) ⥤ B.toFunctor.obj γ) :
+def funToSec {γ : Γ} (F : A.obj γ ⥤ B.toFunctor.obj γ) :
     (funU A B).toFunctor.obj γ where
   obj x := ULift.up.{v + 1} (F.obj (ULift.down x))
   map f := ULift.up.{v + 1} (F.map (ULift.down f))
@@ -158,22 +158,22 @@ theorem funToSec_secToFun {γ : Γ} (s : (funU A B).toFunctor.obj γ) : funToSec
   Section.ext (fun _ => rfl) fun _ => HEq.rfl
 
 /-- A functor is the functor of its section, by `rfl`. -/
-theorem secToFun_funToSec {γ : Γ} (F : A.obj (Opposite.op γ) ⥤ B.toFunctor.obj γ) :
+theorem secToFun_funToSec {γ : Γ} (F : A.obj γ ⥤ B.toFunctor.obj γ) :
     secToFun (funToSec (A := A) (B := B) F) = F :=
   rfl
 
 /-- The functor of the transport of a section along `g` is `A g ⋙ s ⋙ B g`. -/
 theorem secToFun_push {γ γ' : Γ} (g : γ ⟶ γ') (s : (funU A B).toFunctor.obj γ) :
     (secToFun (((funU A B).toFunctor.map g).toFunctor.obj s)).toCatHom =
-      A.map g.op ≫ (secToFun s).toCatHom ≫ B.toFunctor.map g :=
+      A.mapOp g ≫ (secToFun s).toCatHom ≫ B.toFunctor.map g :=
   Cat.Hom.ext (Functor.hext (fun _ => by kernel_rfl') fun _ _ _ => by kernel_rfl')
 
 /-- `Hom_U(A, B)` acts along `g` by `h ↦ A g ≫ h ≫ B g`, by `rfl`. -/
 theorem homU_map_obj {γ γ' : Γ} (g : γ ⟶ γ') (h : (homU A B).toFunctor.obj γ) :
     ((homU A B).toFunctor.map g).toFunctor.obj h =
-      (ULift.up.{v + 1} (A.map g.op ≫
-        (ULift.down h : A.obj (Opposite.op γ) ⟶ B.toFunctor.obj γ) ≫ B.toFunctor.map g) :
-        ULift.{v + 1} (A.obj (Opposite.op γ') ⟶ B.toFunctor.obj γ')) := by
+      (ULift.up.{v + 1} (A.mapOp g ≫
+        (ULift.down h : A.obj γ ⟶ B.toFunctor.obj γ) ≫ B.toFunctor.map g) :
+        ULift.{v + 1} (A.obj γ' ⟶ B.toFunctor.obj γ')) := by
   kernel_rfl'
 
 variable (A B) in
@@ -181,7 +181,7 @@ variable (A B) in
 functor, and morphisms, which are unique, to equalities. -/
 def dunivHom (γ : Γ) : (funU A B).toFunctor.obj γ ⟶ (homU A B).toFunctor.obj γ :=
   (show (funU A B).toFunctor.obj γ ⥤
-      discrete' (ULift.{v + 1} (A.obj (Opposite.op γ) ⟶ B.toFunctor.obj γ)) from
+      discrete' (ULift.{v + 1} (A.obj γ ⟶ B.toFunctor.obj γ)) from
     { obj s := ULift.up.{v + 1} (secToFun s).toCatHom
       map {_ _} α := ⟨⟨congrArg (fun s => ULift.up.{v + 1} (secToFun s).toCatHom)
         (((funU A B).isDiscrete γ).eq_of_hom α)⟩⟩
@@ -192,7 +192,7 @@ variable (A B) in
 /-- The functor from the values of `Hom_U(A, B)` to those of `A → B` at `γ`: a functor goes to its
 section. -/
 def dunivInv (γ : Γ) : (homU A B).toFunctor.obj γ ⟶ (funU A B).toFunctor.obj γ :=
-  (show discrete' (ULift.{v + 1} (A.obj (Opposite.op γ) ⟶ B.toFunctor.obj γ)) ⥤
+  (show discrete' (ULift.{v + 1} (A.obj γ ⟶ B.toFunctor.obj γ)) ⥤
       (funU A B).toFunctor.obj γ from
     { obj e := funToSec (ULift.down e).toFunctor
       map {_ _} h := eqToHom (congrArg (fun e => funToSec (ULift.down e).toFunctor) h.down.down)
@@ -222,7 +222,7 @@ theorem dunivHom_naturality {γ γ' : Γ} (g : γ ⟶ γ') :
         ULift.up.{v + 1} (secToFun (((funU A B).toFunctor.map g).toFunctor.obj s)).toCatHom := by
       kernel_rfl'
     have h₂ : ((dunivIsoApp A B γ).hom ≫ (homU A B).toFunctor.map g).toFunctor.obj s =
-        ULift.up.{v + 1} (A.map g.op ≫ (secToFun s).toCatHom ≫ B.toFunctor.map g) := by
+        ULift.up.{v + 1} (A.mapOp g ≫ (secToFun s).toCatHom ≫ B.toFunctor.map g) := by
       kernel_rfl'
     exact h₁.trans ((congrArg (ULift.up.{v + 1}) (secToFun_push g s)).trans h₂.symm)
   exact Cat.Hom.ext (Functor.hext hobj fun _ _ _ =>
@@ -238,7 +238,7 @@ def dunivIso : (funU A B).toFunctor ≅ (homU A B).toFunctor :=
 that of `σ ⋙ A` and `σ ⋙ B`, up to the equalities `funU_pull` and `homU_pull` of its functors. -/
 theorem dunivIso_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
     Functor.isoWhiskerLeft σ.toFunctor (dunivIso A B) ≍
-      dunivIso (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B) := by
+      dunivIso (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B) := by
   kernel_rfl'
 
 variable (A B) in
@@ -250,7 +250,8 @@ def dunivTmEquiv : Tm(Γ, funU A B) ≃ Tm(Γ, homU A B) :=
 /-- **The bijection is natural in `Γ`**, up to the equalities `funU_pull` and `homU_pull`. -/
 theorem dunivTmEquiv_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) (t : Tm(Γ, funU A B)) :
     (dunivTmEquiv A B t)⦃σ⦄.castTy (homU_pull A B σ) =
-      dunivTmEquiv (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B) (t⦃σ⦄.castTy (funU_pull A B σ)) := by
+      dunivTmEquiv (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
+        (t⦃σ⦄.castTy (funU_pull A B σ)) := by
   -- Stated in steps: elaborated as one term, the unification of the types times out.
   have h1 := Tm.mapEquiv_pull σ (IDisc.isoOfNatIso (dunivIso A B))
     (e' := IDisc.isoOfNatIso (X := (funU A B)⦃σ⦄) (Y := (homU A B)⦃σ⦄)

@@ -1,11 +1,11 @@
 import Displayed.Fibration.SplitFibLax
 import Displayed.Fibration.Straightening.ICatOpLax
-import Rules.Opposite
+import Rules.OpFunctor
 
 /-!
 # Straightening split fibrations
 
-The straightening of a split fibration `D` over `A` is the functor `Aᵒᵖ ⥤ Cat` of its fibres
+The straightening of a split fibration `D` over `A` is the functor `Op' A ⥤ Cat` of its fibres
 `a ↦ D.Fiber a`, with the pullback functors `pullFunctor f`. It is a functor by `rfl`, since the
 splitting laws and the functoriality of `pullMap` are rules.
 
@@ -21,18 +21,16 @@ universe v₂ u₂ v₁ u₁
 
 namespace Displayed.Fibration.Straightening
 
-open CategoryTheory Opposite Displayed
+open CategoryTheory Displayed
 
 open scoped Displayed
 
 variable {A : Cat.{v₁, u₁}} (X : SplitFibOb.{v₂, u₂} A)
 
 /-- **The straightening of a split fibration** `D`: its fibres, with the pullback functors. -/
-def straightenObj : Aᵒᵖ ⥤ Cat.{v₂, u₂} where
-  obj a := Cat.of (X.toDisplayed.Fiber a.unop)
-  map f := (X.toDisplayed.pullFunctor f.unop).toCatHom
-  map_id _ := rfl
-  map_comp _ _ := rfl
+def straightenObj : Op' A ⥤ Cat.{v₂, u₂} :=
+  Functor.mkOp (fun a => Cat.of (X.toDisplayed.Fiber a))
+    (fun f => (X.toDisplayed.pullFunctor f).toCatHom) (fun _ => rfl) (fun _ _ => rfl)
 
 variable {X}
 

@@ -9,7 +9,8 @@ isomorphism (`Cat.opFunctorInvolutive`): `Cᵒᵖᵒᵖ` is the type `Opposite (
 `opFunctor'.obj C` is instead the opposite category structure on the type of `C` itself
 (`opCategory'`), with the morphisms `y ⟶ x` of `C` as morphisms from `x` to `y`. Its double
 opposite is `C` by eta for structures and functions, and so is that of a functor. It is naturally
-isomorphic to `Cat.opFunctor`, by `op` and `unop` (`opFunctor'Iso`).
+isomorphic to `Cat.opFunctor`, by `op` and `unop` (`opFunctor'Iso`). `Op' A` is the opposite of a
+category `A` given by its type and instance, `@Cat.of A (opCategory' _)`.
 
 This file imports no rewrite rules, and must not. With the category laws as rules, the laws of
 `opCategory'` cannot be checked: in `𝟙 x ≫ f`, composed in the structure being defined, the rule
@@ -45,6 +46,41 @@ def opFunctor' : Cat.{v, u} ⥤ Cat.{v, u} where
       map_comp f g := F.toFunctor.map_comp g f }
   map_id _ := rfl
   map_comp _ _ := rfl
+
+/-- The opposite `opFunctor'.obj (Cat.of A)` of a category `A`, on the objects of `A`, whose
+morphisms `a ⟶ a'` are the morphisms `a' ⟶ a` of `A`. It is stated with `Cat.of` rather than
+`opFunctor'.obj`, to which it is equal by `rfl` (`Op'_eq`), so that instance search sees that its
+objects are those of `A`. -/
+abbrev Op' (A : Type u) [c : Category.{v} A] : Cat.{v, u} :=
+  @Cat.of A (opCategory' c)
+
+/-- `Op' A` is the opposite `opFunctor'.obj (Cat.of A)`. -/
+theorem Op'_eq (A : Type u) [Category.{v} A] : Op' A = opFunctor'.obj (Cat.of A) :=
+  rfl
+
+/-- A functor `F : Op' C ⥤ B` applied to a morphism `f : a ⟶ a'` of `C`, which is a morphism
+`a' ⟶ a` of `Op' C`. Its functor laws on the identities and composites of `C` are rules on this
+dedicated constant (`Rules/OpFunctor`), rather than on `Functor.map`, which would also see the
+categories that are their own opposites definitionally, such as those on `PUnit`. -/
+def Functor.mapOp {C : Type u} [Category.{v} C] {B : Type*} [Category B] (F : Op' C ⥤ B)
+    {a a' : C} (f : a ⟶ a') : F.obj a' ⟶ F.obj a :=
+  F.map (X := a') (Y := a) f
+
+/-- **A functor out of `Op' C`** from its action `map f : obj a' ⟶ obj a` on the morphisms
+`f : a ⟶ a'` of `C`, with its laws stated with the identities and composites of `C`. In the laws
+of the functor, `map` is applied to those of `Op' C`, which are definitionally those of `C`; as
+`map` is a variable here, no rule rewrites either side before they are compared, whereas for a
+concrete `map` the kernel would rewrite the side stated with the identities of `C` first. -/
+@[implicit_reducible]
+def Functor.mkOp {C : Type u} [Category.{v} C] {B : Type*} [Category B] (obj : C → B)
+    (map : ∀ {a a' : C}, (a ⟶ a') → (obj a' ⟶ obj a))
+    (map_id : ∀ a : C, map (𝟙 a) = 𝟙 (obj a))
+    (map_comp : ∀ {a a' a'' : C} (f : a ⟶ a') (g : a' ⟶ a''), map (f ≫ g) = map g ≫ map f) :
+    Op' C ⥤ B where
+  obj := obj
+  map {x y} f := map (a := y) (a' := x) f
+  map_id a := map_id a
+  map_comp f g := map_comp g f
 
 /-- **The opposite functor is involutive on the nose.** -/
 theorem opFunctor'_comp_opFunctor' : opFunctor'.{v, u} ⋙ opFunctor' = 𝟭 _ :=

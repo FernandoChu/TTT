@@ -7,8 +7,8 @@ import Tactic.KernelTactic
 /-!
 # Σ-types in the contravariant category model
 
-For `A : Γᵒᵖ ⥤ Cat` and `B : (Γ ⋉⁻ A)ᵒᵖ ⥤ Cat`, the unstraightenings `∫⁻ A` over `Γ` and `∫⁻ B` over
-`Γ ⋉⁻ A = (∫⁻ A).Total` are split fibrations, and so is their composite `sigmaOb A B`, that is
+For `A : Op' Γ ⥤ Cat` and `B : Op' (Γ ⋉⁻ A) ⥤ Cat`, the unstraightenings `∫⁻ A` over `Γ` and `∫⁻ B`
+over `Γ ⋉⁻ A = (∫⁻ A).Total` are split fibrations, and so is their composite `sigmaOb A B`, that is
 `(∫⁻ A).sigmaDisp (∫⁻ B)`, over `Γ` (`Displayed.sigmaSplitFib`). The Σ-type `sigma A B` is its
 straightening, which sends `γ` to the fibre of `sigmaOb A B` over `γ`.
 
@@ -36,13 +36,13 @@ namespace ComprehensionCategory.CatOpModel
 
 open CategoryTheory Opposite Displayed Displayed.Fibration.Straightening
 
-variable {Γ : Cat.{u, u}} (A : Γᵒᵖ ⥤ Cat.{u, u}) (B : (Γ ⋉⁻ A)ᵒᵖ ⥤ Cat.{u, u})
+variable {Γ : Cat.{u, u}} (A : Op' Γ ⥤ Cat.{u, u}) (B : Op' (Γ ⋉⁻ A) ⥤ Cat.{u, u})
 
 /-- The composite of the unstraightenings of `A` and `B`, a split fibration over `Γ`. -/
 def sigmaOb : SplitFibOb Γ := ⟨(∫⁻ A).sigmaDisp (∫⁻ B)⟩
 
-/-- The Σ-type `sigma A B : Γᵒᵖ ⥤ Cat`, the straightening of `sigmaOb A B`. -/
-def sigma : Γᵒᵖ ⥤ Cat.{u, u} := straightenObj (sigmaOb A B)
+/-- The Σ-type `sigma A B : Op' Γ ⥤ Cat`, the straightening of `sigmaOb A B`. -/
+def sigma : Op' Γ ⥤ Cat.{u, u} := straightenObj (sigmaOb A B)
 
 /-- `Γ ⋉⁻ A ⋉⁻ B ⟶ Γ ⋉⁻ sigma A B`: reassociate, then the inverse of the counit. -/
 def pairHom : Cat.of (Γ ⋉⁻ A ⋉⁻ B) ⟶ Cat.of (Γ ⋉⁻ CatOpModel.sigma A B) :=
@@ -87,7 +87,7 @@ end Pull
 instance preSigma : PreSigma ICatOpLax.{u, u, u, u} where
   sigma A B := CatOpModel.sigma A B
   pull_sigma σ A B := Functor.hext (fun _ => by kernel_rfl') fun _ _ f => by
-    kernel_exact heq_of_eq (congrArg Functor.toCatHom (pullFunctor_sigmaOb_pull σ A B f.unop))
+    kernel_exact heq_of_eq (congrArg Functor.toCatHom (pullFunctor_sigmaOb_pull σ A B f))
 
 /-- **The contravariant category model has Σ-types.** -/
 instance hasSigma : HasSigma ICatOpLax.{u, u, u, u} where

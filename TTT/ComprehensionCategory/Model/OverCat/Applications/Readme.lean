@@ -78,33 +78,34 @@ example {Γ : Cat.{u, u}} (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ)
   rfl
 
 /-- **Directed univalence**: `A → B` and `Hom_U(A, B)` are isomorphic. -/
-recall ComprehensionCategory.OverCat.dunivIso {Γ : Cat.{v + 1, v + 1}} (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v})
+recall ComprehensionCategory.OverCat.dunivIso {Γ : Cat.{v + 1, v + 1}} (A : Op' Γ ⥤ Cat.{v, v})
     (B : IDiscOb.{v, v} Γ) : (funU A B).toFunctor ≅ (homU A B).toFunctor
 
 /-- Both types are stable under substitution, by `rfl` in the kernel, and so is the
 isomorphism. -/
 recall ComprehensionCategory.OverCat.funU_pull {Γ : Cat.{v + 1, v + 1}}
-    (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (funU A B)⦃σ⦄ = funU (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B)
+    (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
+    (funU A B)⦃σ⦄ = funU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
 
 recall ComprehensionCategory.OverCat.homU_pull {Γ : Cat.{v + 1, v + 1}}
-    (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
-    (homU A B)⦃σ⦄ = homU (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B)
+    (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
+    (homU A B)⦃σ⦄ = homU (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
 
 recall ComprehensionCategory.OverCat.dunivIso_pull {Γ : Cat.{v + 1, v + 1}}
-    {A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ} {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
+    {A : Op' Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ} {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ) :
     Functor.isoWhiskerLeft σ.toFunctor (dunivIso A B) ≍
-      dunivIso (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B)
+      dunivIso (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
 
 /-- **Directed univalence for terms**, natural in `Γ`. -/
 recall ComprehensionCategory.OverCat.dunivTmEquiv {Γ : Cat.{v + 1, v + 1}}
-    (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) : Tm(Γ, funU A B) ≃ Tm(Γ, homU A B)
+    (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ) : Tm(Γ, funU A B) ≃ Tm(Γ, homU A B)
 
 recall ComprehensionCategory.OverCat.dunivTmEquiv_pull {Γ : Cat.{v + 1, v + 1}}
-    {A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ} {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ)
+    {A : Op' Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ} {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ)
     (t : Tm(Γ, funU A B)) :
     (dunivTmEquiv A B t)⦃σ⦄.castTy (homU_pull A B σ) =
-      dunivTmEquiv (σ.toFunctor.op ⋙ A) (SmallIDisc.pull σ B) (t⦃σ⦄.castTy (funU_pull A B σ))
+      dunivTmEquiv (Fibration.Straightening.reindex σ.toFunctor A) (SmallIDisc.pull σ B)
+        (t⦃σ⦄.castTy (funU_pull A B σ))
 
 end DirectedUnivalence
 

@@ -69,7 +69,7 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   split ones, their type formers, and models: four models over `Cat` (`Model/OverCat/`), all with
   Σ-types and unit types: the category model, with opposite types and Coquand-style universes of its
   types, of the discrete types and of the contravariant types, the contravariant category model of
-  functors `Γᵒᵖ ⥤ Cat`, with opposite types, its discrete submodel of functors into discrete
+  functors `Op' Γ ⥤ Cat`, with opposite types, its discrete submodel of functors into discrete
   categories, whose type formers the inclusion preserves strictly, and the displayed category model
   of lax normal functors into profunctors, into which the category model and the contravariant one
   are included by strict maps preserving Σ-types and unit types; with the type formers relating

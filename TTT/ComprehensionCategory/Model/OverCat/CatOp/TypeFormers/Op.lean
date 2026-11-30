@@ -4,7 +4,7 @@ import CategoryTheory.Opposite.OpFunctor
 /-!
 # Opposite types in the contravariant category model
 
-The opposite of a type `A : Γᵒᵖ ⥤ Cat` is the pointwise opposite, `Aᵒᵖ = A ⋙ opFunctor'`, where
+The opposite of a type `A : Op' Γ ⥤ Cat` is the pointwise opposite, `Aᵒᵖ = A ⋙ opFunctor'`, where
 `opFunctor' : Cat ⥤ Cat` is the strictly involutive opposite functor of `OpFunctor`. As in the
 category model (`OverCat/Cat/TypeFormers/Op.lean`), it is involutive and stable under substitution
 by `rfl`.
@@ -20,7 +20,7 @@ open CategoryTheory Displayed Displayed.Fibration.Straightening
 
 open scoped Displayed
 
-/-- The opposite type of `A : Γᵒᵖ ⥤ Cat`, pointwise: `A ⋙ opFunctor'`. -/
+/-- The opposite type of `A : Op' Γ ⥤ Cat`, pointwise: `A ⋙ opFunctor'`. -/
 def op {Γ : Cat.{u, u}} (A : ICatOpLax.{u, u}.Ty Γ) : ICatOpLax.{u, u}.Ty Γ :=
   A ⋙ opFunctor'
 

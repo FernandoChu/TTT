@@ -7,7 +7,7 @@ import Mathlib.CategoryTheory.Category.Cat.AsSmall
 
 The contravariant category model at level `v + 1` has contexts in `Cat.{v + 1, v + 1}` and types
 valued in `Cat.{v + 1, v + 1}`. The contravariant types of level `v` over the same contexts are the
-functors `Γᵒᵖ ⥤ Cat.{v, v}`, which are types of the contravariant category model by
+functors `Op' Γ ⥤ Cat.{v, v}`, which are types of the contravariant category model by
 `lift A = A ⋙ Cat.asSmallFunctor`, as in the category model (`OverCat/Cat/Small.lean`).
 
 They form a full split comprehension category `SmallICatOp` over `Cat.{v + 1, v + 1}`: a morphism
@@ -31,19 +31,19 @@ variable {Γ Δ : Cat.{v + 1, v + 1}}
 
 /-- A contravariant type of level `v` as a type of the contravariant category model: each category
 replaced by the equivalent `AsSmall` category of `Cat.{v + 1, v + 1}`. -/
-def lift (A : Γᵒᵖ ⥤ Cat.{v, v}) : ICatOpLax.{v + 1, v + 1}.Ty Γ :=
+def lift (A : Op' Γ ⥤ Cat.{v, v}) : ICatOpLax.{v + 1, v + 1}.Ty Γ :=
   A ⋙ Cat.asSmallFunctor.{v + 1}
 
 /-- `lift` commutes with substitution. -/
-theorem lift_pull (σ : Δ ⟶ Γ) (A : Γᵒᵖ ⥤ Cat.{v, v}) :
-    lift (σ.toFunctor.op ⋙ A) = (lift A)⦃σ⦄ :=
+theorem lift_pull (σ : Δ ⟶ Γ) (A : Op' Γ ⥤ Cat.{v, v}) :
+    lift (Fibration.Straightening.reindex σ.toFunctor A) = (lift A)⦃σ⦄ :=
   rfl
 
 /-- **The contravariant types of level `v`** over the contexts of level `v + 1`, displayed over
-`Cat.{v + 1, v + 1}`: the functors `Γᵒᵖ ⥤ Cat.{v, v}`, with the morphisms of the contravariant
+`Cat.{v + 1, v + 1}`: the functors `Op' Γ ⥤ Cat.{v, v}`, with the morphisms of the contravariant
 category model between their lifts. -/
 def SmallICatOp : Displayed.{v + 1, v + 1} Cat.{v + 1, v + 1} where
-  Ob Γ := Γᵒᵖ ⥤ Cat.{v, v}
+  Ob Γ := Op' Γ ⥤ Cat.{v, v}
   Hom u A B := ICatOpLax.Hom u (lift A) (lift B)
   id A := ICatOpLax.id (lift A)
   comp φ ψ := ICatOpLax.comp φ ψ
@@ -51,13 +51,13 @@ def SmallICatOp : Displayed.{v + 1, v + 1} Cat.{v + 1, v + 1} where
 namespace SmallICatOp
 
 /-- The chosen lift of `u` at `A`: that of the contravariant category model at `lift A`. -/
-def clift {A B : Cat.{v + 1, v + 1}} (u : A ⟶ B) (X : Bᵒᵖ ⥤ Cat.{v, v}) :
-    SmallICatOp.Hom u (u.toFunctor.op ⋙ X) X :=
+def clift {A B : Cat.{v + 1, v + 1}} (u : A ⟶ B) (X : Op' B ⥤ Cat.{v, v}) :
+    SmallICatOp.Hom u (Fibration.Straightening.reindex u.toFunctor X) X :=
   Fib.clift (D := ICatOpLax) u (lift X)
 
 /-- The chosen lift is cartesian, since it is in the contravariant category model and the
 morphisms are the same. -/
-def isCartesianClift {A B : Cat.{v + 1, v + 1}} (u : A ⟶ B) (X : Bᵒᵖ ⥤ Cat.{v, v}) :
+def isCartesianClift {A B : Cat.{v + 1, v + 1}} (u : A ⟶ B) (X : Op' B ⥤ Cat.{v, v}) :
     IsCartesian (D := SmallICatOp) (clift u X) :=
   let H := Fib.isCartesianClift (D := ICatOpLax) u (lift X)
   { lift := fun g _ χ => H.lift g χ
@@ -69,7 +69,7 @@ end SmallICatOp
 /-- **`SmallICatOp` is a split fibration**, reindexing by precomposition, with the chosen lifts of
 the contravariant category model. -/
 instance SmallICatOp.preSplitFib : PreSplitFib SmallICatOp.{v} where
-  pull u X := u.toFunctor.op ⋙ X
+  pull u X := Fibration.Straightening.reindex u.toFunctor X
   clift u X := SmallICatOp.clift u X
   isCartesianClift u X := SmallICatOp.isCartesianClift u X
 

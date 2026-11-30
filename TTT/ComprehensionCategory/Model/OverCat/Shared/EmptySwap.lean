@@ -2,15 +2,20 @@ import ComprehensionCategory.Model.OverCat.Cat.Basic
 import ComprehensionCategory.Model.OverCat.CatOp.Basic
 import ComprehensionCategory.Term
 import CategoryTheory.Discrete
+import ComprehensionCategory.Model.OverCat.Discrete.OpFunctor
 import Tactic.KernelTactic
 
 /-!
 # ◇-Swap: the types in the empty context
 
 The empty context `ctx₀` is the category `discrete' PUnit` with one object, terminal in `Cat`
-(`isTerminalDiscrete'PUnit`). Its opposite has one object too, so a covariant type in the empty
-context, a functor `ctx₀ ⥤ Cat`, is a contravariant one, `ctx₀ᵒᵖ ⥤ Cat`, by composing with `unop`
-(`swapTy`, inverse to `unswapTy`, `swapTyEquiv`): this is ◇-Swap-Ty.
+(`isTerminalDiscrete'PUnit`). It is its own opposite, `Op' ctx₀ = ctx₀`, by `propext`, as every
+`discrete' S` is (`op'_ctx₀`): its morphisms `x ⟶ y` and `y ⟶ x` are the proofs of `x = y` and of
+`y = x`. The contravariant types of the empty context, the functors `Op' ctx₀ ⥤ Cat`, are therefore
+the covariant ones, the functors `ctx₀ ⥤ Cat`: the two types are equal (`ty_ctx₀_eq`). This is
+◇-Swap-Ty. The equality does not compute, so it is also given by functions with the same values
+(`swapTy`, inverse to `unswapTy`, `swapTyEquiv`), and `swapTy` is the identity across it
+(`swapTy_heq`).
 
 The fibres of the category model and of the contravariant one over `ctx₀` are isomorphic, and the
 comprehensions agree on them:
@@ -25,7 +30,11 @@ comprehensions agree on them:
   The isomorphism is natural in the morphisms of the fibre (`swapExtIso_naturality`).
 * So the terms are the same (`swapTmEquiv`): this is ◇-Swap-Tm.
 
-The paper has the fibres equal. Here they are not equal by `rfl`: `A.map f` is the identity for
+The paper has the fibres equal. Their objects are (`ty_ctx₀_eq`), but not their morphisms: those
+of the category model are lax transformations (`Opfibration.Straightening.LaxTrans`), and those of
+the contravariant model oplax ones (`Fibration.Straightening.LaxTrans`), different structures,
+which only agree over `ctx₀` because their 2-cells are identities there. Nor are the context
+extensions equal by `rfl`: `A.map f` is the identity for
 every morphism `f` of `ctx₀`, which is `𝟙 ⟨⟩` by eta, but the rule `Functor.map_id` only rewrites
 `A.map (𝟙 ⟨⟩)`, and the rules rewrite `A.map (𝟙 ⟨⟩)` before the elaborator can compare it with
 `A.map f`. So the definitions take the objects of `ctx₀` apart and rewrite `f` to `𝟙 ⟨⟩`
@@ -55,30 +64,54 @@ abbrev pt₀ : ctx₀.{u} :=
 
 /-! ## Types -/
 
-/-- **◇-Swap on types**: a type of the category model in the empty context, `A : ctx₀ ⥤ Cat`, as
-a type of the contravariant one, `unop ⋙ A : ctx₀ᵒᵖ ⥤ Cat`. -/
-def swapTy (A : ICatLax.{u, u}.Ty ctx₀) : ICatOpLax.{u, u}.Ty ctx₀ where
-  obj x := A.obj x.unop
-  map f := A.map f.unop
-  map_id _ := rfl
-  map_comp {X Y Z} f g := by
-    obtain ⟨⟨⟩⟩ := X
-    obtain ⟨⟨⟩⟩ := Y
-    obtain ⟨⟨⟩⟩ := Z
-    obtain rfl : f = 𝟙 _ := Quiver.Hom.unop_inj (discrete'_hom_ext _ _)
-    obtain rfl : g = 𝟙 _ := Quiver.Hom.unop_inj (discrete'_hom_ext _ _)
-    rfl
+/-- **The empty context is its own opposite**, by `propext`: its morphisms `x ⟶ y` and `y ⟶ x` are
+the proofs of `x = y` and of `y = x`. -/
+theorem op'_ctx₀ : Op' ctx₀.{u} = ctx₀ :=
+  congrArg (@Cat.of PUnit) (DiscreteModel.opCategory'_discreteCategory' PUnit)
 
-/-- A type of the contravariant model in the empty context, `B : ctx₀ᵒᵖ ⥤ Cat`, as a type of the
-category model, `op ⋙ B : ctx₀ ⥤ Cat`. -/
+/-- **The contravariant types in the empty context are the covariant ones**: an equality of types,
+from `op'_ctx₀`. -/
+theorem ty_ctx₀_eq : ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀ :=
+  congrArg (fun C : Cat.{u, u} => C ⥤ Cat.{u, u}) op'_ctx₀
+
+/-- **◇-Swap on types**: a type of the category model in the empty context, `A : ctx₀ ⥤ Cat`, as
+a type of the contravariant one, with the same values, and the transport along the unique morphism
+of `ctx₀`. -/
+def swapTy (A : ICatLax.{u, u}.Ty ctx₀) : ICatOpLax.{u, u}.Ty ctx₀ :=
+  Functor.mkOp A.obj (fun {a a'} _ => A.map (⟨⟨Subsingleton.elim (α := PUnit) a' a⟩⟩ : a' ⟶ a))
+    (fun a => (congrArg A.map (discrete'_hom_ext _ _)).trans (A.map_id a))
+    (fun _ _ => (congrArg A.map (discrete'_hom_ext _ _)).trans (A.map_comp _ _))
+
+/-- A type of the contravariant model in the empty context as a type of the category model, with
+the same values, and the transport along the unique morphism of `ctx₀`. -/
 def unswapTy (B : ICatOpLax.{u, u}.Ty ctx₀) : ICatLax.{u, u}.Ty ctx₀ where
-  obj x := B.obj (op x)
-  map f := B.map f.op
-  map_id _ := rfl
-  map_comp f g := by
-    obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
-    obtain rfl : g = 𝟙 _ := discrete'_hom_ext _ _
-    rfl
+  obj x := B.obj x
+  map {a a'} _ := B.mapOp (⟨⟨Subsingleton.elim (α := PUnit) a' a⟩⟩ : a' ⟶ a)
+  map_id a := (congrArg B.mapOp (discrete'_hom_ext _ _)).trans (B.mapOp_id a)
+  map_comp _ _ := (congrArg B.mapOp (discrete'_hom_ext _ _)).trans (B.mapOp_comp _ _)
+
+/-- Two functors into `Cat`, out of `ctx₀` and out of a category equal to it, are heterogeneously
+equal if they are constant at the same category with identity transports. -/
+theorem heq_of_const {C : Cat.{u, u}} (h : C = ctx₀.{u}) {K : Cat.{u, u}} (F : C ⥤ Cat.{u, u})
+    (G : ctx₀.{u} ⥤ Cat.{u, u}) (hF : ∀ x, F.obj x = K) (hG : ∀ x, G.obj x = K)
+    (hFm : ∀ {x y : C} (f : x ⟶ y), F.map f ≍ 𝟙 K)
+    (hGm : ∀ {x y : ctx₀.{u}} (f : x ⟶ y), G.map f ≍ 𝟙 K) :
+    F ≍ G := by
+  subst h
+  exact heq_of_eq (CategoryTheory.Functor.hext (fun x => (hF x).trans (hG x).symm)
+    fun _ _ f => (hFm f).trans (hGm f).symm)
+
+/-- The transports of a type in the empty context are identities. -/
+theorem map_ctx₀_heq (A : ICatLax.{u, u}.Ty ctx₀.{u}) {x y : ctx₀.{u}} (f : x ⟶ y) :
+    A.map f ≍ 𝟙 (A.obj pt₀) := by
+  cases x; cases y
+  exact heq_of_eq ((congrArg A.map (discrete'_hom_ext _ _)).trans (A.map_id _))
+
+/-- **◇-Swap on types is the identity**: across the equality of types `ty_ctx₀_eq`, `swapTy A` is
+`A`. -/
+theorem swapTy_heq (A : ICatLax.{u, u}.Ty ctx₀.{u}) : swapTy A ≍ A :=
+  heq_of_const op'_ctx₀ (swapTy A) A (K := A.obj pt₀) (fun _ => rfl) (fun _ => rfl)
+    (fun {x y} _ => by cases x; cases y; exact map_ctx₀_heq A _) (map_ctx₀_heq A)
 
 /-- `unswapTy` is a left inverse of `swapTy`. -/
 theorem unswapTy_swapTy (A : ICatLax.{u, u}.Ty ctx₀) : unswapTy (swapTy A) = A := by
@@ -90,8 +123,8 @@ theorem unswapTy_swapTy (A : ICatLax.{u, u}.Ty ctx₀) : unswapTy (swapTy A) = A
 /-- `unswapTy` is a right inverse of `swapTy`. -/
 theorem swapTy_unswapTy (B : ICatOpLax.{u, u}.Ty ctx₀) : swapTy (unswapTy B) = B := by
   refine CategoryTheory.Functor.ext (F := swapTy (unswapTy B)) (G := B) (fun _ => rfl) ?_
-  rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ f
-  obtain rfl : f = 𝟙 _ := Quiver.Hom.unop_inj (discrete'_hom_ext _ _)
+  rintro ⟨⟩ ⟨⟩ f
+  obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
   rfl
 
 /-- **◇-Swap-Ty**: the covariant and the contravariant types in the empty context are the same. -/
@@ -218,9 +251,9 @@ variable {A B : ICatLax.{u, u}.Fiber ctx₀}
 /-- The square of `α : A ⟶ B` at a morphism of `ctx₀` commutes on the nose, `A f` and `B f` being
 identities. -/
 theorem swapFiberMap_obj_eq (α : A ⟶ B) {a a' : ctx₀.{u}} (f : a ⟶ a')
-    (y : (swapTy A).obj (op a')) :
-    (α.app a).obj (((swapTy A).map f.op).toFunctor.obj y) =
-      ((reindex (𝟭 _) (swapTy B)).map f.op).toFunctor.obj ((α.app a').obj y) := by
+    (y : (swapTy A).obj a') :
+    (α.app a).obj (((swapTy A).map f).toFunctor.obj y) =
+      ((reindex (𝟭 _) (swapTy B)).map f).toFunctor.obj ((α.app a').obj y) := by
   cases a; cases a'
   obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
   rfl

@@ -35,7 +35,7 @@ their conclusion a type of another, in a context of the first.
   categories. Its terms are exactly the functors `Γ ⥤ Cat.{v, v}` into discrete categories, by
   inverse maps `ElDisc` and `codeDisc`, stable under substitution: `HasUniverse ICatLax
   SmallIDisc`. And the universe `Uop Γ` of the contravariant types of level `v`, the opposite of
-  the universe `U Γ`, whose terms are exactly the functors `Γᵒᵖ ⥤ Cat.{v, v}`, by `ElOp` and
+  the universe `U Γ`, whose terms are exactly the functors `Op' Γ ⥤ Cat.{v, v}`, by `ElOp` and
   `codeOp`: `HasUniverse ICatLax SmallICatOp`. Its terms decode to types of the contravariant
   category model.
 * `Twist`: the twist of a type of the category model in context `Γ ▹ Bᵒᵖ`, a type of the
@@ -64,7 +64,7 @@ their conclusion a type of another, in a context of the first.
   (`reflAt_eq_ofSection`), it is the section of the identities of the values of `a₀`. It is stable
   under substitution, by the rules of `Cat/TermRules`.
 * `Pi`: the Π-types `Π[A] B` of the category model over the contravariant one, for `A` a
-  functor `Γᵒᵖ ⥤ Cat` and `B` a functor `Γ ⋉ A ⥤ Cat`: the functor sending `γ` to the category of
+  functor `Op' Γ ⥤ Cat` and `B` a functor `Γ ⋉ A ⥤ Cat`: the functor sending `γ` to the category of
   sections of `∫ B` over the fibre `A γ`, stable under substitution by `rfl`. Abstraction and
   application are the bijections between the terms of `B`, the sections of `∫ B`, those of the
   dependent product `piDisp A (∫ B)` and those of the unstraightening of `Π[A] B`, and abstraction
@@ -90,14 +90,15 @@ their conclusion a type of another, in a context of the first.
   projection to `Γ`, to the split opfibration `𝐩 D`, an `R`-algebra. The LARI is that of
   `a₀/A`, moved across the isomorphism; stability comes from the functoriality of the chosen
   lifts.
-* `EmptySwap`: ◇-Swap. In the empty context `ctx₀`, the category with one object, the covariant
-  and the contravariant types are the same (◇-Swap-Ty, `swapTyEquiv`), by composing with `unop`.
-  The fibres of the category model and of the contravariant one over `ctx₀` are isomorphic,
-  through the fully faithful `swapFiber`, which keeps the components of lax transformations, and
-  the comprehensions agree on them: the context extensions are isomorphic over `ctx₀`, naturally
-  (`swapExtIso`), so the terms are the same (◇-Swap-Tm, `swapTmEquiv`). The transports along the
-  morphisms of `ctx₀` are identities only after rewriting the morphisms to `𝟙`, so the fibres are
-  isomorphic rather than equal.
+* `EmptySwap`: ◇-Swap. The empty context `ctx₀`, the category with one object, is its own
+  opposite, `Op' ctx₀ = ctx₀`, by `propext`, so the contravariant types in it are the covariant
+  ones: the two types are equal (◇-Swap-Ty, `ty_ctx₀_eq`), and `swapTy`, with the same values, is
+  the identity across the equality (`swapTyEquiv`, `swapTy_heq`). The fibres of the category
+  model and of the contravariant one over `ctx₀` are isomorphic, through the fully faithful
+  `swapFiber`, which keeps the components of lax transformations, but not equal, as lax and oplax
+  transformations are different structures. The comprehensions agree on them: the context
+  extensions are isomorphic over `ctx₀`, naturally (`swapExtIso`), so the terms are the same
+  (◇-Swap-Tm, `swapTmEquiv`).
 -/
 
 universe u
@@ -198,9 +199,9 @@ recall ComprehensionCategory.OverCat.hasUniverseDisc :
     HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} SmallIDisc.{v}
 
 /-- **The universe of contravariant types is Coquand-style**: its terms are the functors
-`Γᵒᵖ ⥤ Cat.{v, v}`. It is the opposite of the universe of types. -/
+`Op' Γ ⥤ Cat.{v, v}`. It is the opposite of the universe of types. -/
 recall ComprehensionCategory.OverCat.ElOp_codeOp {Γ : Cat.{v + 1, v + 1}}
-    (A : (↑Γ)ᵒᵖ ⥤ Cat.{v, v}) : ElOp (codeOp A) = A
+    (A : Op' Γ ⥤ Cat.{v, v}) : ElOp (codeOp A) = A
 
 recall ComprehensionCategory.OverCat.codeOp_ElOp {Γ : Cat.{v + 1, v + 1}}
     (t : Tm(Γ, Uop Γ)) : codeOp (ElOp t) = t
@@ -398,6 +399,13 @@ example {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm
 end HomElim
 
 /-! ## ◇-Swap -/
+
+/-- **◇-Swap-Ty**: the contravariant types in the empty context are the covariant ones. -/
+recall ComprehensionCategory.OverCat.ty_ctx₀_eq :
+    Fibration.Straightening.ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀
+
+/-- ◇-Swap on types is the identity, across this equality. -/
+recall ComprehensionCategory.OverCat.swapTy_heq (A : ICatLax.{u, u}.Ty ctx₀.{u}) : swapTy A ≍ A
 
 /-- **◇-Swap-Ty**: the covariant and the contravariant types in the empty context are the same. -/
 recall ComprehensionCategory.OverCat.swapTyEquiv :

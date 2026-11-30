@@ -6,7 +6,7 @@ import Displayed.Fibration.Straightening.Pi
 /-!
 # Π-types of the category model over the contravariant one
 
-For a type `A : Γᵒᵖ ⥤ Cat` of the contravariant category model and a type `B : Γ ⋉ A ⥤ Cat` of the
+For a type `A : Op' Γ ⥤ Cat` of the contravariant category model and a type `B : Γ ⋉ A ⥤ Cat` of the
 category model in context `Γ ▹ A`, the total category of `∫⁻ A`, the Π-type `Π[A] B` is the
 functor `piFunctor A B : Γ ⥤ Cat`:
 
@@ -39,7 +39,7 @@ open scoped Displayed
 
 open Displayed.Opfibration.Straightening (unstraightenObj)
 
-variable {Γ : Cat.{u, u}} (A : Γᵒᵖ ⥤ Cat.{u, u}) (B : (∫⁻ A).Total ⥤ Cat.{u, u})
+variable {Γ : Cat.{u, u}} (A : Op' Γ ⥤ Cat.{u, u}) (B : (∫⁻ A).Total ⥤ Cat.{u, u})
 
 /-- The unstraightening of `B`, displayed over the total category of `∫⁻ A`. -/
 abbrev piE : Displayed.{u, u} (∫⁻ A).Total := unstraightenObj (A := Cat.of (∫⁻ A).Total) B
@@ -55,24 +55,24 @@ transport along `φ'` is the image of that of `s` along `A g φ'`. That image li
 `(𝟙, A g φ') ≫ (g, 𝟙)`, and the rules `obj_totalClift_fibreIncl` and `map_totalClift_fibreIncl`
 make it a morphism over `(g, 𝟙) ≫ (𝟙, φ')`, as required. -/
 def pushObj {γ γ' : Γ} (g : γ ⟶ γ') (s : PiFib A B γ) : PiFib A B γ' where
-  obj x' := (B.map ((∫⁻ A).totalClift g x')).toFunctor.obj (s.obj ((A.map g.op).toFunctor.obj x'))
+  obj x' := (B.map ((∫⁻ A).totalClift g x')).toFunctor.obj (s.obj ((A.mapOp g).toFunctor.obj x'))
   map {_ y'} φ' :=
-    (B.map ((∫⁻ A).totalClift g y')).toFunctor.map (s.map ((A.map g.op).toFunctor.map φ'))
+    (B.map ((∫⁻ A).totalClift g y')).toFunctor.map (s.map ((A.mapOp g).toFunctor.map φ'))
   map_id x' := by
     kernel_exact congrArg (B.map ((∫⁻ A).totalClift g x')).toFunctor.map
-      (s.map_id ((A.map g.op).toFunctor.obj x'))
+      (s.map_id ((A.mapOp g).toFunctor.obj x'))
   map_comp {_ _ z'} φ' ψ' := by
     kernel_exact congrArg (B.map ((∫⁻ A).totalClift g z')).toFunctor.map
-      (s.map_comp ((A.map g.op).toFunctor.map φ') ((A.map g.op).toFunctor.map ψ'))
+      (s.map_comp ((A.mapOp g).toFunctor.map φ') ((A.mapOp g).toFunctor.map ψ'))
 
 /-- The transport of a morphism of sections along `g`: the images of its components along the chosen
 lifts `(g, 𝟙)`. -/
 def pushHom {γ γ' : Γ} (g : γ ⟶ γ') {s t : PiFib A B γ} (α : s ⟶ t) :
     pushObj g s ⟶ pushObj g t where
-  app x' := (B.map ((∫⁻ A).totalClift g x')).toFunctor.map (α.app ((A.map g.op).toFunctor.obj x'))
+  app x' := (B.map ((∫⁻ A).totalClift g x')).toFunctor.map (α.app ((A.mapOp g).toFunctor.obj x'))
   naturality {_ y'} φ' := by
     kernel_exact congrArg (B.map ((∫⁻ A).totalClift g y')).toFunctor.map
-      (α.naturality ((A.map g.op).toFunctor.map φ'))
+      (α.naturality ((A.mapOp g).toFunctor.map φ'))
 
 /-- The transport of the sections over `A γ` along `g`, a functor to the sections over `A γ'`. -/
 def pushFunctor {γ γ' : Γ} (g : γ ⟶ γ') : PiFib A B γ ⥤ PiFib A B γ' where

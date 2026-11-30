@@ -70,7 +70,7 @@ The categories displayed over `Cat` of indexed categories and of (op)fibrations 
 
 - Objects: on the fibred side, `SplitOpfib`, `SplitFib`, `Opfib`, `Fib` after the class of the
   displayed categories (split or only cloven). On the indexed side, `I⟨target⟩`: `ICat` (functors
-  `A ⥤ Cat`), `ICatOp` (contravariant ones, `Aᵒᵖ ⥤ Cat`; `Op` is not the pointwise opposite
+  `A ⥤ Cat`), `ICatOp` (contravariant ones, `Op' A ⥤ Cat`; `Op` is not the pointwise opposite
   `F ⋙ opFunctor'`), `IDisc` (functors into discrete categories) and `IProf` (lax normal functors
   from `Aᵒᵖ` into profunctors, Mathlib's `ProfCat`).
 - Morphisms: the fibred side defines the suffix, `Lax` (any displayed functor), `Ps` (displayed
@@ -182,5 +182,12 @@ orientation. Some lessons learned in `TTT/`:
   them. `F.map g = G.map g'`, for functors `F` and `G` on different categories that are equal on
   `g`, can take seconds, while each side compared with its value is immediate: prove it as
   `(rfl : _ = value).trans rfl`.
+- Functors out of the strictly involutive opposite `Op' C` (the contravariant model) are applied to
+  the morphisms of `C` with `F.mapOp`, whose functor laws are rules (`Rules/OpFunctor`), and built
+  with `Functor.mkOp`, whose laws are stated with the identities and composites of `C`. As rules on
+  `Functor.map`, these laws also matched the functors out of categories on `PUnit`, which are their
+  own opposites definitionally, by eta, and shadowed the rules of `Rules.Functor` there; and a law
+  stated with an identity of `Op' C` but proved with one of `C` is rewritten on one side only by
+  the kernel.
 - Rules on Mathlib's lemmas are declared only in `TTT/Rules/`, and each file imports only those
   it needs, so its imports show which foreign rules it sees.

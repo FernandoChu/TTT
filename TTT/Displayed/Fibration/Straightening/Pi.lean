@@ -5,7 +5,7 @@ import Tactic.KernelTactic
 /-!
 # The dependent product along the unstraightening of a contravariant functor
 
-For `A : Γᵒᵖ ⥤ Cat` and a displayed category `E` over the total category of `∫⁻ A`, the *dependent
+For `A : Op' Γ ⥤ Cat` and a displayed category `E` over the total category of `∫⁻ A`, the *dependent
 product* `piDisp A E` is displayed over `Γ`:
 
 * an object over `γ` is a section of `E` over the fibre `A γ`, that is, a section of the reindexing
@@ -39,10 +39,10 @@ open CategoryTheory Opposite Displayed
 
 open scoped Displayed
 
-variable {Γ : Cat.{u, u}} (A : Γᵒᵖ ⥤ Cat.{u, u}) (E : Displayed.{u, u} (∫⁻ A).Total)
+variable {Γ : Cat.{u, u}} (A : Op' Γ ⥤ Cat.{u, u}) (E : Displayed.{u, u} (∫⁻ A).Total)
 
 /-- The inclusion of the fibre `A γ` into the total category of `∫⁻ A`. -/
-def fibreIncl (γ : Γ) : A.obj (op γ) ⟶ Cat.of (∫⁻ A).Total :=
+def fibreIncl (γ : Γ) : A.obj γ ⟶ Cat.of (∫⁻ A).Total :=
   Functor.toCatHom
     { obj x := (∫⁻ A).tot x
       map φ := (∫⁻ A).totalMk (𝟙 γ) φ
@@ -50,7 +50,7 @@ def fibreIncl (γ : Γ) : A.obj (op γ) ⟶ Cat.of (∫⁻ A).Total :=
       map_comp _ _ := rfl }
 
 /-- The restriction of `E` to the fibre `A γ`. -/
-abbrev fibreDisp (γ : Γ) : Displayed.{u, u} (A.obj (op γ)) :=
+abbrev fibreDisp (γ : Γ) : Displayed.{u, u} (A.obj γ) :=
   DisplayedCat.pull (fibreIncl A γ) E
 
 /-! ## Functors out of the total category
@@ -66,30 +66,30 @@ import this one, which only the Π-types of the category model need. -/
 /-- `B` of `(𝟙, A g φ')` then `(g, 𝟙)` is `B` of `(g, 𝟙)` then `(𝟙, φ')`, on objects. -/
 @[rewrite_rule]
 theorem obj_totalClift_fibreIncl (B : (∫⁻ A).Total ⥤ Cat.{u, u}) {γ γ' : Γ} (g : γ ⟶ γ')
-    {x' y' : A.obj (op γ')} (φ' : x' ⟶ y')
-    (b : B.obj ((∫⁻ A).tot ((A.map g.op).toFunctor.obj x'))) :
+    {x' y' : A.obj γ'} (φ' : x' ⟶ y')
+    (b : B.obj ((∫⁻ A).tot ((A.mapOp g).toFunctor.obj x'))) :
     (B.map ((∫⁻ A).totalClift g y')).toFunctor.obj
-        ((B.map ((fibreIncl A γ).toFunctor.map ((A.map g.op).toFunctor.map φ'))).toFunctor.obj b) =
+        ((B.map ((fibreIncl A γ).toFunctor.map ((A.mapOp g).toFunctor.map φ'))).toFunctor.obj b) =
       (B.map ((fibreIncl A γ').toFunctor.map φ')).toFunctor.obj
         ((B.map ((∫⁻ A).totalClift g x')).toFunctor.obj b) :=
-  congrArg (fun F : (∫⁻ A).tot ((A.map g.op).toFunctor.obj x') ⟶ (∫⁻ A).tot y' =>
+  congrArg (fun F : (∫⁻ A).tot ((A.mapOp g).toFunctor.obj x') ⟶ (∫⁻ A).tot y' =>
     (B.map F).toFunctor.obj b) (by kernel_rfl' :
-      (fibreIncl A γ).toFunctor.map ((A.map g.op).toFunctor.map φ') ≫ (∫⁻ A).totalClift g y' =
+      (fibreIncl A γ).toFunctor.map ((A.mapOp g).toFunctor.map φ') ≫ (∫⁻ A).totalClift g y' =
         (∫⁻ A).totalClift g x' ≫ (fibreIncl A γ').toFunctor.map φ')
 
 /-- `B` of `(𝟙, A g φ')` then `(g, 𝟙)` is `B` of `(g, 𝟙)` then `(𝟙, φ')`, on morphisms. Its
 statement is well typed by the rule `obj_totalClift_fibreIncl`. -/
 @[rewrite_rule]
 theorem map_totalClift_fibreIncl (B : (∫⁻ A).Total ⥤ Cat.{u, u}) {γ γ' : Γ} (g : γ ⟶ γ')
-    {x' y' : A.obj (op γ')} (φ' : x' ⟶ y')
-    {b c : B.obj ((∫⁻ A).tot ((A.map g.op).toFunctor.obj x'))} (α : b ⟶ c) :
+    {x' y' : A.obj γ'} (φ' : x' ⟶ y')
+    {b c : B.obj ((∫⁻ A).tot ((A.mapOp g).toFunctor.obj x'))} (α : b ⟶ c) :
     (B.map ((∫⁻ A).totalClift g y')).toFunctor.map
-        ((B.map ((fibreIncl A γ).toFunctor.map ((A.map g.op).toFunctor.map φ'))).toFunctor.map α) =
+        ((B.map ((fibreIncl A γ).toFunctor.map ((A.mapOp g).toFunctor.map φ'))).toFunctor.map α) =
       (B.map ((fibreIncl A γ').toFunctor.map φ')).toFunctor.map
         ((B.map ((∫⁻ A).totalClift g x')).toFunctor.map α) := by
-  have h := congrArg (fun F : (∫⁻ A).tot ((A.map g.op).toFunctor.obj x') ⟶ (∫⁻ A).tot y' =>
+  have h := congrArg (fun F : (∫⁻ A).tot ((A.mapOp g).toFunctor.obj x') ⟶ (∫⁻ A).tot y' =>
     (B.map F).toFunctor) (by kernel_rfl' :
-      (fibreIncl A γ).toFunctor.map ((A.map g.op).toFunctor.map φ') ≫ (∫⁻ A).totalClift g y' =
+      (fibreIncl A γ).toFunctor.map ((A.mapOp g).toFunctor.map φ') ≫ (∫⁻ A).totalClift g y' =
         (∫⁻ A).totalClift g x' ≫ (fibreIncl A γ').toFunctor.map φ')
   kernel_exact eq_of_heq (Functor.hcongr_hom h α)
 
@@ -100,10 +100,10 @@ morphism of `E` from `s (A g x')` to `t x'` over the chosen lift `(g, 𝟙)`, na
 structure PiHom {γ γ' : Γ} (g : γ ⟶ γ') (s : (fibreDisp A E γ).Section)
     (t : (fibreDisp A E γ').Section) where
   /-- The component at `x'`. -/
-  app : ∀ x' : A.obj (op γ'), s.obj ((A.map g.op).toFunctor.obj x') ⟶[(∫⁻ A).totalClift g x']
+  app : ∀ x' : A.obj γ', s.obj ((A.mapOp g).toFunctor.obj x') ⟶[(∫⁻ A).totalClift g x']
     t.obj x'
-  naturality : ∀ {x' y' : A.obj (op γ')} (φ' : x' ⟶ y'),
-    E.comp (s.map ((A.map g.op).toFunctor.map φ')) (app y') = E.comp (app x') (t.map φ')
+  naturality : ∀ {x' y' : A.obj γ'} (φ' : x' ⟶ y'),
+    E.comp (s.map ((A.mapOp g).toFunctor.map φ')) (app y') = E.comp (app x') (t.map φ')
 
 theorem PiHom.ext {γ γ' : Γ} {g : γ ⟶ γ'} {s : (fibreDisp A E γ).Section}
     {t : (fibreDisp A E γ').Section} {h k : PiHom g s t} (happ : ∀ x', h.app x' = k.app x') :
@@ -129,8 +129,8 @@ def piDisp : Displayed.{u, u} Γ where
   Hom g s t := PiHom g s t
   id s := ⟨fun x => E.id (s.obj x), fun _ => rfl⟩
   comp {_ _ _ g g' s t r} h k :=
-    ⟨fun x'' => E.comp (h.app ((A.map g'.op).toFunctor.obj x'')) (k.app x''), fun {_ _} φ =>
-      (congrArg (E.comp · (k.app _)) (h.naturality ((A.map g'.op).toFunctor.map φ))).trans
+    ⟨fun x'' => E.comp (h.app ((A.mapOp g').toFunctor.obj x'')) (k.app x''), fun {_ _} φ =>
+      (congrArg (E.comp · (k.app _)) (h.naturality ((A.mapOp g').toFunctor.map φ))).trans
         (congrArg (E.comp (h.app _) ·) (k.naturality φ))⟩
 
 variable {A E}
@@ -146,12 +146,12 @@ def piSection (S : E.Section) : (piDisp A E).Section where
       map_comp φ ψ := by
         kernel_exact S.map_comp ((∫⁻ A).totalMk (𝟙 γ) φ) ((∫⁻ A).totalMk (𝟙 γ) ψ) }
   map {γ γ'} g := ⟨fun x' => S.map ((∫⁻ A).totalClift g x'), fun {x' y'} φ' => by
-    kernel_exact (S.map_comp ((∫⁻ A).totalMk (𝟙 γ) ((A.map g.op).toFunctor.map φ'))
+    kernel_exact (S.map_comp ((∫⁻ A).totalMk (𝟙 γ) ((A.mapOp g).toFunctor.map φ'))
       ((∫⁻ A).totalClift g y')).symm.trans
       (S.map_comp ((∫⁻ A).totalClift g x') ((∫⁻ A).totalMk (𝟙 γ') φ'))⟩
   map_id γ := PiHom.ext fun x => S.map_id _
   map_comp {_ _ _} g g' := PiHom.ext fun x => by
-    kernel_exact S.map_comp ((∫⁻ A).totalClift g ((A.map g'.op).toFunctor.obj x))
+    kernel_exact S.map_comp ((∫⁻ A).totalClift g ((A.mapOp g').toFunctor.obj x))
       ((∫⁻ A).totalClift g' x)
 
 /-- The section of `E` of a section of `piDisp A E`: over `(f, φ)`, the transport in the fibre along

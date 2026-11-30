@@ -31,13 +31,13 @@ discrete model too, by `liftDisc` (`Discrete/Small`).
 ## The universe of contravariant types
 
 The category model also has a Coquand-style universe `Uop Γ` of the contravariant types of level
-`v`, the functors `Γᵒᵖ ⥤ Cat.{v, v}` (`SmallICatOp`, `CatOp/Small`): `HasUniverse ICatLax
+`v`, the functors `Op' Γ ⥤ Cat.{v, v}` (`SmallICatOp`, `CatOp/Small`): `HasUniverse ICatLax
 SmallICatOp`. It is the constant type at the opposite `opFunctor'.obj smallCat` of the category of
 small categories, which is the opposite type of the universe `U Γ` by `rfl` (`Uop_eq_op`), the
 paper's `U^op`. Its terms are the functors `Γ ⥤ opFunctor'.obj smallCat`, which are the functors
-`Γᵒᵖ ⥤ smallCat` (`unopFunctor`, with inverse `opFunctor`), with the same components: `ElOp` and
+`Op' Γ ⥤ smallCat` (`unopFunctor`, with inverse `opFunctor`), with the same components: `ElOp` and
 `codeOp` compose these with `AsSmall.down` and `AsSmall.up`. Their laws hold as for `U`, and `ElOp`
-commutes with substitution, `σ` acting on the contravariant types by `σ.op`.
+commutes with substitution, `σ` acting on the contravariant types by `reindex σ`.
 
 A term of `Uop Γ` decodes to a type of the contravariant category model, not of the category model,
 along the lift of the contravariant types of level `v` into it, a strict map of comprehension
@@ -119,21 +119,21 @@ instance hasUniverseDisc : HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} Smal
 
 /-! ## The universe of contravariant types -/
 
-/-- A functor into the opposite of a category `K` as a functor from the opposite into `K`. -/
+/-- A functor into the opposite of a category `K` as a functor from the opposite into `K`, with
+the same components. -/
 def unopFunctor {C : Type (v + 1)} [Category.{v + 1} C] {K : Cat.{v + 1, v + 1}}
-    (F : C ⥤ opFunctor'.obj K) : Cᵒᵖ ⥤ K where
-  obj x := F.obj x.unop
-  map f := F.map f.unop
-  map_id x := F.map_id x.unop
-  map_comp f g := F.map_comp g.unop f.unop
+    (F : C ⥤ opFunctor'.obj K) : Op' C ⥤ K :=
+  Functor.mkOp (fun x => F.obj x) (fun f => F.map f) (fun x => F.map_id x)
+    (fun f g => F.map_comp f g)
 
-/-- A functor from the opposite into a category `K` as a functor into the opposite of `K`. -/
-def opFunctor {C : Type (v + 1)} [Category.{v + 1} C] {K : Cat.{v + 1, v + 1}} (G : Cᵒᵖ ⥤ K) :
+/-- A functor from the opposite into a category `K` as a functor into the opposite of `K`, with
+the same components. -/
+def opFunctor {C : Type (v + 1)} [Category.{v + 1} C] {K : Cat.{v + 1, v + 1}} (G : Op' C ⥤ K) :
     C ⥤ opFunctor'.obj K where
-  obj x := G.obj (Opposite.op x)
-  map f := G.map f.op
-  map_id x := G.map_id (Opposite.op x)
-  map_comp f g := G.map_comp g.op f.op
+  obj x := G.obj x
+  map f := G.mapOp f
+  map_id x := G.mapOp_id x
+  map_comp f g := G.mapOp_comp f g
 
 /-- **The universe of contravariant types** in context `Γ`: the constant type at the opposite of the
 category of small categories. -/
@@ -146,16 +146,16 @@ theorem Uop_eq_op (Γ : Cat.{v + 1, v + 1}) : Uop Γ = (U Γ)ᵒᵖ :=
 
 /-- The contravariant type of level `v` decoded from a term `t` of the universe: its values, seen
 contravariantly. -/
-def ElOp (t : Tm(Γ, Uop Γ)) : Γᵒᵖ ⥤ Cat.{v, v} :=
+def ElOp (t : Tm(Γ, Uop Γ)) : Op' Γ ⥤ Cat.{v, v} :=
   unopFunctor (Tm.toConst t) ⋙ AsSmall.down
 
 /-- The code of a contravariant type `A` of level `v`, a term of the universe: the term of its
 values. -/
-def codeOp (A : Γᵒᵖ ⥤ Cat.{v, v}) : Tm(Γ, Uop Γ) :=
+def codeOp (A : Op' Γ ⥤ Cat.{v, v}) : Tm(Γ, Uop Γ) :=
   Tm.ofConst (opFunctor (A ⋙ AsSmall.up))
 
 /-- `ElOp` undoes `codeOp`. -/
-theorem ElOp_codeOp (A : Γᵒᵖ ⥤ Cat.{v, v}) : ElOp (codeOp A) = A :=
+theorem ElOp_codeOp (A : Op' Γ ⥤ Cat.{v, v}) : ElOp (codeOp A) = A :=
   Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl
 
 /-- `codeOp` undoes `ElOp`: a term is the term of its values. -/
@@ -169,7 +169,7 @@ theorem pull_Uop (σ : Δ ⟶ Γ) : (Uop Γ)⦃σ⦄ = Uop Δ :=
 
 /-- `ElOp` commutes with substitution. -/
 theorem ElOp_pull (σ : Δ ⟶ Γ) (t : Tm(Γ, Uop Γ)) :
-    ElOp (Γ := Δ) t⦃σ⦄ = σ.toFunctor.op ⋙ ElOp t :=
+    ElOp (Γ := Δ) t⦃σ⦄ = Displayed.Fibration.Straightening.reindex σ.toFunctor (ElOp t) :=
   (congrArg (fun F => unopFunctor F ⋙ AsSmall.down) (Tm.toConst_pull σ t)).trans
     (Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl)
 
