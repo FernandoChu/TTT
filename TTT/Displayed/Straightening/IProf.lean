@@ -124,8 +124,7 @@ theorem lmap_eq_mul {c c' : C} (f : c ⟶ c') {x x' : F.obj ⟨op c⟩} {y : F.o
 
 /-- The action of `F.obj ⟨op c'⟩` on `prof F f` by postcomposition is the composition
 constraint. The action of the coend on `(𝟙 y, u)` applies `(prof F f).obj y` to `(𝟙 x).op`, which
-the rules do not see as an identity without `Rules.Opposite`; it is rewritten to `𝟙 (op x)` here,
-as `Rules.Opposite` would slow down the files that import this one. -/
+the rules do not see as an identity, so it is rewritten to `𝟙 (op x)` here. -/
 theorem rmap_eq_mul {c c' : C} (f : c ⟶ c') {x : F.obj ⟨op c⟩} {y y' : F.obj ⟨op c'⟩}
     (k : y ⟶ y') (u : Elem F f x y) : ((prof F f).map k).app (op x) u = mul (g := 𝟙 c') u k :=
   (congrArg (((prof F f).map k).app (op x)) (mul_id f u)).symm.trans

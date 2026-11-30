@@ -24,8 +24,7 @@ inclusion of the full subcategory, and with the lift into the full subcategory f
 `codeDisc_pull`).
 
 A term `t` of the universe decodes to the type `lift (ElDisc t)` of the category model, along the
-lift of the discrete types of level `v`, a strict map of comprehension categories
-(`Displayed.decode liftDiscComprehensionMap`), and the discrete types of level `v` are types of the
+lift of the discrete types of level `v`, and the discrete types of level `v` are types of the
 discrete model too, by `liftDisc` (`Discrete/Small`).
 
 ## The universe of contravariant types
@@ -40,8 +39,7 @@ paper's `U^op`. Its terms are the functors `Γ ⥤ opFunctor'.obj smallCat`, whi
 commutes with substitution, `σ` acting on the contravariant types by `reindex σ`.
 
 A term of `Uop Γ` decodes to a type of the contravariant category model, not of the category model,
-along the lift of the contravariant types of level `v` into it, a strict map of comprehension
-categories (`Displayed.decode liftOpComprehensionMap`).
+along the lift of the contravariant types of level `v` into it (`CatOpModel.lift`, `CatOp/Small`).
 -/
 
 universe v
@@ -180,8 +178,7 @@ instance preUniverseOp : PreUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1}
   pull_univ σ := pull_Uop σ
 
 /-- **The category model has a Coquand-style universe of the contravariant types of level `v`.** A
-term decodes to a type of the contravariant category model, along the lift
-(`Displayed.decode liftOpComprehensionMap`). -/
+term decodes to a type of the contravariant category model, along the lift (`CatOpModel.lift`). -/
 instance hasUniverseOp : HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1}
     CatOpModel.SmallICatOp.{v} where
   El t := ElOp t

@@ -15,8 +15,7 @@ does over `Cat`: a morphism over `u` from `A` to `B` is a morphism of the catego
 `lift A` to `lift B`, reindexing is precomposition, and the chosen lifts are those of the category
 model, so that `SmallICat` is a split fibration whose laws hold by `rfl`. Its comprehension is that
 of the category model along `SmallICat.lift : SmallICat ⟶ ICatLax`, a fully faithful cartesian
-functor, so that `SmallICat` is a full split comprehension category, and `lift` is a strict map of
-comprehension categories (`OverCat/Maps/SmallToCat`).
+functor, so that `SmallICat` is a full split comprehension category.
 -/
 
 universe v

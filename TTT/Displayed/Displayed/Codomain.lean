@@ -6,9 +6,8 @@ import Displayed.Displayed.Basic
 The arrow category of `C`, displayed over `C` by the codomain: an object over `a` is a morphism
 `p : X ⟶ a`, and a morphism over `f : a ⟶ a'` from `p : X ⟶ a` to `q : Y ⟶ a'` is a morphism
 `h : X ⟶ Y` with `h ≫ q = p ≫ f`. The laws hold by `rfl`, since the category laws of `C` are rules
-and the equation is a proposition. For `C = Cat` it is the arrow
-category of `Cat` used in `Displayed/Straightening`. Its cartesian morphisms, the pullback
-squares, are in `Displayed/Fibration/Codomain`.
+and the equation is a proposition. For `C = Cat` it is the arrow category of `Cat` used in
+`Displayed/Straightening`.
 
 A functor `F : C ⥤ C'` acts on the codomain displayed categories (`codMap F`), by `F.map`.
 -/

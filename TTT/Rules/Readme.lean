@@ -1,6 +1,5 @@
 import Rules.Category
 import Rules.Functor
-import Rules.Opposite
 import Rules.OpFunctor
 import Rules.Bicategory
 import Rules.Pullback
@@ -14,8 +13,6 @@ Rules on Mathlib's lemmas are declared only here, and each file imports only tho
 * `Category`: the category laws, `𝟙 x ≫ f ↦ f`, `f ≫ 𝟙 y ↦ f` and right association.
 * `Functor`: the functor laws, `F.map (𝟙 x) ↦ 𝟙 (F.obj x)` and `F.map (f ≫ g) ↦ F.map f ≫ F.map g`,
   and the unit laws of composition, `𝟭 C ⋙ F ↦ F` and `F ⋙ 𝟭 D ↦ F`.
-* `Opposite`: the functor laws for functors out of Mathlib's `Aᵒᵖ`, on `(𝟙 a).op` and
-  `(f ≫ g).op`. The contravariant model no longer uses them: it indexes over `Op' A`.
 * `OpFunctor`: the functor laws for functors out of the strictly involutive opposite `Op' C`,
   applied to the identities and composites of `C` (`Functor.mapOp`).
 * `Bicategory`: the laws of locally discrete bicategories and strictly unitary lax functors.

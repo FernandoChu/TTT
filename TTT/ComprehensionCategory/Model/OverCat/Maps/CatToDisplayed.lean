@@ -1,8 +1,6 @@
 import ComprehensionCategory.Map
 import ComprehensionCategory.Model.OverCat.Cat.TypeFormers.Sigma
-import ComprehensionCategory.Model.OverCat.Cat.TypeFormers.Unit
 import ComprehensionCategory.Model.OverCat.Displayed.TypeFormers.Sigma
-import ComprehensionCategory.Model.OverCat.Displayed.TypeFormers.Unit
 import Displayed.Straightening.Equivalence
 import Tactic.KernelTactic
 
@@ -27,10 +25,6 @@ which is cartesian.
 
 So the terms of `C` are those of `catToDisp C`, with the same sections (`tmEquiv`), the rules
 Lift-Intro and Lift-Elim, and `Γ ▹ catToDisp C = Γ ▹ C` is Lift-Ext.
-
-It preserves unit types strictly, by `rfl`: the terminal displayed category of the displayed model
-is the unstraightening of the constant functor at `discrete' PUnit`
-(`OverCat/Displayed/TypeFormers/Unit`).
 
 It preserves Σ-types strictly (`catToDispComprehensionMap_preservesSigma`), but only
 propositionally. The Σ-type of the category model is the straightening of the composite
@@ -102,11 +96,6 @@ def tmEquivCatToDisp {Γ : Cat.{u, u}} (C : ICatLax.{u, u}.Ty Γ) :
 theorem ext_catToDisp {Γ : Cat.{u, u}} (C : ICatLax.{u, u}.Ty Γ) :
     Γ ▹ catToDisp C = Γ ▹ C :=
   rfl
-
-/-- **The inclusion preserves unit types strictly**, by `rfl`. -/
-theorem catToDispComprehensionMap_preservesUnit :
-    catToDispComprehensionMap.{u}.PreservesUnit where
-  obj_unit _ := rfl
 
 /-! ## Σ-types -/
 

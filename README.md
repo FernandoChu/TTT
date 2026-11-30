@@ -46,36 +46,32 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   the category itself by uniqueness of empty types. `TwistedArrow` has the twisted arrow category,
   which Example 24 of the paper is about.
 - `TwoCategory/`: 2-categories (strict bicategories), whose laws are rules, so the coherence laws
-  hold by `rfl`. `Basic` has `TwoCategory`, strict pseudofunctors and adjunctions are at the top
-  level, and there are four folders: `Constructions/` (the arrow 2-category and strict slices),
-  `Limits/` (2-pullbacks and comma objects), `Monad/` (strict 2-monads and their algebras,
-  pseudo-algebras, lax idempotent
-  2-monads, whose algebras are left adjoints of the units, colax idempotent 2-comonads, whose
-  coalgebras are right adjoints of the counits, distributive laws) and `Factorization/` (AWFSs,
-  with their chosen fillers, functorial in coalgebras and algebras; in `SplitOpfib/`, the comma
-  factorization `f = Lf ≫ Rf` is an AWFS whose 2-monad `R` is lax idempotent, with `R`-algebras
-  the split reflections, and whose 2-comonad `L` is colax idempotent, with `L`-coalgebras the
-  left adjoint right inverses; it is an AWFS on `Cat`, through comma categories; in `SplitFib/`,
-  its dual through the comma objects `B/f`).
+  hold by `rfl`. `Basic` has `TwoCategory`, strict pseudofunctors are at the top level, and there
+  are four folders: `Constructions/` (the arrow 2-category and strict slices), `Limits/`
+  (2-pullbacks and comma objects), `Monad/` (strict 2-monads and their algebras, pseudo-algebras,
+  colax idempotent 2-comonads, whose coalgebras are right adjoints of the counits, distributive
+  laws) and `Factorization/` (AWFSs, with their chosen fillers, functorial in coalgebras and
+  algebras; in `SplitOpfib/`, the comma factorization `f = Lf ≫ Rf` is an AWFS whose 2-comonad `L`
+  is colax idempotent, with `L`-coalgebras the left adjoint right inverses; it is an AWFS on `Cat`,
+  through comma categories; in `SplitFib/`, its dual through the comma objects `B/f`).
 - `Displayed/`: categories displayed over a category, in six folders: `Displayed/` (displayed
   categories in general), `Opfibration/` (including the unstraightening of functors `A ⥤ Cat`, and
   the equivalence between split opfibration structures and algebras of the comma AWFS on `Cat`, and
   the 2-category of split opfibrations over `A`, with comma objects),
-  `Fibration/` (including the codomain fibration, and split fibrations as the algebras of the dual
-  comma AWFS on `Cat`), `Straightening/`
-  (straightening–unstraightening for displayed categories, an isomorphism
+  `Fibration/` (including split fibrations as the algebras of the dual comma AWFS on `Cat`),
+  `Straightening/` (straightening–unstraightening for displayed categories, an isomorphism
   `IProf ≅ DisplayedCat` over `Cat`, where `IProf` has the lax normal functors from `Aᵒᵖ` into
   Mathlib's bicategory of profunctors `ProfCat`), `CodCatEquiv/` (the equivalence
   `DisplayedCat ≃ cod Cat` over `Cat`, taking total categories), and `Discrete/` (discrete
   opfibrations, equivalent over `Cat` to the functors into discrete categories).
 - `ComprehensionCategory/`: comprehension categories, the categories with families (CwFs) of the
   split ones, their type formers, and models: four models over `Cat` (`Model/OverCat/`), all with
-  Σ-types and unit types: the category model, with opposite types and Coquand-style universes of its
+  Σ-types: the category model, with opposite types and Coquand-style universes of its
   types, of the discrete types and of the contravariant types, the contravariant category model of
   functors `Op' Γ ⥤ Cat`, with opposite types, its discrete submodel of functors into discrete
   categories, whose type formers the inclusion preserves strictly, and the displayed category model
   of lax normal functors into profunctors, into which the category model and the contravariant one
-  are included by strict maps preserving Σ-types and unit types; with the type formers relating
+  are included by strict maps preserving Σ-types; with the type formers relating
   them, such as the Hom-types of the category model in the discrete model, of two terms or in
   context form, with Hom-Disc for discrete types under the uniqueness of empty types, the twist of
   types of the category model into types of the displayed model, which does nothing along a variable
@@ -94,9 +90,7 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   the bijection of the lemma before the Yoneda corollary, by Hom-Elim, and the Yoneda corollary,
   through it and the natural transformations as terms in an extended context. The models of
   fibrations, the displayed categories, split (op)fibrations and discrete opfibrations with their
-  total categories as comprehension, are full split comprehension categories, and the
-  unstraightenings from the four category models to them are strict maps preserving the chosen
-  lifts.
+  total categories as comprehension, are full split comprehension categories.
 - `DoubleDisplayed/`: categories doubly displayed over a displayed category, their functors,
   equivalences and fibrations, fibred equivalences (every equivalence over the identity is one), and
   dependent 2-sided fibrations with their straightening: an equivalence between dependent

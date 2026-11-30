@@ -1,6 +1,5 @@
 import ComprehensionCategory.Map
 import ComprehensionCategory.Model.OverCat.CatOp.TypeFormers.Sigma
-import ComprehensionCategory.Model.OverCat.CatOp.TypeFormers.Unit
 import ComprehensionCategory.Model.OverCat.Maps.CatToDisplayed
 
 /-!
@@ -14,11 +13,11 @@ straightening `DisplayedCat ⟶ IProf`.
 
 As for the category model (`OverCat/Maps/CatToDisplayed`), it is a strict map of comprehension
 categories over the identity of `Cat` (`catOpToDispComprehensionMap`), whose axioms hold by `rfl`,
-which gives the rules Lift-Intro, Lift-Elim and Lift-Ext, and it preserves unit types strictly, by
-`rfl`. It preserves Σ-types strictly, propositionally, as there: over `(f, φ)`, a morphism of the
-unstraightening of the straightening of `sigmaOb A B` has as second component a morphism
-`b ⟶ B(𝟙, φ) (B(f, 𝟙) b')`, into the pullback in the fibre, and one of `sigmaOb A B` a morphism
-`b ⟶ B(f, φ) b'`, and the inverse of the counit casts along the equality of these types.
+which gives the rules Lift-Intro, Lift-Elim and Lift-Ext. It preserves Σ-types strictly,
+propositionally, as there: over `(f, φ)`, a morphism of the unstraightening of the straightening of
+`sigmaOb A B` has as second component a morphism `b ⟶ B(𝟙, φ) (B(f, 𝟙) b')`, into the pullback in
+the fibre, and one of `sigmaOb A B` a morphism `b ⟶ B(f, φ) b'`, and the inverse of the counit
+casts along the equality of these types.
 
 This is the dual of `OverCat/Maps/CatToDisplayed.lean`.
 -/
@@ -85,11 +84,6 @@ def tmEquivCatOpToDisp {Γ : Cat.{u, u}} (C : ICatOpLax.{u, u}.Ty Γ) :
 theorem ext_catOpToDisp {Γ : Cat.{u, u}} (C : ICatOpLax.{u, u}.Ty Γ) :
     Γ ▹ catOpToDisp C = Γ ▹ C :=
   rfl
-
-/-- **The inclusion preserves unit types strictly**, by `rfl`. -/
-theorem catOpToDispComprehensionMap_preservesUnit :
-    catOpToDispComprehensionMap.{u}.PreservesUnit where
-  obj_unit _ := rfl
 
 /-! ## Σ-types -/
 

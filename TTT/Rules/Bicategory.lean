@@ -9,7 +9,7 @@ import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 * A strictly unitary (lax normal) functor sends identities to identities on the nose, and its unit
   is the identity. Out of `LocallyDiscrete Cᵒᵖ`, it does so on `(𝟙 c).op.toLoc` too
   (`StrictlyUnitaryLaxFunctor.map_op_id`), which `Quiver.Hom.id_toLoc` does not see as an
-  identity, as for the functors out of `Cᵒᵖ` in `Rules.Opposite`.
+  identity.
 * A prelax functor preserves identity 2-cells. The 2-cells of `LocallyDiscrete C` are built by the
   constructor `⟨p⟩` of `Discrete.Hom`; those from a 1-cell to itself are also sent to identities,
   for 2-cells that are not syntactically identities.

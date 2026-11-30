@@ -55,22 +55,32 @@ The declarations needed are those reachable from the declarations of `Paper/`, t
 and values and every rewrite rule whose head is reached (as `CollectAxioms.reachableRewriteRules`
 does in the fork). The 15 declarations of the library that the paper links to directly are among
 them. The tactics and the rules on Mathlib's lemmas (`Rules/`) do not occur in terms and are needed.
+Notations and macros do not occur in terms either, so a file that only declares them can look
+unused while it is not (`OverCat/Cat/Extension`), and a rule is counted as used as soon as its head
+is reached, so a file whose rules are on common heads can look used while it is not
+(`Factorization/SplitOpfib/Algebras`).
 
 When removing, update the `Readme`s, their `recall`s and `README.md`, and rebuild everything.
 
-### A. Files with nothing reachable (14 files, about 1230 lines): remove
+### A. Files with nothing reachable: removed
 
-- [ ] `Rules/Opposite`: imported only by `Rules/Readme`, which says that the contravariant model no
-  longer uses it.
-- [ ] Unit types: `ComprehensionCategory/TypeFormers/Unit` and the `TypeFormers/Unit` of the four
-  models (`Cat`, `CatOp`, `Discrete`, `Displayed`). The paper has no unit types (Proposition 16 is
-  about Σ-types only).
-- [ ] `OverCat/Cat/Extension` and `OverCat/CatOp/Extension`: only the notations `⋉` and `⋉⁻`,
-  which no code uses.
-- [ ] `OverCat/Maps/SmallToCat` and `OverCat/Maps/Unstraighten`.
-- [ ] `Displayed/Fibration/Codomain`.
-- [ ] `TwoCategory/Adjunction`, `TwoCategory/Monad/LaxIdempotent` (with `rLaxIdempotent` and
-  `rAlgEquiv` in `Factorization/SplitOpfib/Algebras`) and `TwoCategory/Factorization/SplitFib/Cat`.
+13 files and about 1750 lines are gone; `lake build` passes, `Paper/` is unchanged, the paper's 41
+`\leanref`s resolve, and the `Paper.*` declarations use only `propext`, `Quot.sound`,
+`Classical.choice` and `emptyUnique`.
+
+- [x] `Rules/Opposite`.
+- [x] Unit types: `ComprehensionCategory/TypeFormers/Unit`, the `TypeFormers/Unit` of the four
+  models (`Cat`, `CatOp`, `Discrete`, `Displayed`), and the `PreservesUnit` theorems of the three
+  files of `OverCat/Maps/`. The paper has no unit types (Proposition 16 is about Σ-types only).
+- [x] `OverCat/Maps/SmallToCat` and `OverCat/Maps/Unstraighten`.
+- [x] `Displayed/Fibration/Codomain`, and with it `isPullback_extMap` and `isPullback_q`
+  (`ComprehensionCategory/Basic`) and `homElimCtx_isPullback` (`OverCat/Shared/HomElim`).
+- [x] `TwoCategory/Adjunction`, `TwoCategory/Monad/LaxIdempotent` and
+  `TwoCategory/Factorization/SplitFib/Cat`. With them went `Factorization/SplitOpfib/Algebras`
+  (`rLaxIdempotent`, `rAlgEquiv`, the split reflections and `ralgEquiv`, which nothing else used),
+  `ColaxIdempotent.coalgEquiv` and `lCoalgEquiv` (`Factorization/SplitOpfib/Coalgebras`).
+- Kept: `OverCat/Cat/Extension` and `OverCat/CatOp/Extension`. Their notations `⋉` and `⋉⁻` are
+  used by the code of `Term` and `TypeFormers/Sigma`.
 
 ### B. Unused parts of needed files, not in the paper: remove
 
@@ -83,11 +93,11 @@ When removing, update the `Readme`s, their `recall`s and `README.md`, and rebuil
 - [ ] `DDCartesianFunctor` (`DoubleDisplayed/Fibration`), and `VertEquivalence` and
   `VertNatTrans` of doubly displayed categories (`DoubleDisplayed/Equivalence`).
 - [ ] The 2-pullbacks `IsPullback` (`TwoCategory/Limits/Pullback`).
-- [ ] The pseudo-algebras `PseudoAlg` and `NormalPseudoAlg` (`TwoCategory/Monad/PseudoAlgebra`).
+- [ ] The pseudo-algebras `PseudoAlg` and `NormalPseudoAlg` (`TwoCategory/Monad/PseudoAlgebra`),
+  now imported only by `TwoCategory/Monad/Readme`.
 - [ ] The colax idempotent 2-comonads and coreflections (`TwoCategory/Monad/ColaxIdempotent`), with
-  `lColaxIdempotent` and `lCoalgEquiv` (`Factorization/SplitOpfib/Coalgebras`).
-- [ ] The split reflections, `SplitReflection` and `ralgEquiv`
-  (`Factorization/SplitOpfib/Algebras`).
+  `lColaxIdempotent` (`Factorization/SplitOpfib/Coalgebras`).
+- [x] The split reflections, `SplitReflection` and `ralgEquiv`, with `Algebras` (see A).
 
 ### C. Stated in the proof of Hom-Elim, but not used: keep
 

@@ -1,14 +1,15 @@
 import Displayed.Fibration.CartesianFunctor
 import Displayed.Opfibration.RAlgebra
-import TwoCategory.Factorization.SplitFib.Cat
+import TwoCategory.Factorization.SplitFib.AWFS
+import TwoCategory.Factorization.SplitOpfib.Cat
 
 /-!
 # Split fibrations are algebras of the dual comma AWFS on `Cat`
 
-The dual of `Opfibration/RAlgebra`. The dual comma AWFS on `Cat.{u, u}`
-(`TwoCategory.Factorization.SplitFib.Cat`) factors a functor `π : T ⥤ E` through the comma
-category `E/π = Comma (𝟭 E) π` of the triples `(e, x, f : e ⟶ π x)`. An action of its 2-monad `R'`
-on `π` is a functor `E/π ⥤ T` over `E`, which pulls `x` back along `f`.
+The dual of `Opfibration/RAlgebra`. The dual comma AWFS
+(`TwoCategory.Factorization.SplitFib.AWFS`), on `Cat.{u, u}`, factors a functor `π : T ⥤ E` through
+the comma category `E/π = Comma (𝟭 E) π` of the triples `(e, x, f : e ⟶ π x)`. An action of its
+2-monad `R'` on `π` is a functor `E/π ⥤ T` over `E`, which pulls `x` back along `f`.
 
 ## The algebra of a split fibration
 

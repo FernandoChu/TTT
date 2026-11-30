@@ -15,8 +15,7 @@ As the types of level `v` (`SmallICat`), they form a comprehension category `Sma
 `lift A` to `lift B`, reindexing is precomposition, and the chosen lifts are those of the category
 model, so that `SmallIDisc` is a split fibration whose laws hold by `rfl`. Its comprehension is that
 of the category model along `SmallIDisc.lift : SmallIDisc ⟶ ICatLax`, a fully faithful cartesian
-functor, so that `SmallIDisc` is a full split comprehension category, and its lift is a strict map
-of comprehension categories (`OverCat/Maps/SmallToCat`).
+functor, so that `SmallIDisc` is a full split comprehension category.
 -/
 
 universe v

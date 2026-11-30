@@ -1,6 +1,5 @@
 import TwoCategory.Factorization.SplitFib.Basic
 import TwoCategory.Factorization.SplitFib.AWFS
-import TwoCategory.Factorization.SplitFib.Cat
 
 /-!
 # The dual comma factorization
@@ -24,8 +23,6 @@ comma AWFS are the split opfibrations; in the 2-category of split opfibrations o
   2-cell `τ'_f : 𝟙 ⟶ q'_f ≫ L'f`; and `(σ'_f, π'_f)` is a distributive law of `L'` over `R'`. The
   2-cells go the other way from those of `SplitOpfib/`, and the proofs are the same:
   extensionality into comma objects and `kernel_rfl`.
-* `Cat`: the dual comma AWFS on `Cat.{u, u}` (`Cat.splitFibAWFS`), through
-  `B/f = Comma (𝟭 B) f`, the triples `(b, a, β : b ⟶ f a)`, computed by `rfl`.
 -/
 
 open CategoryTheory
@@ -37,10 +34,6 @@ universe w v u
 /-- The dual comma factorization is an AWFS. -/
 example {B : Type u} [TwoCategory.{w, v} B] [TwoCategory.HasCommas B] : TwoCategory.AWFS B :=
   TwoCategory.splitFibAWFS B
-
-/-- The dual comma AWFS on `Cat`. -/
-example : TwoCategory.AWFS Cat.{u, u} :=
-  TwoCategory.Cat.splitFibAWFS
 
 /-- `R'` factors `f` through `B/f`: `L'f ≫ R'f = f`. -/
 recall CategoryTheory.TwoCategory.SplitFib.L_obj_hom_comp_R_obj_hom {B : Type u}

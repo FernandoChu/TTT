@@ -81,17 +81,15 @@ their conclusion a type of another, in a context of the first.
   is a functor `A γ ⥤ B γ`, and over `g` a natural transformation `B g ∘ T γ ⇒ T γ' ∘ A g`, and
   these are the sections of `∫ B` over `Γ ▹ A`. Both `Ā → B` and this bijection are stable under
   substitution.
-* `HomElim`: Hom-Elim and Hom-Comp, based at a term `a₀` of `A`. For a
-  motive `D` of the category model in context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)`, whose Hom-type is the
-  twisted one substituted along `[a₀/a]`, and which is, as in the paper, the pullback of
-  `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`, by `twistHomIso`, hence the category `a₀/A`
-  (defined on its own, and isomorphic to the context), a term `d` of `D[a₀/b, refl_a₀/f]` in
+* `HomElim`: Hom-Elim and Hom-Comp, based at a term `a₀` of `A`. For a motive `D` of the category
+  model in context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)`, whose Hom-type is the twisted one substituted
+  along `[a₀/a]`, and which is, as in the paper, substituting `a₀` in `twistHomIso`, the category
+  `a₀/A` (defined on its own, and isomorphic to the context), a term `d` of `D[a₀/b, refl_a₀/f]` in
   context `Γ` gives the term `j(f, d)` of `D`, with `j(refl_a₀, d) ≡ d`, stable under
   substitution. As in the paper, `j` is the chosen lift of the comma AWFS on `Cat` from the left
   adjoint right inverse `r : γ ↦ (γ, a₀ γ, 𝟙)`, an `L`-coalgebra whose right adjoint is the
-  projection to `Γ`, to the split opfibration `𝐩 D`, an `R`-algebra. The LARI is that of
-  `a₀/A`, moved across the isomorphism; stability comes from the functoriality of the chosen
-  lifts.
+  projection to `Γ`, to the split opfibration `𝐩 D`, an `R`-algebra. The LARI is that of `a₀/A`,
+  moved across the isomorphism; stability comes from the functoriality of the chosen lifts.
 * `EmptySwap`: ◇-Swap. The empty context `ctx₀`, the category with one object, is its own
   opposite, `Op' ctx₀ = ctx₀`, by `propext`, so the contravariant types in it are the covariant
   ones: the two types are equal (◇-Swap-Ty, `ty_ctx₀_eq`), and `swapTy`, with the same values, is
@@ -217,10 +215,10 @@ recall ComprehensionCategory.OverCat.hasUniverseOp :
     HasUniverse ICatLax.{v + 1, v + 1, v + 1, v + 1} CatOpModel.SmallICatOp.{v}
 
 /-- A term of the universe of contravariant types decodes to a type of the contravariant category
-model. -/
+model, by the lift of the contravariant types of level `v`. -/
 example {Γ : Cat.{v + 1, v + 1}} (t : Tm(Γ, Uop Γ)) :
     ICatOpLax.{v + 1, v + 1}.Ty Γ :=
-  decode liftOpComprehensionMap t
+  CatOpModel.lift (ElOp t)
 
 end Universe
 
@@ -357,12 +355,6 @@ recall ComprehensionCategory.OverCat.homElim (D : ICatLax.{u, u}.Ty (homElimCtx 
 displayed model. -/
 example : homElimCtx a₀ = (Γ ▹ A ▹ (twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄ : Cat.{u, u}) :=
   rfl
-
-/-- **Substituting `a₀` in `twistHomIso`**: the context of the motive is `a₀/A`, the pullback of
-`⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ b : A ▹ a : A` along `[a₀/a]`. -/
-recall ComprehensionCategory.OverCat.homElimCtx_isPullback {Γ : Cat.{u, u}}
-    {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)) :
-    IsPullback (homElimArrow a₀) (homElimCod a₀) (codDom A) (a₀⦃𝐩 A⦄).sec
 
 /-- **The context of the motive is the category `a₀/A`** of the tuples `(γ, b, f : a₀ γ ⟶ b)`. -/
 recall ComprehensionCategory.OverCat.homElimCtxIso {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ}

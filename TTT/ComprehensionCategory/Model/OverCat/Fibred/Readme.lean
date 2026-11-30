@@ -12,9 +12,6 @@ as non-split comprehension categories, full subcategories of `Cat^→`. Here rei
 unital and associative, so they are full split comprehension categories.
 
 * `Basic`: their comprehension structures, fullness and splitness.
-
-The category models are these models along the unstraightenings, which are strict maps of
-comprehension categories (`OverCat/Maps/Unstraighten`).
 -/
 
 universe u

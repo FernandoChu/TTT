@@ -13,8 +13,8 @@ total category, `π : X.Total ⥤ Γ`. The comprehension functor forgets the (op
 discreteness, and takes the total category (`DisplayedCat.total`). These are the *functor model*
 (up to the equivalence `DisplayedCat ≃ cod Cat`), the *split opfibration model*, the *split
 fibration model* and the *discrete opfibration model* of the paper, whose types are the
-unstraightenings of those of the displayed, covariant, contravariant and discrete category models
-(`OverCat/Maps/Unstraighten`).
+unstraightenings of those of the displayed, covariant, contravariant and discrete category
+models.
 
 The paper takes them as full subcategories of `Cat^→`, with the pullbacks as chosen lifts, which
 are not split. Here their types are displayed categories, and reindexing them is strictly unital

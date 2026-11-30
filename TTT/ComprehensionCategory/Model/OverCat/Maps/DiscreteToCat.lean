@@ -1,7 +1,6 @@
 import ComprehensionCategory.Map
 import ComprehensionCategory.Model.OverCat.Discrete.TypeFormers.Op
 import ComprehensionCategory.Model.OverCat.Discrete.TypeFormers.Sigma
-import ComprehensionCategory.Model.OverCat.Discrete.TypeFormers.Unit
 import Tactic.KernelTactic
 
 /-!
@@ -15,8 +14,7 @@ It preserves the type formers strictly, by `rfl`, since those of the discrete mo
 the category model with a proof of discreteness:
 
 * the Σ-types and the pairings (`forgetComprehensionMap_preservesSigma`);
-* the opposite types (`forgetComprehensionMap_obj_op`);
-* the unit types (`forgetComprehensionMap_preservesUnit`), and so the stars.
+* the opposite types (`forgetComprehensionMap_obj_op`).
 
 It sends a term to the term with the same section, which commutes with substitution by `rfl`
 (`forgetComprehensionMap_tmEquiv_pull`), as any strict map
@@ -51,11 +49,6 @@ theorem forgetComprehensionMap_preservesSigma : forgetComprehensionMap.{u}.Prese
 theorem forgetComprehensionMap_obj_op {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) :
     forgetComprehensionMap.toPre.obj Aᵒᵖ = (forgetComprehensionMap.toPre.obj A)ᵒᵖ :=
   rfl
-
-/-- **Forgetting the discreteness preserves unit types strictly**: the unit types of the discrete
-model are those of the category model. -/
-theorem forgetComprehensionMap_preservesUnit : forgetComprehensionMap.{u}.PreservesUnit where
-  obj_unit _ := rfl
 
 /-- **Forgetting the discreteness commutes with the substitution of terms**, as any strict map. -/
 theorem forgetComprehensionMap_tmEquiv_pull {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ)

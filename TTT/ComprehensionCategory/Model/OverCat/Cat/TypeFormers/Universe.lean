@@ -1,5 +1,6 @@
 import ComprehensionCategory.Model.OverCat.Cat.Term
-import ComprehensionCategory.Model.OverCat.Maps.SmallToCat
+import ComprehensionCategory.Model.OverCat.Discrete.Small
+import ComprehensionCategory.Model.OverCat.CatOp.Small
 import ComprehensionCategory.TypeFormers.Universe
 
 /-!
@@ -21,9 +22,8 @@ is closed by `rfl` (`pull_U`), and `El` and `code` commute with substitution (`E
 `code_pull`).
 
 A term `t` of the universe decodes to the type `lift (El t)` of the category model, which replaces
-each category by the equivalent category `AsSmall` of `Cat.{v + 1, v + 1}`, along the lift of the
-types of level `v` into the category model, a strict map of comprehension categories
-(`Displayed.decode liftComprehensionMap`).
+each category by the equivalent category `AsSmall` of `Cat.{v + 1, v + 1}`: the lift of the types
+of level `v` into the category model (`CatModel.lift`, `Cat/Small`).
 -/
 
 universe v

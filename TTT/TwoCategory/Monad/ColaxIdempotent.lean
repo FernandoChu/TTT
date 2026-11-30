@@ -1,12 +1,13 @@
 import TwoCategory.Monad.Basic
-import TwoCategory.Adjunction
+import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
+import Tactic.KernelTactic
 
 /-!
 # Colax idempotent 2-comonads
 
-The dual of lax idempotent 2-monads (`TwoCategory.Monad.LaxIdempotent`), reversing the 1-cells:
-a 2-comonad `M = (T, ε, δ)` on a 2-category `C` is *colax idempotent* if it comes with a
-modification `θ : Tε ⟶ εT`, that is 2-cells `θ x : T ε_x ⟶ ε_{T x}` natural in `x`, with
+The dual of lax idempotent 2-monads, reversing the 1-cells: a 2-comonad `M = (T, ε, δ)` on a
+2-category `C` is *colax idempotent* if it comes with a modification `θ : Tε ⟶ εT`, that is 2-cells
+`θ x : T ε_x ⟶ ε_{T x}` natural in `x`, with
 ```
   δ x ◁ θ x = 𝟙 (𝟙 (T x))        θ x ▷ ε x = 𝟙 (ε_{T x} ≫ ε_x)
 ```
@@ -21,12 +22,11 @@ counit law of a coalgebra), and for a colax idempotent `M`
 
 * `ε_x ⊣ c` with identity counit and unit `T c ◁ θ_x : 𝟙 ⟶ ε_x ≫ c` as soon as `c` is *split*,
   `c ≫ δ_x = c ≫ T c` (the coassociativity law; `Coretraction.adjunction`);
-* so the strict coalgebras are the split right adjoint right inverses (RARIs) of the counits,
-  `ε_x ⊣ c` with identity counit (`Coreflection`) and `c` split (`SplitCoreflection`):
-  `ColaxIdempotent.coalgEquiv`. The adjunction is determined by its counit.
+* so the coaction of a strict coalgebra is a split right adjoint right inverse (RARI) of the
+  counit, `ε_x ⊣ c` with identity counit (`Coreflection`) and `c` split (`SplitCoreflection`;
+  `Coalg.adjunction`).
 
-Only this strict part of `LaxIdempotent` is dualized: pseudo-coalgebras are not defined in this
-library.
+Only strict coalgebras are considered: pseudo-coalgebras are not defined in this library.
 
 ## The comonad laws as rules
 
@@ -324,21 +324,6 @@ def adjunction (K : M.ColaxIdempotent) : M.ε A.obj ⊣ A.coact :=
   A.toCoretraction.adjunction K A.coassoc
 
 end Coalg
-
-/-- **The coalgebras of a colax idempotent 2-comonad are the split RARIs**: a coalgebra structure
-on `x` is the same as a split coretraction of `ε_x` right adjoint to `ε_x` with identity
-counit. -/
-def ColaxIdempotent.coalgEquiv (K : M.ColaxIdempotent) :
-    M.Coalg ≃ Σ x : C, M.SplitCoreflection x where
-  toFun A := ⟨A.obj, ⟨A.toCoretraction, A.adjunction K, rfl⟩, A.coassoc⟩
-  invFun s := ⟨s.1, s.2.toCoretraction.coact, s.2.toCoretraction.counit, s.2.isSplit⟩
-  left_inv _ := rfl
-  right_inv := by
-    rintro ⟨x, ⟨r, adj, hε⟩, h⟩
-    change r.IsSplit at h
-    obtain rfl : adj = r.adjunction K h :=
-      Bicategory.Adjunction.ext (Adjunction.unit_eq_of_counit_eq adj (r.adjunction K h) hε) hε
-    rfl
 
 end TwoComonad
 

@@ -1,6 +1,5 @@
 import TwoCategory.Factorization.SplitOpfib.Basic
 import TwoCategory.Factorization.SplitOpfib.AWFS
-import TwoCategory.Factorization.SplitOpfib.Algebras
 import TwoCategory.Factorization.SplitOpfib.Coalgebras
 import TwoCategory.Factorization.SplitOpfib.Cat
 
@@ -8,11 +7,9 @@ import TwoCategory.Factorization.SplitOpfib.Cat
 # The comma factorization
 
 In a 2-category `B` with comma objects, every 1-cell factors as `f = Lf ≫ Rf` through `f/B`, the
-comma object of `f` and `𝟙 B`. This is an AWFS, whose 2-monad `R` is lax idempotent and whose
-2-comonad `L` is colax idempotent. The folder is named after its `R`-algebras: in `Cat` they are
-the split opfibrations (`Displayed/Opfibration/RAlgebraEquiv`), and in any 2-category with comma
-objects the split reflections of `Lf` over the codomain (`Algebras`), the split opfibrations in
-Street's sense.
+comma object of `f` and `𝟙 B`. This is an AWFS, whose 2-comonad `L` is colax idempotent. The
+folder is named after its `R`-algebras: in `Cat` they are the split opfibrations
+(`Displayed/Opfibration/RAlgebraEquiv`).
 
 * `Basic`: the factorization, as strict 2-functors `L R : Arr B ⥤ Arr B` (Mathlib's
   `StrictPseudofunctor`). Squares and their 2-cells act on `f/B` by the 1- and 2-dimensional
@@ -26,12 +23,8 @@ Street's sense.
   2-categories of strict (co)algebras are `RAlg B` and `LCoalg B`. The laws are proved by
   extensionality into comma objects and `kernel_rfl`; a few equations about these 1- and 2-cells
   are proved first and made rules.
-* `Algebras`: `R` is lax idempotent (`rLaxIdempotent`), and `R`-algebras are split reflections:
-  of the units `(Lf, 𝟙)` in `Arr B` (`rAlgEquiv`), and of `Lf` in the slice over the codomain
-  (`ralgEquiv`).
-* `Coalgebras`: dually, `L` is colax idempotent (`lColaxIdempotent`), so `L`-coalgebras are the
-  split coreflections of the counits `(𝟙, Rf)` in `Arr B` (`lCoalgEquiv`), and `L`-coalgebras are
-  the left adjoint right inverses (LARIs): a retraction `r` of `f` with a counit `ε : r ≫ f ⟶ 𝟙`
+* `Coalgebras`: `L` is colax idempotent (`lColaxIdempotent`), and `L`-coalgebras are the left
+  adjoint right inverses (LARIs): a retraction `r` of `f` with a counit `ε : r ≫ f ⟶ 𝟙`
   making `f ⊣ r` with identity unit (`lcoalgEquiv`). A square commuting with the retractions and
   the counits of two LARIs is a morphism of their coalgebras (`Arr.Lari.Hom.toLCoalgHom`).
 * `Cat`: `Cat.{u, u}` has comma objects, Mathlib's comma categories (`Cat.hasCommas`), so the
@@ -50,24 +43,10 @@ open CategoryTheory TwoCategory
 example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] : AWFS B :=
   splitOpfibAWFS B
 
-/-- `R` is a lax idempotent 2-monad on the arrow 2-category. -/
-example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] : (rMonad (B := B)).LaxIdempotent :=
-  rLaxIdempotent
-
-/-- `R`-algebras are split reflections of `Lf` over the codomain. -/
-example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] :
-    RAlg B ≃ Σ f : Arr B, f.SplitReflection :=
-  ralgEquiv
-
 /-- `L` is a colax idempotent 2-comonad on the arrow 2-category. -/
 example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] :
     (lComonad (B := B)).ColaxIdempotent :=
   lColaxIdempotent
-
-/-- `L`-coalgebras are the split coreflections of the counits. -/
-example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] :
-    LCoalg B ≃ Σ f : Arr B, (lComonad (B := B)).SplitCoreflection f :=
-  lCoalgEquiv
 
 /-- The comma AWFS on `Cat`. -/
 example : AWFS Cat.{u, u} :=

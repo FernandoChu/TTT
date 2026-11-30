@@ -1,6 +1,5 @@
 import TwoCategory.Basic
 import TwoCategory.StrictPseudofunctor
-import TwoCategory.Adjunction
 import TwoCategory.Constructions.Readme
 import TwoCategory.Limits.Readme
 import TwoCategory.Monad.Readme
@@ -17,18 +16,15 @@ Strict bicategories, whose laws are rules and hold by `rfl`. Each folder has a `
   `rfl`. (Rules can't be stated for `[Bicategory B] [Bicategory.Strict B]`, since the `Strict`
   instance would not occur in their left-hand sides.) `Cat` is a 2-category (`Cat.twoCategory`).
 * `StrictPseudofunctor`: the whiskered forms of the laws of strict pseudofunctors, as rules.
-* `Adjunction`: adjunctions in a 2-category, whose triangle laws lose their unitors and
-  associators; an adjunction is determined by its counit.
 * `Constructions/`: the arrow 2-category `Arr B` and the strict slice `Slice b`.
 * `Limits/`: 2-pullbacks and comma objects.
-* `Monad/`: strict 2-monads with their 2-categories of algebras,
-  pseudo-algebras, lax idempotent 2-monads, whose pseudo-, normal pseudo- and strict algebras are
-  left adjoints of the units, colax idempotent 2-comonads, whose strict coalgebras are right
-  adjoints of the counits, and distributive laws of a 2-comonad over a 2-monad.
+* `Monad/`: strict 2-monads with their 2-categories of algebras, pseudo-algebras, colax
+  idempotent 2-comonads, whose strict coalgebras are right adjoints of the counits, and
+  distributive laws of a 2-comonad over a 2-monad.
 * `Factorization/`: AWFSs, with their chosen diagonal fillers, functorial in coalgebras and
   algebras, and in `SplitOpfib/` the comma factorization `f = Lf ≫ Rf` through `f/B`, an AWFS whose
-  2-monad `R` is lax idempotent and whose 2-comonad `L` is colax idempotent, with coalgebras the
-  left adjoint right inverses; on `Cat`, through comma categories.
+  2-comonad `L` is colax idempotent, with coalgebras the left adjoint right inverses; on `Cat`,
+  through comma categories.
 -/
 
 universe v u

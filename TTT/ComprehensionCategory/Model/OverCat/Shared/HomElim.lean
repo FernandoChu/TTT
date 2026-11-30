@@ -1,6 +1,5 @@
 import ComprehensionCategory.Model.OverCat.Shared.HomIntro
 import Displayed.Opfibration.RAlgebra
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!
 # Hom-elimination
@@ -26,9 +25,8 @@ of the rules are those of the internal language, built from the comprehension st
 * The type `Γ ▹ b : A ⊢ Homₐ(ā₀, b)` is the twist of the Hom-type `Γ ▹ b : A ▹ a : A ⊢ Homₐ(ā, b)`
   (`Shared/Twist`, `Shared/HomIntro`) substituted along it. The context `homElimCtx a₀` that it
   extends, in the displayed model, is obtained as in the paper by substituting `a₀` in the
-  isomorphism `twistHomIso : Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b) ≅ Γ ▹ A^→` (`Shared/TwistHom`): it
-  is the pullback of the fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ A ▹ A` along `[a₀/a]`
-  (`homElimCtx_isPullback`), the substitution square of `[a₀/a]` pasted with `twistHomIso`, through
+  isomorphism `twistHomIso : Γ ▹ b : A ▹ a : A ▹ f : Homₐ(ā, b) ≅ Γ ▹ A^→` (`Shared/TwistHom`):
+  the substitution along `[a₀/a]` followed by `twistHomIso` is
   `homElimArrow a₀ : (γ, b, f) ↦ (γ, f)`. So its objects are the tuples `(γ, b, f : a₀ γ ⟶ b)`, and
   its morphisms the tuples `(θ, β, e)` with `e` a proof of `A θ f ≫ β = a₀ θ ≫ f'`, the commutative
   square of their image in `Γ ▹ A^→`, a morphism of arrows with components `a₀ θ` and `β`
@@ -138,17 +136,6 @@ substitution `𝐪([a₀/a], Homₐ(ā, b))` into the context of the twisted Hom
 def homElimArrow : homElimCtx a₀ ⟶ Γ ▹ arrowTy A :=
   𝐪((a₀⦃𝐩 A⦄).sec, twist (homFunctor A)) ≫ (twistHomIso A).hom
 
-/-- **Substituting `a₀` in `twistHomIso`**: the context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` is the
-pullback of the fibrewise `⟨cod, dom⟩ : Γ ▹ A^→ ⟶ Γ ▹ b : A ▹ a : A` along `[a₀/a]`, the category
-`a₀/A` of the arrows of the `A γ` out of `a₀ γ`: the substitution square of `[a₀/a]`, pasted with
-`twistHomIso`, which lies over `Γ ▹ b : A ▹ a : A`. -/
-theorem homElimCtx_isPullback :
-    IsPullback (homElimArrow a₀) (homElimCod a₀) (codDom A) (a₀⦃𝐩 A⦄).sec := by
-  have := (isPullback_q _ (a₀⦃𝐩 A⦄).sec (twist (homFunctor A))).paste_horiz
-    (IsPullback.of_horiz_isIso (fst := (twistHomIso A).hom) (g := 𝟙 _)
-      ⟨(twistHomIso_hom_codDom A).trans (Category.comp_id _).symm⟩)
-  rwa [Category.comp_id] at this
-
 /-- **The morphisms of `a₀/A`**: a morphism `(θ, β) : (γ, b, f) ⟶ (γ', b', f')` of the context
 makes the square `A θ f ≫ β = a₀ θ ≫ f'` commute, as its image in `Γ ▹ A^→` is a morphism of
 arrows from `A θ f` to `f'`, with components `a₀ θ` and `β`. -/
@@ -241,7 +228,7 @@ def ofCoslice : Coslice A a₀ ⥤ homElimCtx a₀ where
   map_comp _ _ := by kernel_rfl'
 
 /-- **The context `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` is the category `a₀/A`**, as in the paper,
-substituting `a₀` in `twistHomIso` (`homElimCtx_isPullback`, `homElimCtx_w`). The two functors
+substituting `a₀` in `twistHomIso` (`homElimArrow`, `homElimCtx_w`). The two functors
 only re-bracket the tuples `(γ, b, f)` and `(θ, β, e)`, and are inverse in the kernel. -/
 def homElimCtxIso : homElimCtx a₀ ≅ Cat.of (Coslice A a₀) where
   hom := (toCoslice a₀).toCatHom

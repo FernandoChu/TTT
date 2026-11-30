@@ -1,7 +1,6 @@
 import ComprehensionCategory.Model.OverCat.Displayed.Basic
 import ComprehensionCategory.Model.OverCat.Displayed.Term
 import ComprehensionCategory.Model.OverCat.Displayed.TypeFormers.Sigma
-import ComprehensionCategory.Model.OverCat.Displayed.TypeFormers.Unit
 
 /-!
 # The displayed category model
@@ -12,8 +11,7 @@ the categories displayed over `Γ` in Bénabou's sense. Its comprehension functo
 equivalence `IProf ≃ DisplayedCat ≃ cod Cat` over `Cat`, so the context extension `Γ ▹ F` is
 the total category of the unstraightening of `F`. It is full and split: a split replacement of the
 codomain comprehension category `cod Cat`. It has Σ-types: `Σ[F] G` is the straightening of the
-composite of the unstraightenings of `F` and `G`. It has unit types, the straightenings of the
-terminal displayed categories.
+composite of the unstraightenings of `F` and `G`.
 
 * `Basic`: the comprehension functor `unstraighten ⋙ᵥ DisplayedCat.total`, which preserves cartesian
   morphisms and is fully faithful, as a composite of equivalences.
@@ -23,8 +21,6 @@ terminal displayed categories.
   projection and the morphisms `𝐪` of `straightenObj D` are those of the total category of `D`.
 * `TypeFormers/Sigma`: Σ-types, whose pairing reassociates the pairs, since unstraightening undoes
   straightening on the nose.
-* `TypeFormers/Unit`: unit types, the straightenings of the terminal displayed categories
-  `unitDisp Γ`, whose η holds by `rfl`.
 -/
 
 universe u
@@ -44,6 +40,3 @@ recall ComprehensionCategory.OverCat.DisplayedModel.compr :
 
 /-- **The displayed category model has Σ-types.** -/
 recall ComprehensionCategory.OverCat.DisplayedModel.hasSigma : HasSigma IProf.{u, u, u}
-
-/-- **The displayed category model has unit types.** -/
-recall ComprehensionCategory.OverCat.DisplayedModel.hasUnit : HasUnit IProf.{u, u, u}

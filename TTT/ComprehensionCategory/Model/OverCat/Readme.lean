@@ -14,18 +14,18 @@ Four full split comprehension categories over `Cat`, one folder each, with a `Re
 
 * `Cat/`: the category model `ICatLax`, whose types in context `Γ` are the functors `Γ ⥤ Cat`, and
   whose context extension `Γ ▹ A` is the total category of the unstraightening of `A`. It has
-  Σ-types, unit types, opposite types, and a Coquand-style universe of the types of a lower
-  level, the functors into smaller categories, which form a comprehension category `SmallICat`.
+  Σ-types, opposite types, and a Coquand-style universe of the types of a lower level, the
+  functors into smaller categories, which form a comprehension category `SmallICat`.
 * `CatOp/`: the contravariant category model `ICatOpLax`, whose types in context `Γ` are the
   functors `Op' Γ ⥤ Cat`, and whose context extension is the total category of the unstraightening,
-  a split fibration. It mirrors `Cat/`: it has Σ-types, unit types and opposite types, and its
+  a split fibration. It mirrors `Cat/`: it has Σ-types and opposite types, and its
   types of a lower level form a comprehension category `SmallICatOp`.
 * `Discrete/`: the discrete model `IDisc`, the full sub-comprehension category of the category
-  model on the functors into discrete categories. It has Σ-types, unit types and opposite types,
-  those of the category model. A discrete type is its own opposite, by uniqueness of empty types.
+  model on the functors into discrete categories. It has Σ-types and opposite types, those of
+  the category model. A discrete type is its own opposite, by uniqueness of empty types.
 * `Displayed/`: the displayed category model `IProf`, whose types are the lax normal functors
   from `Γᵒᵖ` into profunctors, with the equivalence `IProf ≃ cod Cat` as comprehension functor. It
-  has Σ-types and unit types.
+  has Σ-types.
 
 Their types are indexed categories. Those of the four models of fibrations are their
 unstraightenings:
@@ -53,12 +53,8 @@ Two more folders relate them:
   up to isomorphism and the same terms (◇-Swap).
 * `Maps/`: maps of comprehension categories between the models, and their preservation of type
   formers: forgetting the discreteness is a strict map from the discrete model to the category
-  model, preserving Σ-types, unit types and opposite types, and the lifts of the types of a lower
-  level into the category model, and of the contravariant types into the contravariant one, are
-  strict maps, along which the terms of the universes decode. The
-  category model and the contravariant one are included into the displayed model by strict maps
-  preserving Σ-types and unit types. The unstraightenings are strict maps from the four category
-  models to the models of fibrations, preserving the chosen lifts.
+  model, preserving Σ-types and opposite types, and the category model and the contravariant one
+  are included into the displayed model by strict maps preserving Σ-types.
 
 One folder uses them:
 

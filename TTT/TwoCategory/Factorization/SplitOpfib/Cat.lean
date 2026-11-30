@@ -1,4 +1,3 @@
-import TwoCategory.Factorization.SplitOpfib.Algebras
 import TwoCategory.Factorization.SplitOpfib.Coalgebras
 import TwoCategory.Factorization.Lifting
 

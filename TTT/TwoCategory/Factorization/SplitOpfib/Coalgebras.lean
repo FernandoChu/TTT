@@ -6,7 +6,7 @@ import TwoCategory.Monad.ColaxIdempotent
 
 Let `f : A ⟶ B` be a 1-cell of a 2-category with comma objects, factored as `f = Lf ≫ Rf` through
 `f/B` (`TwoCategory.Factorization.SplitOpfib.Basic`), with legs `q_f : f/B ⟶ A` and
-`Rf : f/B ⟶ B` and universal 2-cell `ν_f : q_f ≫ f ⟶ Rf`. This file is dual to `Algebras.lean`.
+`Rf : f/B ⟶ B` and universal 2-cell `ν_f : q_f ≫ f ⟶ Rf`.
 
 ## `L` is colax idempotent
 
@@ -16,16 +16,15 @@ with `θ_f = (𝟙, ξ_f) : L(ε_f) ⟶ ε_{Lf}`. Here `L(ε_f) = (𝟙, commaMa
 `ε_{Lf} = (𝟙, R(Lf))` sends it to `x`; `ξ_f` is induced by `ν_{Lf} ▷ q_f`, the first component of
 `φ`, and the identity. The laws of `θ` hold by the universal property of `f/B`, in the kernel; the
 naturality of `ε` mapped by `commaMap` is made a rule (`commaMap_L_map_comp_commaMap_ε`), as
-`commaMap_comp` splits its two sides differently. So the strict `L`-coalgebras are the split
-coreflections of the counits `(𝟙, Rf)` in `Arr B` (`lCoalgEquiv`).
+`commaMap_comp` splits its two sides differently.
 
 ## LARIs
 
 A *left adjoint right inverse* (LARI) of `f` (`Arr.Lari`) is a retraction `r : B ⟶ A`,
 `f ≫ r = 𝟙`, with a counit `ε : r ≫ f ⟶ 𝟙` making `f ⊣ r` with identity unit (`Lari.adj`): the
-triangle laws are `f ◁ ε = 𝟙` and `ε ▷ r = 𝟙`. As for `Arr.LRetraction`, the equation of 1-cells
-is a rule field of a first structure (`Arr.Retraction`), so that the triangle laws are stated
-without transport; they are rules too. **An `L`-coalgebra structure on `f` is the same as a LARI**
+triangle laws are `f ◁ ε = 𝟙` and `ε ▷ r = 𝟙`. The equation of 1-cells is a rule field of a first
+structure (`Arr.Retraction`), so that the triangle laws are stated without transport; they are
+rules too. **An `L`-coalgebra structure on `f` is the same as a LARI**
 (`lcoalgEquiv : LCoalg B ≃ Σ f : Arr B, f.Lari`):
 
 * a coaction satisfying the counit law is a square `(𝟙, s) : f ⟶ Lf` with `s ≫ Rf = 𝟙`
@@ -207,11 +206,6 @@ def lColaxIdempotent : (lComonad (B := B)).ColaxIdempotent where
   θ_naturality := by arr_ext
   δ_whiskerLeft_θ := by arr_ext
   θ_whiskerRight_ε := by arr_ext
-
-/-- The strict `L`-coalgebras are the split coreflections of the counits `(𝟙, Rf) : Lf ⟶ f` in
-`Arr B`, by colax idempotence. -/
-def lCoalgEquiv : LCoalg B ≃ Σ f : Arr B, (lComonad (B := B)).SplitCoreflection f :=
-  lColaxIdempotent.coalgEquiv
 
 omit [HasCommas B] in
 /-- Comma cones with the same legs and equal 2-cells are equal. -/

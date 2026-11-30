@@ -1,4 +1,6 @@
-import Displayed.Fibration.Codomain
+import Displayed.Displayed.Codomain
+import Displayed.Fibration.Basic
+import Mathlib.CategoryTheory.LocallyCartesianClosed.ChosenPullbacksAlong
 
 /-!
 # Comprehension categories
@@ -30,7 +32,7 @@ We provide:
 * `Comprehension.comap`: a comprehension structure pulled back along a vertical functor that
   preserves cartesian morphisms;
 * the extended context `D.ext A`, the projection `D.proj A : D.ext A ⟶ Γ`, and the morphism
-  `D.q σ A : D.ext (D.pull σ A) ⟶ D.ext A` with its pullback square (`isPullback_q`);
+  `D.q σ A : D.ext (D.pull σ A) ⟶ D.ext A` with its commuting square (`q_proj`);
 * over a split fibration, the rule that substitution commutes with weakening,
   `A⦃𝐩 B⦄⦃𝐪(σ, B)⦄ = A⦃σ⦄⦃𝐩 B⦃σ⦄⦄` (`pull_q_pull_proj`).
 
@@ -155,11 +157,6 @@ theorem extMap_comp {a'' : C} {f : a ⟶ a'} {g : a' ⟶ a''} {x : D.Ob a} {y : 
     {z : D.Ob a''} (φ : x ⟶[f] y) (ψ : y ⟶[g] z) :
     D.extMap (φ ≫ᵈ ψ) = D.extMap φ ≫ D.extMap ψ := rfl
 
-/-- The image of a cartesian morphism is a pullback square. -/
-theorem isPullback_extMap {f : a ⟶ a'} {x : D.Ob a} {y : D.Ob a'} {φ : x ⟶[f] y}
-    (H : IsCartesian φ) : IsPullback (D.extMap φ) (D.proj x) (D.proj y) f :=
-  cod.isPullback_of_isCartesian (D.isCartesianComprMap H)
-
 /-- The morphism `D.q σ x : D.ext (D.pull σ x) ⟶ D.ext x` over `σ : a ⟶ a'`, the image of the
 chosen lift. -/
 def q (σ : a ⟶ a') (x : D.Ob a') : D.ext (D.pull σ x) ⟶ D.ext x := D.extMap (D.clift σ x)
@@ -239,10 +236,6 @@ variable (D : Displayed.{v₂, u₂} C) [Fib D] [Comprehension D] {Δ Γ : C}
 
 theorem q_proj (σ : Δ ⟶ Γ) (A : D.Ty Γ) : 𝐪(σ, A) ≫ 𝐩 A = 𝐩 A⦃σ⦄ ≫ σ :=
   D.extMap_proj (D.clift σ A)
-
-/-- **Substitution is pullback**: `Δ ▹ A⦃σ⦄` is the pullback of `𝐩 A` along `σ`. -/
-theorem isPullback_q (σ : Δ ⟶ Γ) (A : D.Ty Γ) : IsPullback 𝐪(σ, A) 𝐩 A⦃σ⦄ (𝐩 A) σ :=
-  D.isPullback_extMap (D.isCartesianClift σ A)
 
 end Substitution
 

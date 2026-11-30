@@ -18,8 +18,7 @@ import TwoCategory.Factorization.SplitFib.Readme
   coalgebras and of algebras.
 * `SplitOpfib/`: the main example, the AWFS of split opfibrations. In a 2-category with comma
   objects, every 1-cell factors as `f = Lf ≫ Rf` through `f/B`, the comma object of `f` and `𝟙 B`;
-  this is an AWFS whose 2-monad `R` is lax idempotent, and `R`-algebras are split reflections, the
-  split opfibrations in `Cat`.
+  this is an AWFS whose `R`-algebras in `Cat` are the split opfibrations.
 * `SplitFib/`: its dual, through `B/f`, the comma object of `𝟙 B` and `f`, an AWFS whose
   `R'`-algebras in `Cat` are the split fibrations.
 -/
