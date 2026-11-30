@@ -25,8 +25,8 @@ stability under substitution (`pull_homDiscAt`) follows from that of `homAt`.
 
 **Hom-Disc** (`eq_of_homDiscAt`): two terms `a b : Tm(Γ, A)` of a discrete type with a term of
 `homDiscAt a b` are equal. The Hom-type of the paper takes `a` as a term of `Aᵒᵖ`, which is `A` by
-op-Disc. This needs uniqueness of empty types (`EmptyUnique`, in `Logic/EmptyUnique`), a hypothesis
-of the theorem, through which `a` is transported to a term of `Aᵒᵖ` (`Tm.toOp`). Through
+op-Disc. This needs uniqueness of empty types (the axiom `emptyUnique`, in `Logic/EmptyUnique`),
+through which `a` is transported to a term of `Aᵒᵖ` (`Tm.toOp`). Through
 `homDiscAt_eq`, the term of the Hom-type is one of `homAt` in the category model
 (`eq_of_homAt_disc`). At each `γ`, its value is a morphism from the value of `a` to that of `b` in
 the discrete category `A γ`, so these values are equal; the sections of `a` and `b` then agree on
@@ -36,12 +36,11 @@ values are compared up to the transports and to the first components of the sect
 
 **Reflexivity**: conversely, if the values of `a` and `b` agree, `homDiscAt a b` has a term
 (`homDiscAtRefl`), whose value at `γ` is the `eqToHom` of their equality, and whose transports are
-unique, the morphisms of discrete categories. In particular, if empty types are unique, a term `t`
-of a discrete type gives a term of `homDiscAt (Tm.toOp hE t) t` (`homDiscRefl`), and the transport
-`Tm.toOp hE` commutes with substitution (`toOp_pull`). The reflexivity `Refl_t` of the paper is
-instead Hom-Intro at `t` (`Shared/HomIntro`), a term of the twisted Hom-type, which is this
-Hom-type by Twist-Disc (`Shared/TwistDisc`), with the axiom of uniqueness of empty types;
-`homDiscRefl` needs only the hypothesis.
+unique, the morphisms of discrete categories. In particular, a term `t` of a discrete type gives a
+term of `homDiscAt (Tm.toOp t) t` (`homDiscRefl`), and the transport `Tm.toOp` commutes with
+substitution (`toOp_pull`). The reflexivity `Refl_t` of the paper is instead Hom-Intro at `t`
+(`Shared/HomIntro`), a term of the twisted Hom-type, which is this Hom-type by Twist-Disc
+(`Shared/TwistDisc`), through the op-Disc rules; `homDiscRefl` does not need these rules.
 -/
 
 universe u
@@ -127,9 +126,9 @@ theorem pull_homDiscAt {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : IDisc.{u, u}.Ty �
     ((pull_homAt σ (forgetComprehensionMap.tmEquiv a) (forgetComprehensionMap.tmEquiv b)).trans
       (homDiscAt_eq (A := A⦃σ⦄) a⦃σ⦄ b⦃σ⦄).symm)
 
-/-- A term of a discrete type `A` as a term of `Aᵒᵖ`, if empty types are unique (op-Disc). -/
-def Tm.toOp (hE : EmptyUnique.{u}) {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, A)) : Tm(Γ, Aᵒᵖ) :=
-  a.castTy (op_eq_self hE A).symm
+/-- A term of a discrete type `A` as a term of `Aᵒᵖ`, by op-Disc. -/
+def Tm.toOp {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, A)) : Tm(Γ, Aᵒᵖ) :=
+  a.castTy (op_eq_self A).symm
 
 /-- The values of a transported term of the category model are those of the term. -/
 theorem castTy_sec_obj_snd {A B : ICatLax.{u, u}.Ty Γ} (h : A = B) (t : Tm(Γ, A)) (γ : Γ) :
@@ -156,9 +155,9 @@ theorem fiber_heq_of_isDiscrete {A : IDisc.{u, u}.Ty Γ} {p p' q q' : (∫ A.toF
 
 /-- Hom-Disc, with the Hom-type of the category model: the term `f` of the Hom-type is a term of
 `homAt` for `a` and `b` seen in the category model. -/
-theorem eq_of_homAt_disc (hE : EmptyUnique.{u}) {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A))
+theorem eq_of_homAt_disc {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A))
     (f : Tm(Γ, homAt (A := forgetComprehensionMap.toPre.obj A)
-      (forgetComprehensionMap.tmEquiv (Tm.toOp hE a)) (forgetComprehensionMap.tmEquiv b))) :
+      (forgetComprehensionMap.tmEquiv (Tm.toOp a)) (forgetComprehensionMap.tmEquiv b))) :
     a = b := by
   -- The first components of the values of a term are the points of `Γ`.
   have hfst : ∀ {B : IDisc.{u, u}.Ty Γ} (t : Tm(Γ, B)) (γ : Γ), (t.sec.toFunctor.obj γ).1 = γ :=
@@ -167,7 +166,7 @@ theorem eq_of_homAt_disc (hE : EmptyUnique.{u}) {A : IDisc.{u, u}.Ty Γ} (a b : 
     intro γ
     -- The value of `f` at `γ` is a morphism from the value of `a₃`, the transport of `a`, to that
     -- of `b`, over the first component `F.1` of the value of `f`.
-    let a₃ := (forgetComprehensionMap.tmEquiv (Tm.toOp hE a)).castTy
+    let a₃ := (forgetComprehensionMap.tmEquiv (Tm.toOp a)).castTy
       (pull_sec_op_weak (A := A.toFunctor) (forgetComprehensionMap.tmEquiv b)).symm
     let F := f.sec.toFunctor.obj γ
     have hF : F.1 = γ := Functor.congr_obj (congrArg Cat.Hom.toFunctor f.sec_proj) γ
@@ -180,7 +179,7 @@ theorem eq_of_homAt_disc (hE : EmptyUnique.{u}) {A : IDisc.{u, u}.Ty Γ} (a b : 
     refine ((congr_arg_heq (fun γ' => (a.sec.toFunctor.obj γ').2) hF).symm.trans ?_).trans
       (congr_arg_heq (fun γ' => (b.sec.toFunctor.obj γ').2) hδ)
     exact (castTy_sec_obj_snd_disc _ a F.1).symm.trans
-      ((castTy_sec_obj_snd _ (forgetComprehensionMap.tmEquiv (Tm.toOp hE a)) F.1).symm.trans
+      ((castTy_sec_obj_snd _ (forgetComprehensionMap.tmEquiv (Tm.toOp a)) F.1).symm.trans
         (heq_of_eq hxy))
   have ha := congrArg Cat.Hom.toFunctor a.sec_proj
   have hb := congrArg Cat.Hom.toFunctor b.sec_proj
@@ -191,11 +190,11 @@ theorem eq_of_homAt_disc (hE : EmptyUnique.{u}) {A : IDisc.{u, u}.Ty Γ} (a b : 
     Total.Hom.hext (hobj γ) (hobj γ') (hbase g)
       (fiber_heq_of_isDiscrete (A := A) (hobj γ) (hobj γ') (hbase g))))
 
-/-- **Hom-Disc**: if empty types are unique, terms `a b` of a discrete type with a term of the
+/-- **Hom-Disc**: terms `a b` of a discrete type with a term of the
 Hom-type from `a` to `b` are equal. -/
-theorem eq_of_homDiscAt (hE : EmptyUnique.{u}) {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A))
-    (f : Tm(Γ, homDiscAt (Tm.toOp hE a) b)) : a = b :=
-  eq_of_homAt_disc hE a b (f.castTy (homDiscAt_eq _ b))
+theorem eq_of_homDiscAt {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A))
+    (f : Tm(Γ, homDiscAt (Tm.toOp a) b)) : a = b :=
+  eq_of_homAt_disc a b (f.castTy (homDiscAt_eq _ b))
 
 /-! ## Reflexivity -/
 
@@ -242,17 +241,17 @@ def homDiscAtRefl (a : Tm(Γ, Aᵒᵖ)) (b : Tm(Γ, A))
       map_id _ := discrete'_hom_ext _ _
       map_comp _ _ := discrete'_hom_ext _ _ })
 
-/-- **Hom-Refl for discrete types**: if empty types are unique, a term `t` of a discrete type gives
+/-- **Hom-Refl for discrete types**: a term `t` of a discrete type gives
 the term `Refl_t` of the Hom-type from `t` to itself. -/
-def homDiscRefl (hE : EmptyUnique.{u}) (t : Tm(Γ, A)) : Tm(Γ, homDiscAt (Tm.toOp hE t) t) :=
-  homDiscAtRefl (Tm.toOp hE t) t fun γ => castTy_sec_obj_snd_disc _ t γ
+def homDiscRefl (t : Tm(Γ, A)) : Tm(Γ, homDiscAt (Tm.toOp t) t) :=
+  homDiscAtRefl (Tm.toOp t) t fun γ => castTy_sec_obj_snd_disc _ t γ
 
-/-- The transport `Tm.toOp hE` commutes with substitution. -/
-theorem toOp_pull (hE : EmptyUnique.{u}) {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (t : Tm(Γ, A)) :
-    (Tm.toOp hE t)⦃σ⦄ = Tm.toOp hE t⦃σ⦄ := by
-  kernel_exact eq_of_heq ((Tm.pull_hcongr σ (op_eq_self hE A)
-    (Tm.castTy_heq (op_eq_self hE A).symm t)).trans
-    (Tm.castTy_heq (op_eq_self hE (A⦃σ⦄)).symm t⦃σ⦄).symm)
+/-- The transport `Tm.toOp` commutes with substitution. -/
+theorem toOp_pull {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (t : Tm(Γ, A)) :
+    (Tm.toOp t)⦃σ⦄ = Tm.toOp t⦃σ⦄ := by
+  kernel_exact eq_of_heq ((Tm.pull_hcongr σ (op_eq_self A)
+    (Tm.castTy_heq (op_eq_self A).symm t)).trans
+    (Tm.castTy_heq (op_eq_self (A⦃σ⦄)).symm t⦃σ⦄).symm)
 
 end Refl
 

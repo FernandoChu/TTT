@@ -28,8 +28,8 @@ their conclusion a type of another, in a context of the first.
 * `HomDisc`: the Hom-types of the types of the discrete model, defined there, with an action on
   morphisms given by discreteness. Forgetting the discreteness preserves them strictly: they are
   those of the category model, since the morphisms of discrete categories are unique. Hom-Disc:
-  if empty types are unique, terms `a b` of a discrete type with a term of the Hom-type from `a`
-  to `b` are equal; conversely, a term `t` has the reflexivity `homDiscRefl hE t` from `t` to `t`.
+  terms `a b` of a discrete type with a term of the Hom-type from `a` to `b` are equal;
+  conversely, a term `t` has the reflexivity `homDiscRefl t` from `t` to `t`.
 * `Universe`: the Coquand-style universe `UDisc Γ` of the discrete types of level `v`, a type of
   the category model at level `v + 1`, the constant functor at the category of small discrete
   categories. Its terms are exactly the functors `Γ ⥤ Cat.{v, v}` into discrete categories, by
@@ -44,7 +44,7 @@ their conclusion a type of another, in a context of the first.
   `Γ ▹ B`. The twist of a type weakened from `Γ` is that type, seen in the displayed model,
   weakened (Twist-Weak). The twist is stable under substitution, by `rfl`, as a
   rule.
-* `OpDisc`: with uniqueness of empty types as an axiom (`Logic/EmptyUniqueAxiom`), op-Disc is a
+* `OpDisc`: with uniqueness of empty types as an axiom (`Logic/EmptyUnique`), op-Disc is a
   rewrite rule, `Bᵒᵖ ↦ B` for a discrete type `B`, in the discrete model and in the forms in which
   `B` reaches the category model. So `Γ ▹ Bᵒᵖ = Γ ▹ B` by `rfl`. Only `TwistDisc` and the
   `Readme`s import it.
@@ -93,12 +93,13 @@ their conclusion a type of another, in a context of the first.
 * `EmptySwap`: ◇-Swap. The empty context `ctx₀`, the category with one object, is its own
   opposite, `Op' ctx₀ = ctx₀`, by `propext`, so the contravariant types in it are the covariant
   ones: the two types are equal (◇-Swap-Ty, `ty_ctx₀_eq`), and `swapTy`, with the same values, is
-  the identity across the equality (`swapTyEquiv`, `swapTy_heq`). The fibres of the category
-  model and of the contravariant one over `ctx₀` are isomorphic, through the fully faithful
-  `swapFiber`, which keeps the components of lax transformations, but not equal, as lax and oplax
-  transformations are different structures. The comprehensions agree on them: the context
-  extensions are isomorphic over `ctx₀`, naturally (`swapExtIso`), so the terms are the same
-  (◇-Swap-Tm, `swapTmEquiv`).
+  the identity across the equality (`swapTyEquiv`, `swapTy_heq`). The comprehensions agree on
+  them: the unstraightenings of `swapTy A` and of `A` are equal (`unstraighten_swapTy`), and so are
+  their comprehensions (`compr_swapTy`). The context extensions are also isomorphic over `ctx₀` by a
+  computing isomorphism (`swapExtIso`), so the terms are the same (◇-Swap-Tm, `swapTmEquiv`). The
+  fibres of the category model and of the contravariant one over `ctx₀` are isomorphic, through the
+  fully faithful `swapFiber`, which keeps the components of lax transformations, but not equal, as
+  lax and oplax transformations are different structures; `swapExtIso` is natural in them.
 -/
 
 universe u
@@ -166,15 +167,15 @@ recall ComprehensionCategory.OverCat.homDiscAt_eq {Γ : Cat.{u, u}} {A : IDisc.{
     homDiscAt a b = homAt (A := forgetComprehensionMap.toPre.obj A)
       (forgetComprehensionMap.tmEquiv a) (forgetComprehensionMap.tmEquiv b)
 
-/-- **Hom-Disc**: if empty types are unique, terms of a discrete type with a term of the Hom-type
+/-- **Hom-Disc**: terms of a discrete type with a term of the Hom-type
 from one to the other are equal. -/
-recall ComprehensionCategory.OverCat.eq_of_homDiscAt {Γ : Cat.{u, u}} (hE : EmptyUnique.{u})
-    {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A)) (f : Tm(Γ, homDiscAt (OverCat.Tm.toOp hE a) b)) :
+recall ComprehensionCategory.OverCat.eq_of_homDiscAt {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ}
+    (a b : Tm(Γ, A)) (f : Tm(Γ, homDiscAt (OverCat.Tm.toOp a) b)) :
     a = b
 
-/-- **Hom-Refl for discrete types**: the reflexivity of a term, if empty types are unique. -/
+/-- **Hom-Refl for discrete types**: the reflexivity of a term. -/
 recall ComprehensionCategory.OverCat.homDiscRefl {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ}
-    (hE : EmptyUnique.{u}) (t : Tm(Γ, A)) : Tm(Γ, homDiscAt (OverCat.Tm.toOp hE t) t)
+    (t : Tm(Γ, A)) : Tm(Γ, homDiscAt (OverCat.Tm.toOp t) t)
 
 end HomAt
 
@@ -407,6 +408,10 @@ recall ComprehensionCategory.OverCat.ty_ctx₀_eq :
 /-- ◇-Swap on types is the identity, across this equality. -/
 recall ComprehensionCategory.OverCat.swapTy_heq (A : ICatLax.{u, u}.Ty ctx₀.{u}) : swapTy A ≍ A
 
+/-- The comprehensions agree on the types in the empty context. -/
+recall ComprehensionCategory.OverCat.compr_swapTy (A : ICatLax.{u, u}.Ty ctx₀.{u}) :
+    CatOpModel.compr.obj (swapTy A) = CatModel.compr.obj A
+
 /-- **◇-Swap-Ty**: the covariant and the contravariant types in the empty context are the same. -/
 recall ComprehensionCategory.OverCat.swapTyEquiv :
     ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀
@@ -414,7 +419,7 @@ recall ComprehensionCategory.OverCat.swapTyEquiv :
 /-- The fibres over the empty context are isomorphic: `swapFiber` is fully faithful. -/
 recall ComprehensionCategory.OverCat.swapFiberFullyFaithful : swapFiber.{u}.FullyFaithful
 
-/-- The comprehensions agree on the fibres over the empty context. -/
+/-- The isomorphism of context extensions is natural in the fibres over the empty context. -/
 recall ComprehensionCategory.OverCat.swapExtIso_naturality {A B : ICatLax.{u, u}.Fiber ctx₀}
     (α : A ⟶ B) :
     ICatLax.extMap α ≫ (swapExtIso B).hom =

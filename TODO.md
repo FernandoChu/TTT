@@ -107,3 +107,19 @@ and the paper's `\leanref{Paper.…}`s were renamed to match (all of its `\leanr
    restated" lists the notations, Defs 9, 11 and 42, Prop 10, Cor 43 and Remarks 15, 17 and 18.
 6. [ ] **Optional:** prove that `Unstraightening` agrees with `(Σ[Bᵒᵖ] Cᵒᵖ)ᵒᵖ`, matching Def 25 as
    written.
+
+## Paper of Nov 30
+
+The paper was revised again (`TYPESpostproceedings/main.tex` of Nov 30). The formalization follows
+it:
+
+- A new Notation 23 (omitting the coercions) moves every number from 23 on up by one: Example 24,
+  …, Corollary 44, Proposition 45, …, Proposition 55. The `Paper.*` declarations, `Paper/Readme`
+  and the paper's `\leanref`s use the new numbers.
+- Proposition 13 now says `Ty₊(𝟙) = Ty₋(𝟙)` and that `χ₊` and `χ₋` agree on these types. Both are
+  equalities: `ty_ctx₀_eq` and `compr_swapTy`, from `∫⁻ (swapTy A) = ∫ A`
+  (`unstraighten_swapTy`, `OverCat/Shared/EmptySwap`). The fibres are no longer part of the
+  statement; their isomorphism stays in the library.
+- Proposition 16 is now about Σ-types only, so `Paper.proposition16` drops the unit types, which
+  stay in the library.
+- The figures add Lift-Σ, Lift-op and Lift-Hom, already in Propositions 16, 20 and 22.

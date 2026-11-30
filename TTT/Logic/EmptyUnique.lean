@@ -8,11 +8,20 @@ types of what `propext` gives for propositions, where any two false propositions
 
 It holds in the set-theoretic model of Lean, where types are sets and every empty type is the
 empty set, so it is consistent with Lean's axioms, but it is independent of them: two empty types,
-such as `PEmpty` and `Fin 0`, are not provably equal. It is used as a hypothesis, not an axiom, so
-that the results that need it say so in their statements.
+such as `PEmpty` and `Fin 0`, are not provably equal. The library assumes it, as the paper does, as
+the axiom `emptyUnique`, the one axiom of the library besides Lean's.
 
 It makes a discrete category its own opposite (`CategoryTheory/Opposite/Discrete`): the morphisms
-`x ⟶ y` and `y ⟶ x` of a discrete category are equal when `x = y`, and empty types otherwise.
+`x ⟶ y` and `y ⟶ x` of a discrete category are equal when `x = y`, and empty types otherwise. As an
+axiom rather than a hypothesis, it also lets op-Disc be a rewrite rule
+(`ComprehensionCategory/Model/OverCat/Shared/OpDisc`): a rule cannot have a hypothesis that its
+left-hand side does not bind.
+
+Terms do not record the rules that the kernel used to check them, so `#print axioms` counts the
+axioms of every rule reachable from the constants of a declaration, in the environment where it is
+run. In a file that imports `Shared/OpDisc`, it lists `emptyUnique` for every declaration that
+mentions an opposite type, even one checked before the rules existed (as `homDisc_eq`); in a file
+that does not, only for the declarations that use the axiom.
 -/
 
 universe u
@@ -22,6 +31,9 @@ set-theoretic model of Lean, but is independent of its axioms. -/
 def EmptyUnique : Prop :=
   ∀ α β : Type u, IsEmpty α → IsEmpty β → α = β
 
-/-- If empty types are unique, an empty type is `PEmpty`. -/
-theorem EmptyUnique.eq_pempty (hE : EmptyUnique.{u}) (α : Type u) [IsEmpty α] : α = PEmpty :=
-  hE α PEmpty inferInstance inferInstance
+/-- **Uniqueness of empty types, as an axiom**: any two empty types of `Type u` are equal. -/
+axiom emptyUnique : EmptyUnique.{u}
+
+/-- An empty type is `PEmpty`. -/
+theorem EmptyUnique.eq_pempty (α : Type u) [IsEmpty α] : α = PEmpty :=
+  emptyUnique α PEmpty inferInstance inferInstance

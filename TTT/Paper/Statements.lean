@@ -16,7 +16,7 @@ library, in the order of the paper's statement.
 The statements that are a single declaration of the library are recalled directly in the Readme.
 
 This file imports the whole library, including `OverCat/Shared/OpDisc`, whose rule op-Disc rests
-on the axiom `emptyUnique`: it is needed to state Twist-Disc (Proposition 34).
+on the axiom `emptyUnique`: it is needed to state Twist-Disc (Proposition 35).
 -/
 
 universe v u v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆
@@ -30,17 +30,22 @@ open scoped Displayed Displayed.Opfibration.Straightening
 
 /-! ## Section 2: category models of MLTT -/
 
-/-- **Definition 2** (comprehension category): a comprehension structure on a cloven fibration
-`D`, its fullness, and split comprehension categories. -/
+/-- **Definition 2** (comprehension category): over a category `C` with a chosen terminal object
+`one`, a comprehension structure on a cloven fibration `D`, its fullness, and split comprehension
+categories. The comprehension structures of the library do not need the terminal object, which
+only interprets the empty context. -/
 def definition2 :
-    ({C : Type u} → [Category.{v} C] → (D : Displayed.{v₂, u₂} C) → [Fib D] → Type _) ×'
-    ({C : Type u} → [Category.{v} C] → (D : Displayed.{v₂, u₂} C) → [Fib D] →
-      [Comprehension D] → Type _) ×'
-    ({C : Type u} → [Category.{v} C] → (D : Displayed.{v₂, u₂} C) → Type _) :=
-  ⟨@Comprehension, @FullComprehension, @SplitComprehension⟩
+    ({C : Type u} → [Category.{v} C] → (one : C) → Limits.IsTerminal one →
+      (D : Displayed.{v₂, u₂} C) → [Fib D] → Type _) ×'
+    ({C : Type u} → [Category.{v} C] → (one : C) → Limits.IsTerminal one →
+      (D : Displayed.{v₂, u₂} C) → [Fib D] → [Comprehension D] → Type _) ×'
+    ({C : Type u} → [Category.{v} C] → (one : C) → Limits.IsTerminal one →
+      (D : Displayed.{v₂, u₂} C) → Type _) :=
+  ⟨fun _ _ D _ => Comprehension D, fun _ _ D _ _ => FullComprehension D,
+    fun _ _ D => SplitComprehension D⟩
 
 /-- **Definition 3** (non-split comprehension categories over `Cat`): the discrete opfibration,
-split opfibration, split fibration and functor models, with the total categories as
+split opfibration, split fibration and functor pseudo-models, with the total categories as
 comprehension. The last is `DisplayedCat`, which is `cod Cat` up to the equivalence
 `DisplayedCat.codEquiv`. Here reindexing is strictly functorial, so they are also split. -/
 def definition3 :
@@ -135,27 +140,22 @@ def proposition10 :
   ⟨isTerminalDiscrete'PUnit, definition8⟩
 
 /-- **Proposition 13**: strict maps from the discrete model to the category model, and from the
-covariant and contravariant category models to the displayed model. ◇-Swap: the fibres of the
-category model and of the contravariant one over the empty context `ctx₀` are isomorphic, by
-`swapFiber`, bijective on objects (◇-Swap-Ty, `swapTyEquiv`, and the types are equal,
-`ty_ctx₀_eq`, with `swapTy` the identity across the equality) and fully faithful, and the
-comprehensions agree on them: the context extensions are isomorphic over `ctx₀`, naturally, so the
-terms are the same (◇-Swap-Tm). Lift-Intro and Lift-Elim: along a strict map over the
-identity, the terms of `A` are those of its image. Lift-Ext: the context extensions are the same.
--/
+covariant and contravariant category models to the displayed model. For the empty context
+`ctx₀`, the types of the category model and of the contravariant one are the same: the two types
+`Ty₊(ctx₀)` and `Ty₋(ctx₀)` are equal (`ty_ctx₀_eq`), and across this equality the computing
+bijection `swapTyEquiv` is the identity (`swapTy_heq`), which is ◇-Swap-Ty. The comprehensions
+agree on them (`compr_swapTy`), so the terms are the same (◇-Swap-Tm). Lift-Intro and Lift-Elim:
+along a strict map over the identity, the terms of `A` are those of its image. Lift-Ext: the
+context extensions are the same. -/
 def proposition13 :
     StrictComprehensionMap (𝟭 Cat.{u, u}) IDisc.{u, u, u, u} ICatLax.{u, u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) ICatLax.{u, u, u, u} Straightening.IProf.{u, u, u} ×'
       StrictComprehensionMap (𝟭 Cat.{u, u}) Fibration.Straightening.ICatOpLax.{u, u, u, u}
         Straightening.IProf.{u, u, u} ×'
-      (ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀) ×'
       (Fibration.Straightening.ICatOpLax.{u, u, u, u}.Ty ctx₀ = ICatLax.{u, u, u, u}.Ty ctx₀) ×'
+      (ICatLax.{u, u}.Ty ctx₀ ≃ Fibration.Straightening.ICatOpLax.{u, u}.Ty ctx₀) ×'
       (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, swapTy A ≍ A) ×'
-      swapFiber.{u}.FullyFaithful ×'
-      ((∀ A : ICatLax.{u, u}.Ty ctx₀, (swapExtIso A).hom ≫ 𝐩 (swapTy A) = 𝐩 A) ∧
-        ∀ {A B : ICatLax.{u, u}.Fiber ctx₀} (α : A ⟶ B),
-          ICatLax.extMap α ≫ (swapExtIso B).hom =
-            (swapExtIso A).hom ≫ Fibration.Straightening.ICatOpLax.extMap (swapFiber.map α)) ×'
+      (∀ A : ICatLax.{u, u}.Ty ctx₀.{u}, CatOpModel.compr.obj (swapTy A) = CatModel.compr.obj A) ×'
       (∀ A : ICatLax.{u, u}.Ty ctx₀, Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A)) ×'
       (∀ {C : Type u₁} [Category.{v₁} C] {D : Displayed.{v₃, u₃} C} [Fib D] [Comprehension D]
         {E : Displayed.{v₄, u₄} C} [Fib E] [Comprehension E]
@@ -166,9 +166,8 @@ def proposition13 :
         (M : StrictComprehensionMap (𝟭 C) D E) {Γ : C} (A : D.Ty Γ),
         Γ ▹ M.toPre.obj A = Γ ▹ A) :=
   ⟨forgetComprehensionMap, catToDispComprehensionMap, catOpToDispComprehensionMap,
-    swapTyEquiv, ty_ctx₀_eq, swapTy_heq, swapFiberFullyFaithful,
-    ⟨swapExtIso_hom_proj, swapExtIso_naturality⟩,
-    swapTmEquiv, fun M => M.tmEquiv, by intros; rfl⟩
+    ty_ctx₀_eq, swapTyEquiv, swapTy_heq, compr_swapTy, swapTmEquiv, fun M => M.tmEquiv,
+    by intros; rfl⟩
 
 /-- **Proposition 14** (universes): Coquand-style universes in the category model of the discrete,
 covariant and contravariant types of a lower level; the last is the opposite of the second. -/
@@ -179,28 +178,20 @@ def proposition14 :
       (∀ Γ : Cat.{v + 1, v + 1}, Uop Γ = CatModel.op (CatModel.U Γ)) :=
   ⟨hasUniverseDisc, CatModel.hasUniverse, hasUniverseOp, Uop_eq_op⟩
 
-/-- **Proposition 16** (Σ and unit types): the four category models have strictly stable Σ-types
-and unit types, and the three strict inclusions of Proposition 13 preserve them strictly. -/
+/-- **Proposition 16** (Σ-types): the four category models have strictly stable Σ-types, and the
+three strict inclusions of Proposition 13 preserve them strictly (Lift-Σ). -/
 def proposition16 :
     HasSigma IDisc.{u, u, u, u} ×' HasSigma ICatLax.{u, u, u, u} ×'
       HasSigma Fibration.Straightening.ICatOpLax.{u, u, u, u} ×'
       HasSigma Straightening.IProf.{u, u, u} ×'
-      HasUnit IDisc.{u, u, u, u} ×' HasUnit ICatLax.{u, u, u, u} ×'
-      HasUnit Fibration.Straightening.ICatOpLax.{u, u, u, u} ×'
-      HasUnit Straightening.IProf.{u, u, u} ×'
-      (forgetComprehensionMap.{u}.PreservesSigma ∧ forgetComprehensionMap.{u}.PreservesUnit ∧
-        catToDispComprehensionMap.{u}.PreservesSigma ∧
-        catToDispComprehensionMap.{u}.PreservesUnit ∧
-        catOpToDispComprehensionMap.{u}.PreservesSigma ∧
-        catOpToDispComprehensionMap.{u}.PreservesUnit) :=
+      (forgetComprehensionMap.{u}.PreservesSigma ∧ catToDispComprehensionMap.{u}.PreservesSigma ∧
+        catOpToDispComprehensionMap.{u}.PreservesSigma) :=
   ⟨DiscreteModel.hasSigma, CatModel.hasSigma, CatOpModel.hasSigma, DisplayedModel.hasSigma,
-    DiscreteModel.hasUnit, CatModel.hasUnit, CatOpModel.hasUnit, DisplayedModel.hasUnit,
-    forgetComprehensionMap_preservesSigma, forgetComprehensionMap_preservesUnit,
-    catToDispComprehensionMap_preservesSigma, catToDispComprehensionMap_preservesUnit,
-    catOpToDispComprehensionMap_preservesSigma, catOpToDispComprehensionMap_preservesUnit⟩
+    forgetComprehensionMap_preservesSigma, catToDispComprehensionMap_preservesSigma,
+    catOpToDispComprehensionMap_preservesSigma⟩
 
 /-- **Proposition 20** (opposite types), for the discrete, covariant and contravariant models:
-op-Inv, stability under substitution, op-Disc if empty types are unique, and the strict
+op-Inv, stability under substitution, op-Disc, and the strict
 preservation of opposites by the inclusion of the discrete model. -/
 theorem proposition20 :
     (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op (DiscreteModel.op A) = A) ∧
@@ -213,7 +204,7 @@ theorem proposition20 :
         (CatModel.op A)⦃σ⦄ = CatModel.op A⦃σ⦄) ∧
       (∀ {Δ Γ : Cat.{u, u}} (σ : Δ ⟶ Γ) (A : Fibration.Straightening.ICatOpLax.{u, u}.Ty Γ),
         (CatOpModel.op A)⦃σ⦄ = CatOpModel.op A⦃σ⦄) ∧
-      (EmptyUnique.{u} → ∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op A = A) ∧
+      (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ), DiscreteModel.op A = A) ∧
       (∀ {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ),
         forgetComprehensionMap.toPre.obj (DiscreteModel.op A) =
           CatModel.op (forgetComprehensionMap.toPre.obj A)) :=
@@ -223,26 +214,26 @@ theorem proposition20 :
 
 /-- **Proposition 22** (Hom-types), for the covariant and discrete models: Hom-Form, a discrete type
 stable under substitution, its strict preservation by the inclusion of the discrete model, and
-Hom-Disc if empty types are unique. -/
+Hom-Disc. -/
 theorem proposition22 :
     (∀ {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a : Tm(Γ, CatModel.op A))
         (b : Tm(Γ, A)), (homAt a b)⦃σ⦄ = homAt (A := A⦃σ⦄) a⦃σ⦄ b⦃σ⦄) ∧
       (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a : Tm(Γ, DiscreteModel.op A)) (b : Tm(Γ, A)),
         homDiscAt a b = homAt (A := forgetComprehensionMap.toPre.obj A)
           (forgetComprehensionMap.tmEquiv a) (forgetComprehensionMap.tmEquiv b)) ∧
-      (∀ {Γ : Cat.{u, u}} (hE : EmptyUnique.{u}) {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A)),
-        Tm(Γ, homDiscAt (OverCat.Tm.toOp hE a) b) → a = b) :=
+      (∀ {Γ : Cat.{u, u}} {A : IDisc.{u, u}.Ty Γ} (a b : Tm(Γ, A)),
+        Tm(Γ, homDiscAt (OverCat.Tm.toOp a) b) → a = b) :=
   ⟨pull_homAt, homDiscAt_eq, eq_of_homDiscAt⟩
 
 /-! ## Section 3: dependent 2-sided fibrations and twisted types -/
 
-/-- **Remark 29** (D2SFibs as fibrations in a 2-category): a split fibration in a 2-category with
+/-- **Remark 30** (D2SFibs as fibrations in a 2-category): a split fibration in a 2-category with
 comma objects is an algebra of the 2-monad `R'` of the dual comma AWFS, through the comma objects
 `B/f`; in `Cat` these are the split fibrations. The split opfibrations over `A` form a 2-category
 `SplitOpfibStr₂ A` with comma objects, and for `C` doubly displayed over `B` with given
 pushforwards, the split D2SFib structures on `C` are the `R'`-algebra structures on the projection
 `q : C.total ⟶ B` in it. -/
-def remark29 :
+def remark30 :
     (∀ {E : Cat.{u, u}} (D : Displayed.{u, u} E), SplitFib D ≃ Fibration.RAlgStr E D) ×'
       (∀ (A : Type u₁) [Category.{v₁} A], TwoCategory.HasCommas (SplitOpfibStr₂.{u} A)) ×'
       (∀ {A : Type u₁} [Category.{v₁} A] {B : SplitOpfibStr₂.{u} A}
@@ -253,9 +244,9 @@ def remark29 :
   ⟨Fibration.splitFibEquiv, fun _ _ => SplitOpfibStr₂.hasCommas,
     fun C _ => DoubleDisplayed.D2SFib.splitD2SFibEquivRAlg C⟩
 
-/-- **Lemma 31**: the pullback of a split D2SFib along an opcartesian functor is a split D2SFib,
+/-- **Lemma 32**: the pullback of a split D2SFib along an opcartesian functor is a split D2SFib,
 and this makes the D2SFibs a split fibration over the split opfibrations. -/
-def lemma31 :
+def lemma32 :
     (∀ {A : Type u₁} [Category.{v₁} A] {B : Displayed.{v₂, u₂} A} [SplitOpfib B]
         {A' : Type u₄} [Category.{v₄} A'] {B' : Displayed.{v₅, u₅} A'} [SplitOpfib B']
         {F : A ⥤ A'} (H : OpcartesianFunctor F B B') (C' : DoubleDisplayed.{v₆, u₆} B')
@@ -264,12 +255,12 @@ def lemma31 :
       DoubleDisplayed.SplitDDFib DoubleDisplayed.D2SFibStr.{v₃, u₃, v₂, u₂, v₁, u₁} :=
   ⟨fun H C' => DoubleDisplayed.reindexSplitD2SFib H C', DoubleDisplayed.D2SFibStr.splitDDFib⟩
 
-/-- **Proposition 32** (straightening–unstraightening for D2SFibs): an equivalence between
+/-- **Proposition 33** (straightening–unstraightening for D2SFibs): an equivalence between
 dependent profunctors over `ICatStr` and split D2SFibs over `SplitOpfibStr`, over the equivalence
 `ICatStr ≃ SplitOpfibStr`, and, as in the paper, between dependent profunctors and D2SFibs both
 fibred over `ICatStr` (`D2SFibICat`, the reindexing of `D2SFibStr`), over its identity; both
 split fibrations over their bases. -/
-def proposition32 :
+def proposition33 :
     DoubleDisplayed.EquivalenceOver
         Opfibration.Straightening.straighteningEquivStr.{v₂, u₂, v₁, u₁}
         DoubleDisplayed.DProf.{v₃, u₃, v₂, u₂, v₁, u₁}
@@ -284,14 +275,14 @@ def proposition32 :
     DoubleDisplayed.D2SFib.Straightening.straighteningEquivICat, DoubleDisplayed.DProf.splitDDFib,
     DoubleDisplayed.D2SFibStr.splitDDFib⟩
 
-/-- **Remark 33** (Street's two-sided fibrations): a category over `A × B` is a split two-sided
+/-- **Remark 34** (Street's two-sided fibrations): a category over `A × B` is a split two-sided
 fibration in Street's sense exactly when it is a split D2SFib over the constant family
 `∫ (constCat A B)`; profunctors `A × Bᵒᵖ ⥤ Cat` are the dependent profunctors over `constCat A B`;
 and Street's equivalence `Prof(A, B) ≃ 2SFib(A, B)`, whose functor is the two-sided Grothendieck
 construction, commutes with the straightening of D2SFibs, `DProf ≃ D2SFib`, over `constCat A B`,
 through these inclusions. Fibred over `Cat × Cat`, Street's equivalence `Prof ≃ 2SFib` commutes with
 the inclusions into `DProf` and `D2SFib`, over the inclusion of `Cat × Cat` into `ICat`. -/
-def remark33 :
+def remark34 :
     (∀ {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
         (E : Displayed.{v₃, u₃} (A × B)),
         DoubleDisplayed.SplitTwoSidedFib E ≃
@@ -321,10 +312,10 @@ def remark33 :
     fun P => DoubleDisplayed.streetEquiv_functor_obj _ _ P, DoubleDisplayed.streetEquiv_square,
     DoubleDisplayed.streetEquivFibred, DoubleDisplayed.streetFunctor_comp_twoSidedIncl⟩
 
-/-- **Proposition 34** (twisted types): the twist of a type of the category model in context
+/-- **Proposition 35** (twisted types): the twist of a type of the category model in context
 `Γ ▹ Bᵒᵖ` is a type of the displayed model in context `Γ ▹ B`, with Twist-Weak, Twist-Disc
 (through the rule op-Disc), and stability under substitution. -/
-theorem proposition34 :
+theorem proposition35 :
     (∀ {Γ : Cat.{u, u}} (B C : ICatLax.{u, u}.Ty Γ), twist (C⦃𝐩 (Bᵒᵖ)⦄) = (catToDisp C)⦃𝐩 B⦄) ∧
       (∀ {Γ : Cat.{u, u}} (B : IDisc.{u, u}.Ty Γ) (C : ICatLax.{u, u}.Ty (Γ ▹ DiscreteModel.op B)),
         twist (B := B.toFunctor) C = catToDisp C) ∧
@@ -332,10 +323,10 @@ theorem proposition34 :
         (C : ICatLax.{u, u}.Ty (Γ ▹ Bᵒᵖ)), (twist C)⦃𝐪(σ, B)⦄ = twist (C⦃𝐪(σ, Bᵒᵖ)⦄)) :=
   ⟨twist_weak, twist_disc, pull_twist⟩
 
-/-- **Proposition 36**: the context `Γ ▹ b : A ▹ a : A ▹ f : Hom_A(ā, b)` of the twisted Hom-type
+/-- **Proposition 37**: the context `Γ ▹ b : A ▹ a : A ▹ f : Hom_A(ā, b)` of the twisted Hom-type
 is `Γ ▹ A^→`, the context extension by the arrow categories of the values of `A`, and under this
 isomorphism its projection to `Γ ▹ b : A ▹ a : A` is fibrewise `⟨cod, dom⟩`. -/
-def proposition36 :
+def proposition37 :
     (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ),
         ((Γ ▹ A ▹ A⦃𝐩 A⦄) ▹ twist (homFunctor A) : Cat.{u, u}) ≅ Γ ▹ arrowTy A) ×'
       (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ),
@@ -344,18 +335,18 @@ def proposition36 :
 
 /-! ## Section 4: Twisted Type Theory -/
 
-/-- **Proposition 38** (Hom-Intro): `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)`, stable under substitution. -/
-def proposition38 :
+/-- **Proposition 39** (Hom-Intro): `Γ ⊢ refl_a₀ : Homₐ(ā₀, a₀)`, stable under substitution. -/
+def proposition39 :
     (∀ {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
         Tm(Γ, ((twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄)⦃a₀.sec⦄)) ×'
       (∀ {Γ Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
         (reflAt a₀)⦃σ⦄ = reflAt a₀⦃σ⦄) :=
   ⟨reflAt, reflAt_pull⟩
 
-/-- **Proposition 39** (Hom-Elim and Hom-Comp), based at a term `a₀`: the motive `D` is in context
+/-- **Proposition 40** (Hom-Elim and Hom-Comp), based at a term `a₀`: the motive `D` is in context
 `Γ ▹ b : A ▹ f : Homₐ(ā₀, b)` and the premise `d` a term of `D[a₀/b, refl_a₀/f]`; Hom-Elim gives
 `j(f, d)`, with `j(refl_a₀, d) ≡ d`, stable under substitution. -/
-def proposition39 :
+def proposition40 :
     (∀ {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
         homElimCtx a₀ = (Γ ▹ A ▹ (twist (homFunctor A))⦃(a₀⦃𝐩 A⦄).sec⦄ : Cat.{u, u})) ×'
       (∀ {Γ : Cat.{u, u}} {A : ICatLax.{u, u}.Ty Γ} (a₀ : Tm(Γ, A)),
@@ -370,10 +361,10 @@ def proposition39 :
         (homElim D d)⦃homElimCtxMap σ a₀⦄ = homElim (D⦃homElimCtxMap σ a₀⦄) d⦃σ⦄) :=
   ⟨fun _ => rfl, fun _ => rfl, homElim, homComp, homElim_pull⟩
 
-/-- **Proposition 40** (twisted function types): `Ā → B` is the twist of the function type
+/-- **Proposition 41** (twisted function types): `Ā → B` is the twist of the function type
 `Γ ▹ X : U ▹ Y : Uᵒᵖ ⊢ Y → X` substituted by the codes of `A` and `B`, its terms are those of `B`
 in context `Γ ▹ a : A`, and both it and this bijection are stable under substitution. -/
-def proposition40 :
+def proposition41 :
     (∀ {Γ : Cat.{v + 1, v + 1}} (A B : Γ ⥤ Cat.{v, v}),
         funTwist A B =
           (twist (B := CatModel.U (funCtx₀ Γ)) (Π[funDom Γ] (funCod Γ)⦃𝐩 (funDom Γ)⦄))⦃consSec
@@ -387,10 +378,10 @@ def proposition40 :
           (funTwistEquiv A B t)⦃𝐪(σ, CatModel.lift A)⦄) :=
   ⟨fun _ _ => rfl, funTwistEquiv, funTwist_pull, funTwistEquiv_pull⟩
 
-/-- **Proposition 41** (opposites of Σ-types): the terms of `(Σ[A] B)ᵒᵖ` are the pairs of a term
+/-- **Proposition 42** (opposites of Σ-types): the terms of `(Σ[A] B)ᵒᵖ` are the pairs of a term
 `x` of `Aᵒᵖ` and a term of `Bᵒᵖ[x̄/a]`, from an isomorphism of contexts over `Γ`, naturally in
 `Γ`. -/
-def proposition41 :
+def proposition42 :
     (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) (B : ICatLax.{u, u}.Ty (Γ ▹ A)),
         Tm(Γ, (Σ[A] B)ᵒᵖ) ≃ Σ x : Tm(Γ, Aᵒᵖ), Tm(Γ, (twist (B := Aᵒᵖ) (Bᵒᵖ))⦃x.sec⦄)) ×'
       (∀ {Γ : Cat.{u, u}} (A : ICatLax.{u, u}.Ty Γ) (B : ICatLax.{u, u}.Ty (Γ ▹ A)),
@@ -403,28 +394,28 @@ def proposition41 :
         (opSnd (A := A⦃σ⦄) (B := B⦃𝐪(σ, A)⦄) t⦃σ⦄).sec ≍ ((opSnd t)⦃σ⦄).sec) :=
   ⟨opSigmaEquiv, opSigmaIso, opFst_pull, opSnd_pull⟩
 
-/-- **Corollary 43** (soundness of TTT): the category model of TTT₀ validates all the rules of TTT
-(Definition 42), each by the proposition that validates it: the Lift rules (Proposition 13),
-universes (14), Σ- and unit types with Lift-Σ and Lift-𝟙 (16), Π-types (19), opposite types with
-Lift-op (20), Hom-types with Lift-Hom (22), twisted types (34), Hom-Intro (38), Hom-Elim and
-Hom-Comp (39), twisted function types (40) and the opposites of Σ-types (41). The contexts are the
+/-- **Corollary 44** (soundness of TTT): the category model of TTT₀ validates all the rules of TTT
+(Definition 43), each by the proposition that validates it: the Lift and ◇-Swap rules
+(Proposition 13), universes (14), Σ-types with Lift-Σ (16), Π-types (19), opposite types with
+Lift-op (20), Hom-types with Lift-Hom (22), twisted types (35), Hom-Intro (39), Hom-Elim and
+Hom-Comp (40), twisted function types (41) and the opposites of Σ-types (42). The contexts are the
 categories `Cat.{v + 1, v + 1}`, where the universes of the types of level `v` are. -/
-def corollary43 :
+def corollary44 :
     type_of% @proposition13.{v + 1, v₁, u₁, v₃, u₃, v₄, u₄} ×' type_of% @proposition14.{v} ×'
       type_of% @proposition16.{v + 1} ×' type_of% @ComprehensionCategory.OverCat.hasPi.{v + 1} ×'
       type_of% @proposition20.{v + 1} ×' type_of% @proposition22.{v + 1} ×'
-      type_of% @proposition34.{v + 1} ×' type_of% @proposition38.{v + 1} ×'
-      type_of% @proposition39.{v + 1} ×' type_of% @proposition40.{v} ×'
-      type_of% @proposition41.{v + 1} :=
+      type_of% @proposition35.{v + 1} ×' type_of% @proposition39.{v + 1} ×'
+      type_of% @proposition40.{v + 1} ×' type_of% @proposition41.{v} ×'
+      type_of% @proposition42.{v + 1} :=
   ⟨proposition13, proposition14, proposition16, ComprehensionCategory.OverCat.hasPi, proposition20,
-    proposition22, proposition34, proposition38, proposition39, proposition40, proposition41⟩
+    proposition22, proposition35, proposition39, proposition40, proposition41, proposition42⟩
 
 /-! ## Section 5: applications -/
 
-/-- **Proposition 44** (directed univalence): for a contravariant type `A` and a discrete type `B`,
+/-- **Proposition 45** (directed univalence): for a contravariant type `A` and a discrete type `B`,
 the terms of `A → B` are those of `Hom_U(A, B)`, and for a covariant `A`, the terms of `Ā → B`
 are those of `Hom_U(Ā, B)`, both naturally in `Γ`. -/
-def proposition44 :
+def proposition45 :
     (∀ {Γ : Cat.{v + 1, v + 1}} (A : Op' Γ ⥤ Cat.{v, v}) (B : IDiscOb.{v, v} Γ),
         Tm(Γ, funU A B) ≃ Tm(Γ, homU A B)) ×'
       (∀ {Γ : Cat.{v + 1, v + 1}} {A : Op' Γ ⥤ Cat.{v, v}} {B : IDiscOb.{v, v} Γ}
@@ -446,9 +437,9 @@ def proposition44 :
 section Appendix
 
 open DoubleDisplayed.D2SFib.Straightening in
-/-- **Proposition 54**: straightening and unstraightening are inverse on each fibre: the unit
+/-- **Proposition 55**: straightening and unstraightening are inverse on each fibre: the unit
 `P ≅ Ψ(Φ(P))` by identity functors, and the counit `Φ(Ψ(E)) ⟶ E` with its inverse `ε`. -/
-def proposition54 :
+def proposition55 :
     (∀ {A : Type u₁} [Category.{v₁} A] {F : A ⥤ Cat.{v₂, u₂}}
         (P : (∫ (F ⋙ opFunctor')).Total ⥤ Cat.{v₃, u₃}),
         P ≅ straightenObj (Unstraightening P)) ×'

@@ -32,16 +32,15 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
 - `Tactic/`: `kernel_exact`, `kernel_rfl'` and `kernel_rfl`, which check definitional equalities in
   the kernel. `kernel_rfl` first makes the implicit arguments of whiskerings canonical and, if
   needed, goes through weak head normal forms.
-- `Logic/`: principles about Lean's types that are independent of its axioms, used as
-  hypotheses rather than axioms: uniqueness of empty types (`EmptyUnique`), which holds in the
-  set-theoretic model of Lean. It is also an axiom (`emptyUnique`, in `EmptyUniqueAxiom`), only so
-  that op-Disc can be a rewrite rule, in the one file that imports it
-  (`ComprehensionCategory/Model/OverCat/Shared/OpDisc`).
+- `Logic/`: principles about Lean's types that are independent of its axioms: uniqueness of empty
+  types (`EmptyUnique`), which holds in the set-theoretic model of Lean, assumed as the axiom
+  `emptyUnique`, the one axiom of the library, as in the paper. It makes discrete categories their
+  own opposites, and op-Disc a rewrite rule (`ComprehensionCategory/Model/OverCat/Shared/OpDisc`).
 - `CategoryTheory/`: constructions on plain categories. `Discrete` has the discrete categories
   `discrete' S`, whose morphisms are the proofs of equalities. `Opposite/` has the opposite functor
   `opFunctor' : Cat ⥤ Cat`, which takes the opposite structure on the same objects, so that
   `opFunctor' ⋙ opFunctor' = 𝟭 Cat` by `rfl`, and the opposite of a discrete category, which is
-  the category itself if empty types are unique.
+  the category itself by uniqueness of empty types.
 - `TwoCategory/`: 2-categories (strict bicategories), whose laws are rules, so the coherence laws
   hold by `rfl`. `Basic` has `TwoCategory`, strict pseudofunctors and adjunctions are at the top
   level, and there are four folders: `Constructions/` (the arrow 2-category and strict slices),

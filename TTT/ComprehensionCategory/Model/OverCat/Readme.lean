@@ -22,7 +22,7 @@ Four full split comprehension categories over `Cat`, one folder each, with a `Re
   types of a lower level form a comprehension category `SmallICatOp`.
 * `Discrete/`: the discrete model `IDisc`, the full sub-comprehension category of the category
   model on the functors into discrete categories. It has Σ-types, unit types and opposite types,
-  those of the category model. A discrete type is its own opposite if empty types are unique.
+  those of the category model. A discrete type is its own opposite, by uniqueness of empty types.
 * `Displayed/`: the displayed category model `IProf`, whose types are the lax normal functors
   from `Γᵒᵖ` into profunctors, with the equivalence `IProf ≃ cod Cat` as comprehension functor. It
   has Σ-types and unit types.
@@ -38,7 +38,7 @@ Two more folders relate them:
 
 * `Shared/`: type formers relating the models: the Hom-types of the category model are types of
   the discrete model, in context form and for two terms, those of the discrete types are their
-  Hom-types in the category model, with Hom-Disc if empty types are unique, the category model has
+  Hom-types in the category model, with Hom-Disc, the category model has
   Coquand-style universes of the discrete types and of the contravariant types, and
   the twist of a type of the category model, contravariant in its last variable, is a type of the
   displayed model, covariant in it, and is the type itself along a variable of a discrete type
@@ -71,7 +71,7 @@ One folder uses them:
   transformations `F ⟶ G`, through the twisted function type and twisted directed univalence; and
   the lemma before the Yoneda corollary: for `A` a type in the empty context and `F : A → U_s`,
   substitution along the reflexivity is a bijection between the terms of `F b` over the context of
-  Hom-Elim based at `a₀` and those of `F a₀`, with inverse Hom-Elim, if empty types are unique; and
+  Hom-Elim based at `a₀` and those of `F a₀`, with inverse Hom-Elim; and
   the Yoneda corollary, the natural transformations `hom(a₀, -) ⟶ F` of a copresheaf `F` on a small
   category are the elements of `F a₀`, through the lemma and `natPiEquiv`.
 

@@ -1,11 +1,11 @@
 import ComprehensionCategory.Model.OverCat.Maps.DiscreteToCat
 import CategoryTheory.Opposite.Discrete
-import Logic.EmptyUniqueAxiom
+import Logic.EmptyUnique
 
 /-!
 # op-Disc as a rule
 
-With uniqueness of empty types as an axiom (`emptyUnique`, `Logic/EmptyUniqueAxiom`), op-Disc holds
+With uniqueness of empty types as an axiom (`emptyUnique`, `Logic/EmptyUnique`), op-Disc holds
 with no hypothesis, and is a rewrite rule, oriented from the opposite to the type. A discrete type
 `B` reaches the category model in several forms, and the rules must agree on all of them, or the
 contexts that Lift-Ext identifies by `rfl` stop being identified:
@@ -69,7 +69,7 @@ theorem comp_opFunctor'_disc (B : IDisc.{u, u}.Ty Γ) :
     B.toFunctor ⋙ opFunctor' =
       CategoryTheory.Functor.mk B.toFunctor.obj B.toFunctor.map B.toFunctor.map_id
         B.toFunctor.map_comp :=
-  comp_opFunctor'_of_isDiscrete emptyUnique B.toFunctor B.isDiscrete
+  comp_opFunctor'_of_isDiscrete B.toFunctor B.isDiscrete
 
 /-- **op-Disc in the category model, as a rule**: the opposite of a discrete type, seen in the
 category model, is the type, as a structure. -/
@@ -78,14 +78,14 @@ theorem op_disc_toFunctor (B : IDisc.{u, u}.Ty Γ) :
     CatModel.op B.toFunctor =
       CategoryTheory.Functor.mk B.toFunctor.obj B.toFunctor.map B.toFunctor.map_id
         B.toFunctor.map_comp :=
-  comp_opFunctor'_of_isDiscrete emptyUnique B.toFunctor B.isDiscrete
+  comp_opFunctor'_of_isDiscrete B.toFunctor B.isDiscrete
 
 /-- **op-Disc in the category model for a substituted discrete type, as a rule**: the opposite of
 `B.toFunctor⦃σ⦄`, unfolded to `σ ⋙ B.toFunctor`, is the type. -/
 @[rewrite_rule]
 theorem op_disc_comp {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (B : IDisc.{u, u}.Ty Γ) :
     CatModel.op (σ.toFunctor ⋙ B.toFunctor) = σ.toFunctor ⋙ B.toFunctor :=
-  comp_opFunctor'_of_isDiscrete emptyUnique _ fun _ => B.isDiscrete _
+  comp_opFunctor'_of_isDiscrete _ fun _ => B.isDiscrete _
 
 /-- **op-Disc for the unfolded opposite of a substituted discrete type, as a rule**: the pointwise
 opposite of `σ ⋙ B.toFunctor` is the type, as a structure. -/
@@ -94,7 +94,7 @@ theorem comp_comp_opFunctor'_disc {Δ : Cat.{u, u}} (σ : Δ ⟶ Γ) (B : IDisc.
     (σ.toFunctor ⋙ B.toFunctor) ⋙ opFunctor' =
       CategoryTheory.Functor.mk (σ.toFunctor ⋙ B.toFunctor).obj (σ.toFunctor ⋙ B.toFunctor).map
         (σ.toFunctor ⋙ B.toFunctor).map_id (σ.toFunctor ⋙ B.toFunctor).map_comp :=
-  comp_opFunctor'_of_isDiscrete emptyUnique _ fun _ => B.isDiscrete _
+  comp_opFunctor'_of_isDiscrete _ fun _ => B.isDiscrete _
 
 /-- **op-Disc for a discrete type seen in the category model through the inclusion, as a rule**: the
 opposite of `forgetComprehensionMap.toPre.obj B` (Lift-Form) is the type, as a structure. -/
@@ -103,13 +103,13 @@ theorem op_disc_forget (B : IDisc.{u, u}.Ty Γ) :
     CatModel.op (forgetComprehensionMap.toPre.obj B) =
       CategoryTheory.Functor.mk B.toFunctor.obj B.toFunctor.map B.toFunctor.map_id
         B.toFunctor.map_comp :=
-  comp_opFunctor'_of_isDiscrete emptyUnique B.toFunctor B.isDiscrete
+  comp_opFunctor'_of_isDiscrete B.toFunctor B.isDiscrete
 
 /-- **op-Disc, as a rule**: a discrete type is its own opposite. The right-hand side is `B` as a
 structure, so that the projections of `Bᵒᵖ` reduce after the rule fires. -/
 @[rewrite_rule]
 theorem op_disc (B : IDisc.{u, u}.Ty Γ) : Bᵒᵖ = IDiscOb.mk B.toFunctor B.isDiscrete :=
-  op_eq_self emptyUnique B
+  op_eq_self B
 
 /-- The context extensions by a discrete type and by its opposite are the same, by `rfl`. -/
 example (B : IDisc.{u, u}.Ty Γ) : (Γ ▹ Bᵒᵖ : Cat.{u, u}) = Γ ▹ B :=

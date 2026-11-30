@@ -31,11 +31,11 @@ The Hom-types of the category model are types of the discrete model (`OverCat/Sh
   `discrete' PUnit`.
 * `OpFunctor`: the discrete categories `discrete' S` are their own opposites, by `propext`. It
   imports no rewrite rules. The general facts on the opposite of a discrete category are in
-  `CategoryTheory/Opposite/Discrete`: it is discrete, and it is the category itself if empty types
-  are unique (`EmptyUnique`, in `Logic/EmptyUnique`), which is independent of Lean's axioms and is
-  a hypothesis of these results.
+  `CategoryTheory/Opposite/Discrete`: it is discrete, and it is the category itself by uniqueness
+  of empty types (the axiom `emptyUnique`, in `Logic/EmptyUnique`), which is independent of Lean's
+  axioms.
 * `TypeFormers/Op`: opposite types, those of the category model, involutive and stable under
-  substitution by `rfl`. If empty types are unique, a discrete type is its own opposite (op-Disc,
+  substitution by `rfl`. By uniqueness of empty types, a discrete type is its own opposite (op-Disc,
   `op_eq_self`), propositionally.
 * `Small`: at level `v + 1`, the discrete types of level `v`, the functors `Γ ⥤ Cat.{v, v}` into
   discrete categories, as a full split comprehension category `SmallIDisc`, along their lift into
@@ -70,9 +70,9 @@ example {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) (B : IDisc.{u, u}.Ty (Γ ▹ 
 recall ComprehensionCategory.DiscreteModel.op_op {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) :
     DiscreteModel.op (DiscreteModel.op A) = A
 
-/-- **op-Disc**: if empty types are unique, a discrete type is its own opposite. -/
-recall ComprehensionCategory.DiscreteModel.op_eq_self (hE : EmptyUnique.{u})
-    {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) : DiscreteModel.op A = A
+/-- **op-Disc**: a discrete type is its own opposite, by uniqueness of empty types. -/
+recall ComprehensionCategory.DiscreteModel.op_eq_self {Γ : Cat.{u, u}} (A : IDisc.{u, u}.Ty Γ) :
+    DiscreteModel.op A = A
 
 /-- A discrete category is its own opposite. -/
 recall ComprehensionCategory.DiscreteModel.opFunctor'_obj_discrete' (S : Type u) :

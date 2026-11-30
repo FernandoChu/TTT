@@ -16,23 +16,26 @@ As in the paper, the bijection is the chain, in the empty context `⋄` (`emptyC
 with one object), which `yonedaCorollary` follows step by step as a `calc`:
 
 ```
-  (hom(a₀, -) ⟶ F) ≅ Nat(Hom_A(a₀, b), F b)             (natTransEquiv)
-                   ≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)   (natPiEquiv)
+  (hom(a₀, -) ⟶ F) ≅ Nat(⟦λb. Hom_A(a₀, b)⟧, ⟦F⟧)       (natTransEquiv)
+                   ≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)   (natPiEquiv, homFromTmEquiv)
                    ≅ Tm(a₀/A, F b)                       (cosliceCtxIso)
                    ≅ Tm(b : A ▹ᵈ f : Homₐ(ā₀, b), F b)   (homElimCtxIso)
                    ≅ Tm(⋄, F a₀)                         (yonedaEquiv)
                    ≅ F a₀                                (emptyCtxTmEquiv, appAtValueEquiv)
 ```
 
-* As in the paper, the copresheaf `F` is also a term `F : A → U_s` in the empty context
-  (`copresheafTm F`), the abstraction of its code, and `a₀ : A` the constant term at `a₀`
-  (`ptTm a₀`). Decoding the application of the term `F` gives back the copresheaf `F`, as a
-  functor into discrete categories over `⋄ ▹ b : A` (`appDisc_copresheafTm`), only
-  propositionally, through `piApp_piLam`. This equality is used at both ends of the chain.
+* As in the paper, the copresheaves `hom(a₀, -)` and `F` are also terms `λb. Hom_A(a₀, b)` and
+  `F` of `A → U_s` in the empty context (`copresheafTm`), the abstractions of their codes, and
+  `a₀ : A` the constant term at `a₀` (`ptTm a₀`). Decoding the application of such a term gives
+  back the copresheaf, as a functor into discrete categories over `⋄ ▹ b : A`
+  (`appDisc_copresheafTm`), only propositionally, through `piApp_piLam`. For `hom(a₀, -)`, this
+  is `Hom_A(a₀, b)` (`homFrom a₀`). These equalities are used at both ends of the chain.
 * The natural transformations `hom(a₀, -) ⟶ F` of `Type`-valued functors are those of the functors
   into discrete categories (`typeToCat`, which is fully faithful) on `⋄ ▹ b : A`, which is
-  equivalent to `A` (`ctxEquiv`). These are the natural transformations of `natPiEquiv`, for
-  the type `Hom_A(a₀, b)` of the category model in context `⋄ ▹ b : A` (`homFrom a₀`).
+  equivalent to `A` (`ctxEquiv`), decoded from the two terms. These are the natural
+  transformations of `natPiEquiv`, for the terms `λb. Hom_A(a₀, b)` and `F`, whose context
+  `b : A ▹ f : (λb. Hom_A(a₀, b)) b` is `b : A ▹ f : Hom_A(a₀, b)` across the first equality
+  (`homFromTmEquiv`).
 * The paper notes that the context `b : A ▹ f : Hom_A(a₀, b)` of `natPiEquiv`, an extension
   of the category model, is the coslice category `a₀/A`, and that the proof of Hom-Elim shows the
   context `b : A ▹ᵈ f : Homₐ(ā₀, b)` of Hom-elimination, an extension of the displayed model, to
@@ -52,8 +55,8 @@ with one object), which `yonedaCorollary` follows step by step as a `calc`:
 it is constant: in a context `Γ`, `b ↦ Hom(a₀ γ, b)` is contravariant in `γ`. So the corollary is
 in the empty context, as in the paper.
 
-The lemma before the corollary takes the hypothesis `hE` of uniqueness of empty types
-(`yonedaEquiv`), and so does the corollary. Through `Applications/Yoneda`, this file sees the
+The lemma before the corollary (`yonedaEquiv`), and so the corollary, use the axiom
+`emptyUnique` of uniqueness of empty types. Through `Applications/Yoneda`, this file sees the
 op-Disc rules of `Shared/OpDisc`, which do not apply to its types.
 -/
 
@@ -89,14 +92,6 @@ def Tm.pullIsoEquiv {X Y : Cat.{u, u}} (e : Y ≅ X) (T : ICatLax.{u, u}.Ty X)
     exact (congr_arg_heq (fun σ => s⦃σ⦄) e.hom_inv_id).trans (heq_of_eq (Tm.pull_id s))
 
 /-! ## The empty context -/
-
-/-- **The empty context** `⋄`, at level `v + 1`: the category with one object. -/
-abbrev emptyCtx : Cat.{v + 1, v + 1} :=
-  discrete' PUnit.{v + 2}
-
-/-- The object of the empty context. -/
-abbrev star : emptyCtx.{v} :=
-  PUnit.unit
 
 /-- The transports of a type in the empty context are identities: the only morphism of `⋄` is the
 identity, and the rule `Functor.map_id` applies to it. -/
@@ -213,11 +208,6 @@ theorem cosliceCtxIso_hom_cosliceCod :
 
 /-! ## The corollary for a copresheaf `F : A ⥤ Type v` -/
 
-/-- `F b`, for a term `F` of `A → U_s` in the empty context: the discrete type of level `v` in
-context `⋄ ▹ b : A` decoded from the application of `F`, whose lift is `app F`, by `rfl`. -/
-abbrev appDisc (F : Tm(emptyCtx, copresheafTy emptyCtx (smallTy A))) : IDiscOb.{v, v} (ctxA A) :=
-  ElDisc (piApp F)
-
 variable (F : A ⥤ Type v)
 
 /-- The copresheaf `F` on `⋄ ▹ b : A`, as a functor into discrete categories. -/
@@ -258,16 +248,33 @@ def typeToCatFullyFaithful : typeToCat.{v}.FullyFaithful where
     Cat.Hom.ext (CategoryTheory.Functor.ext (fun _ => rfl) fun _ _ _ => Discrete.hom_eq)
   preimage_map _ := rfl
 
-/-- **The natural transformations `hom(a₀, -) ⟶ F` are those of `Hom_A(a₀, b) ⟶ F b`**, of the
-functors into discrete categories on `⋄ ▹ b : A`, with `F b` decoded from the term `F`:
-`typeToCat` is fully faithful, `⋄ ▹ b : A` is equivalent to `A`, and decoding gives back the
-copresheaf (`appDisc_copresheafTm`). -/
+/-- **The natural transformations `hom(a₀, -) ⟶ F` are those of `⟦λb. Hom_A(a₀, b)⟧ ⟶ ⟦F⟧`**,
+of the functors into discrete categories on `⋄ ▹ b : A` decoded from the terms
+`λb. Hom_A(a₀, b)` and `F` of `A → U_s`: `typeToCat` is fully faithful, `⋄ ▹ b : A` is equivalent
+to `A`, and decoding gives back the copresheaves (`appDisc_copresheafTm`). -/
 def natTransEquiv :
-    (coyoneda.obj (op a₀) ⟶ F) ≃ (homFrom a₀ ⟶ (appDisc (copresheafTm F)).toFunctor) :=
+    (coyoneda.obj (op a₀) ⟶ F) ≃ ((appDisc (copresheafTm (coyoneda.obj (op a₀)))).toFunctor ⟶
+      (appDisc (copresheafTm F)).toFunctor) :=
   ((typeToCatFullyFaithful.whiskeringRight A).homEquiv.trans
     (ctxEquiv A).congrLeft.fullyFaithfulFunctor.homEquiv).trans
-    (Equiv.cast (congrArg (fun G : IDiscOb.{v, v} (ctxA A) => homFrom a₀ ⟶ G.toFunctor)
-      (appDisc_copresheafTm F).symm))
+    (Equiv.cast (congrArg₂ (fun G H : IDiscOb.{v, v} (ctxA A) => G.toFunctor ⟶ H.toFunctor)
+      (appDisc_copresheafTm (coyoneda.obj (op a₀))).symm (appDisc_copresheafTm F).symm))
+
+/-- **The context `b : A ▹ f : Hom_A(a₀, b)`**, extended by the application of the term
+`λb. Hom_A(a₀, b)`, is extended by `Hom_A(a₀, b)` (`homFrom a₀`), across the equality of the
+decoded application with the copresheaf (`appDisc_copresheafTm`): the terms of `F b` correspond.
+The equality of the types of terms is checked in the kernel, where the application `app` is the
+lift of its decoding by `rfl`. -/
+def homFromTmEquiv :
+    Tm(ctxA A ▹ app (copresheafTm (coyoneda.obj (op a₀))),
+        (app (copresheafTm F))⦃𝐩 (app (copresheafTm (coyoneda.obj (op a₀))))⦄) ≃
+      Tm(cosliceCtx a₀,
+        (CatModel.lift (appDisc (copresheafTm F)).toFunctor)⦃𝐩 (CatModel.lift (homFrom a₀))⦄) :=
+  Equiv.cast (by
+    kernel_exact congrArg (fun H : IDiscOb.{v, v} (ctxA A) =>
+      Tm(ctxA A ▹ CatModel.lift H.toFunctor,
+        (CatModel.lift (appDisc (copresheafTm F)).toFunctor)⦃𝐩 (CatModel.lift H.toFunctor)⦄))
+      (appDisc_copresheafTm (coyoneda.obj (op a₀))))
 
 /-- **The value of the term `F a₀` is the set `F a₀`**: the objects of `AsSmall (F a₀)`,
 discrete. -/
@@ -278,16 +285,21 @@ def appAtValueEquiv : ((appAt (copresheafTm F) (ptTm a₀)).obj star : Type (v +
 
 /-- **The paper's Yoneda corollary**: for a small category `A`, a copresheaf `F : A ⥤ Type v` and
 an object `a₀`, the natural transformations `hom(a₀, -) ⟶ F` are the elements of `F a₀`. As in the
-paper, for the copresheaf `F` as a term `F : A → U_s` and the term `a₀ : A`, by `natPiEquiv`
-for `Hom_A(a₀, b)` and `F b`, and the lemma before the corollary, in the empty context. -/
-def yonedaCorollary (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (op a₀) ⟶ F) ≃ F.obj a₀ :=
+paper, for the copresheaves as terms `λb. Hom_A(a₀, b)` and `F` of `A → U_s` and the term
+`a₀ : A`, by `natPiEquiv` for these terms, and the lemma before the corollary, in the empty
+context. -/
+def yonedaCorollary : (coyoneda.obj (op a₀) ⟶ F) ≃ F.obj a₀ :=
   calc (coyoneda.obj (op a₀) ⟶ F)
-      -- `≅ Nat(Hom_A(a₀, b), F b)`
-      ≃ (homFrom a₀ ⟶ (appDisc (copresheafTm F)).toFunctor) := natTransEquiv a₀ F
+      -- `≅ Nat(⟦λb. Hom_A(a₀, b)⟧, ⟦F⟧)`
+      ≃ ((appDisc (copresheafTm (coyoneda.obj (op a₀)))).toFunctor ⟶
+          (appDisc (copresheafTm F)).toFunctor) := natTransEquiv a₀ F
     -- `≅ Tm(b : A ▹ f : Hom_A(a₀, b), F b)`, by `natPiEquiv`
+    _ ≃ Tm(ctxA A ▹ app (copresheafTm (coyoneda.obj (op a₀))),
+          (app (copresheafTm F))⦃𝐩 (app (copresheafTm (coyoneda.obj (op a₀))))⦄) :=
+        (natPiEquiv (copresheafTm (coyoneda.obj (op a₀))) (copresheafTm F)).symm
     _ ≃ Tm(cosliceCtx a₀,
           (CatModel.lift (appDisc (copresheafTm F)).toFunctor)⦃𝐩 (CatModel.lift (homFrom a₀))⦄) :=
-        (natPiEquiv (homFrom a₀) (appDisc (copresheafTm F))).symm
+        homFromTmEquiv a₀ F
     -- `≅ Tm(a₀/A, F b)`
     _ ≃ Tm(Cat.of (cosliceCat A a₀), (app (copresheafTm F))⦃cosliceCod (ptTm a₀)⦄) :=
         (Tm.pullIsoEquiv (cosliceCtxIso a₀) _ _ (by kernel_rfl')).symm
@@ -295,7 +307,7 @@ def yonedaCorollary (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (op a₀) ⟶ F) 
     _ ≃ Tm(homElimCtx (ptTm a₀), (app (copresheafTm F))⦃homElimCod (ptTm a₀)⦄) :=
         Tm.pullIsoEquiv (homElimCtxIso (ptTm a₀)) _ _ (by kernel_rfl')
     -- `≅ Tm(⋄, F a₀)`, by the lemma before the corollary
-    _ ≃ Tm(emptyCtx, appAt (copresheafTm F) (ptTm a₀)) := yonedaEquiv _ _ hE
+    _ ≃ Tm(emptyCtx, appAt (copresheafTm F) (ptTm a₀)) := yonedaEquiv _ _
     -- `≅ F a₀`
     _ ≃ F.obj a₀ := (emptyCtxTmEquiv _).trans (appAtValueEquiv a₀ F)
 

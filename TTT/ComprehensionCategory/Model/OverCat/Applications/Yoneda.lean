@@ -3,6 +3,7 @@ import ComprehensionCategory.Model.OverCat.Shared.HomDisc
 import ComprehensionCategory.Model.OverCat.Shared.Pi
 import ComprehensionCategory.Model.OverCat.Shared.Universe
 import ComprehensionCategory.Model.OverCat.Shared.TwistDisc
+import ComprehensionCategory.Model.OverCat.Applications.NatPi
 
 /-!
 # The Yoneda lemma
@@ -17,9 +18,9 @@ Hom-elimination are those of `F a₀`:
 
 `A` is a category of level `v + 1`, seen in context `Γ` as the constant type at `A`, of the
 category model (`CatModel.constTy Γ A`) and of the contravariant one. `A → U_s` is the Π-type of
-the universe of discrete types of level `v` over it (`copresheafTy`, `Shared/Pi`,
-`Shared/Universe`), `F b` the application of `F` decoded, a discrete type in context `Γ ▹ b : A`
-(`app F`), and `F a₀` its substitution `(app F)⦃a₀.sec⦄` (`appAt F a₀`).
+the universe of discrete types of level `v` over it (`copresheafTy`), `F b` the application of
+`F` decoded, a discrete type in context `Γ ▹ b : A` (`app F`), and `F a₀` its substitution
+`(app F)⦃a₀.sec⦄` (`appAt F a₀`), all from `Applications/NatPi`.
 
 The proof is that of the paper, with `r = homElimR a₀` the substitution `[a₀/b, refl_a₀/f]`:
 
@@ -42,9 +43,9 @@ The Hom-type of `F b` is that of the discrete model (`Shared/HomDisc`), so the t
 `forgetComprehensionMap.tmEquiv`, which keeps the sections. Hom-Elim takes the motive back in the
 category model, through the inclusion.
 
-Twist-Disc holds by the op-Disc rules of `Shared/OpDisc`, from the axiom `emptyUnique`, which this
-file sees through `Shared/TwistDisc`. So the lemma depends on the axiom, and not only on the
-hypothesis `hE`, which Hom-Disc and the motive still take.
+Twist-Disc holds by the op-Disc rules of `Shared/OpDisc`, which this file sees through
+`Shared/TwistDisc`, and Hom-Disc and the motive by op-Disc as a theorem: all from the axiom
+`emptyUnique` of uniqueness of empty types.
 
 The file declares three rules, as conveniences (section Helpers), each oriented from left to right:
 
@@ -175,42 +176,22 @@ theorem reflAt_ty_disc (t : Tm(Γ, forgetComprehensionMap.toPre.obj B)) :
 
 /-- **`Refl_t`, for a term `t` of a discrete type**: Hom-Intro at `t`, a term of the Hom-type
 `Hom_B(t, t)` by Twist-Disc (`reflAt_ty_disc`), brought back to the category model (Lift-Elim),
-in the Hom-type of the discrete model. It has the type of `homDiscRefl hE t`, which is built from
+in the Hom-type of the discrete model. It has the type of `homDiscRefl t`, which is built from
 the values of `t`, with no Twist-Disc. -/
-def reflAtDisc (hE : EmptyUnique.{u}) (t : Tm(Γ, B)) : Tm(Γ, homDiscAt (Tm.toOp hE t) t) :=
+def reflAtDisc (t : Tm(Γ, B)) : Tm(Γ, homDiscAt (Tm.toOp t) t) :=
   (discTm ((tmEquivCatToDisp _).symm ((reflAt (forgetComprehensionMap.tmEquiv t)).castTy
-    (reflAt_ty_disc _)))).castTy (by kernel_exact (homDiscAt_eq (Tm.toOp hE t) t).symm)
+    (reflAt_ty_disc _)))).castTy (by kernel_exact (homDiscAt_eq (Tm.toOp t) t).symm)
 
 end ReflDisc
 
-/-! ## The types `A → U_s`, `F b` and `F a₀`
+/-! ## The bijection
 
-A category `A`, a type in the empty context, is in context `Γ` the constant type at `A`, covariant
-and contravariant, and the two extensions of `Γ` by it are the same category, by `rfl`.
-So the application of a term `F` of `A → U_s`, a term of the universe in the contravariant
-extension, decodes to a discrete type `F b` in context `Γ ▹ b : A` (`app F`). -/
+The types `A → U_s`, `F b` and `F a₀` are `copresheafTy Γ A`, `app F` and `appAt F a₀`
+(`Applications/NatPi`). -/
 
 variable {Γ : Cat.{v + 1, v + 1}} {A : Cat.{v + 1, v + 1}}
 
-variable (Γ A) in
-/-- The type `A → U_s` in context `Γ`, for a category `A`, a type in the empty context: the Π-type
-of the universe of discrete types over the constant type at `A`, contravariant. -/
-abbrev copresheafTy : ICatLax.{v + 1, v + 1}.Ty Γ :=
-  piTy (CatOpModel.constTy Γ A) (UDisc _)
-
-/-- `F b`, in the category model. -/
-abbrev app (F : Tm(Γ, copresheafTy Γ A)) :
-    ICatLax.{v + 1, v + 1}.Ty (Γ ▹ CatModel.constTy Γ A) :=
-  forgetComprehensionMap.toPre.obj <| liftDisc (ElDisc (piApp F))
-
-/-- `F a₀`: the type `F b`, substituted by `a₀`. -/
-abbrev appAt (F : Tm(Γ, copresheafTy Γ A)) (a₀ : Tm(Γ, CatModel.constTy Γ A)) :
-    ICatLax.{v + 1, v + 1}.Ty Γ :=
-  (app F)⦃a₀.sec⦄
-
 variable {F : Tm(Γ, copresheafTy Γ A)} {a₀ : Tm(Γ, CatModel.constTy Γ A)}
-
-/-! ## The bijection -/
 
 /-- `θ[a₀/b, refl_a₀/f]`: the substitution of a term of `F b` along `r`, a term of `F a₀`. -/
 def yonedaFun (θ : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄)) : Tm(Γ, appAt F a₀) :=
@@ -230,7 +211,7 @@ theorem yonedaFun_yonedaInv (k : Tm(Γ, appAt F a₀)) : yonedaFun (yonedaInv k)
 For a term `θ` of `F b`, with `θ* := θ[a₀/b, refl_a₀/f]`. The Hom-type of `F b` is that of the
 discrete model, so `θ`, `j(f, θ*)` and `θ*` are taken there (`toDisc`, `yonedaFunDisc`). -/
 
-variable (hE : EmptyUnique.{v + 1}) (θ : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄))
+variable (θ : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄))
 
 -- The proof does not unfold `F b`, and the elaborator times out reducing its substitutions.
 attribute [local irreducible] liftDisc
@@ -247,38 +228,37 @@ abbrev yonedaFunDisc : Tm(Γ, (liftDisc (ElDisc (piApp F)))⦃homElimCod a₀⦄
 
 /-- **The motive `Hom_{F b}(θ, j(f, θ*))`**, a type of the discrete model: the Hom-type from `θ` to
 its round trip `j(f, θ*) = yonedaInv (yonedaFun θ)`. The term `θ`, in the contravariant position,
-is a term of `(F b)ᵒᵖ`, which is `F b` if empty types are unique. -/
+is a term of `(F b)ᵒᵖ`, which is `F b` by op-Disc. -/
 abbrev roundTripHom : IDisc.{v + 1, v + 1}.Ty (homElimCtx a₀) :=
-  homDiscAt (Tm.toOp hE (toDisc θ)) (toDisc (yonedaInv (yonedaFun θ)))
+  homDiscAt (Tm.toOp (toDisc θ)) (toDisc (yonedaInv (yonedaFun θ)))
 
 /-- **The motive along `r` is `Hom_{F a₀}(θ*, θ*)`**: the Hom-type is stable under substitution, and
 `j(f, θ*)[a₀/b, refl_a₀/f]` is `θ*` by Hom-Comp. -/
 theorem roundTripHom_pull_homElimR :
-    (roundTripHom hE θ)⦃homElimR a₀⦄ =
-      homDiscAt (Tm.toOp hE (yonedaFunDisc θ)) (yonedaFunDisc θ) := by
-  kernel_exact (pull_homDiscAt (homElimR a₀) (Tm.toOp hE (toDisc θ))
+    (roundTripHom θ)⦃homElimR a₀⦄ =
+      homDiscAt (Tm.toOp (yonedaFunDisc θ)) (yonedaFunDisc θ) := by
+  kernel_exact (pull_homDiscAt (homElimR a₀) (Tm.toOp (toDisc θ))
     (toDisc (yonedaInv (yonedaFun θ)))).trans
-    (congrArg (homDiscAt · (yonedaFunDisc θ)) (toOp_pull hE (homElimR a₀) (toDisc θ)))
+    (congrArg (homDiscAt · (yonedaFunDisc θ)) (toOp_pull (homElimR a₀) (toDisc θ)))
 
 /-- **The premise `Refl_{θ*}`**, a term of `Hom_{F a₀}(θ*, θ*)`, the motive along `r`: Hom-Intro at
 `θ*`, a term of the twisted Hom-type, which is the Hom-type by Twist-Disc (`reflAtDisc`), seen in
 the category model. -/
-def yonedaRefl : Tm(Γ, (forgetComprehensionMap.toPre.obj (roundTripHom hE θ))⦃homElimR a₀⦄) :=
-  (forgetComprehensionMap.tmEquiv (reflAtDisc hE (yonedaFunDisc θ))).castTy (by
-    kernel_exact congrArg forgetComprehensionMap.toPre.obj (roundTripHom_pull_homElimR hE θ).symm)
+def yonedaRefl : Tm(Γ, (forgetComprehensionMap.toPre.obj (roundTripHom θ))⦃homElimR a₀⦄) :=
+  (forgetComprehensionMap.tmEquiv (reflAtDisc (yonedaFunDisc θ))).castTy (by
+    kernel_exact congrArg forgetComprehensionMap.toPre.obj (roundTripHom_pull_homElimR θ).symm)
 
 /-- **Hom-Elim: the term `j(f, Refl_{θ*})` of `Hom_{F b}(θ, j(f, θ*))`**, with the motive
 `roundTripHom` and the premise `yonedaRefl`. The motive is elaborated without its expected type,
 which the elaborator is slow to unify with its type, unfolding `homElimCtx a₀`. -/
-def roundTripHomTm : Tm(homElimCtx a₀, roundTripHom hE θ) :=
-  discTm (homElim (forgetComprehensionMap.toPre.obj (roundTripHom hE θ) :) (yonedaRefl hE θ))
+def roundTripHomTm : Tm(homElimCtx a₀, roundTripHom θ) :=
+  discTm (homElim (forgetComprehensionMap.toPre.obj (roundTripHom θ) :) (yonedaRefl θ))
 
-include hE in
 /-- **`j(f, θ*) ≡ θ`, by discreteness of `F b`**: there is a term of `Hom_{F b}(θ, j(f, θ*))`
 (`roundTripHomTm`), so the two terms are equal (Hom-Disc). -/
 theorem yonedaInv_yonedaFun : yonedaInv (yonedaFun θ) = θ :=
   (discTm_injective
-    (eq_of_homDiscAt hE (toDisc θ) (toDisc (yonedaInv (yonedaFun θ))) (roundTripHomTm hE θ))).symm
+    (eq_of_homDiscAt (toDisc θ) (toDisc (yonedaInv (yonedaFun θ))) (roundTripHomTm θ))).symm
 
 variable (F a₀) in
 /-- **The paper's lemma before the Yoneda corollary**: for a type `A` in the empty context and
@@ -288,7 +268,7 @@ reflexivity and Hom-Elim. -/
 def yonedaEquiv : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄) ≃ Tm(Γ, appAt F a₀) where
   toFun := yonedaFun
   invFun := yonedaInv
-  left_inv := yonedaInv_yonedaFun hE
+  left_inv := yonedaInv_yonedaFun 
   right_inv := yonedaFun_yonedaInv
 
 end ComprehensionCategory.OverCat

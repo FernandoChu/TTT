@@ -26,12 +26,15 @@ The paper's applications, synthetic category theory in Twisted Type Theory, in t
   transformations between the sections of `f` and `g` (`natEquiv`), naturally in `Γ`; for functors
   `F G : A ⥤ B`, the natural transformations `F ⟶ G` (`natHomEquiv`). The twisted Hom-type of
   Hom-Intro is the instance at the variable, twice, by `rfl`.
-* `NatPi`: natural transformations as terms in an extended context. For `F : Γ ⥤ Cat` and `G` into
-  discrete categories, of level `v`, the terms of `G` in context `Γ ▹ x : F` are the natural
-  transformations `F ⟶ G` (`natPiEquiv`), by the paper's chain: application of the twisted function
-  type `F̄ → G` (`Shared/FunTwist`), twisted directed univalence (`TwistedDirectedUnivalence`), and
-  `natEquiv` at the universe. The bijection sends `θ` to the transformation whose component at `γ`
-  sends `x` to the value of `θ` at `(γ, x)`, and it is natural in `Γ`.
+* `NatPi`: natural transformations as terms in an extended context. The copresheaves on a type `A`
+  in the empty context, a category, are the terms `F : A → U_s`, the Π-type of the universe of
+  discrete types (`copresheafTy`), whose application decodes to the discrete type `F a` in context
+  `a : A` (`appDisc F`, with functor `⟦F⟧`). For copresheaves `F` and `G`, the terms of `G a` in
+  context `a : A ▹ x : F a` are the natural transformations `⟦F⟧ ⟶ ⟦G⟧` (`natPiEquiv`), by the
+  paper's chain: application of the twisted function type `F̄a → G a` (`Shared/FunTwist`),
+  twisted directed univalence (`TwistedDirectedUnivalence`), and `natEquiv` at the universe. The
+  bijection sends `θ` to the transformation whose component at `a` sends `x` to the value of `θ`
+  at `(a, x)`.
 * `TwistedDirectedUnivalence`: the twisted form of directed univalence. For a type `A` and a
   discrete type `B` of level `v`, the terms of the twisted function type `Ā → B`
   (`Shared/FunTwist`) are those of the twisted Hom-type `Hom_U(Ā, B)` of the universe at their
@@ -53,11 +56,12 @@ The paper's applications, synthetic category theory in Twisted Type Theory, in t
 * `YonedaCorollary`: the Yoneda corollary. For a small category `A`, a copresheaf `F : A ⥤ Type v`
   and an object `a₀`, the natural transformations `hom(a₀, -) ⟶ F` are the elements of `F a₀`
   (`yonedaCorollary`), by the paper's chain in the empty context, for `A` as a type, the constant
-  type at `AsSmall A`, the copresheaf `F` as a term `F : A → U_s` and `a₀ : A` the constant term:
-  natural transformations `Hom_A(a₀, b) ⟶ F b` (`typeToCat` is fully faithful), terms of `F b` in
-  context `b : A ▹ f : Hom_A(a₀, b)` (`natPiEquiv`), terms of `F b` on the coslice `a₀/A`,
+  type at `AsSmall A`, the copresheaves as terms `λb. Hom_A(a₀, b)` and `F` of `A → U_s` and
+  `a₀ : A` the constant term: natural transformations `⟦λb. Hom_A(a₀, b)⟧ ⟶ ⟦F⟧` (`typeToCat` is
+  fully faithful), terms of `F b` in context `b : A ▹ f : Hom_A(a₀, b)` (`natPiEquiv`), terms of
+  `F b` on the coslice `a₀/A`,
   which that context is (`cosliceCtxIso`), and so is the context of Hom-elimination, terms of
-  `F a₀` (the lemma), and the elements of `F a₀`. As the lemma, it takes the hypothesis `hE`.
+  `F a₀` (the lemma), and the elements of `F a₀`. As the lemma, it uses the axiom `emptyUnique`.
 -/
 
 universe u v
@@ -169,25 +173,21 @@ end TwistedDirectedUnivalence
 
 section NatPi
 
-variable {Γ : Cat.{v + 1, v + 1}} {F : Γ ⥤ Cat.{v, v}} {G : IDiscOb.{v, v} Γ}
+variable {A : Cat.{v + 1, v + 1}} {F G : Tm(emptyCtx, copresheafTy emptyCtx A)}
 
-/-- **The terms of `G` in context `Γ ▹ x : F` are the natural transformations `F ⟶ G`.** -/
-recall ComprehensionCategory.OverCat.natPiEquiv (F : Γ ⥤ Cat.{v, v}) (G : IDiscOb.{v, v} Γ) :
-    Tm(Γ ▹ CatModel.lift F, (CatModel.lift G.toFunctor)⦃𝐩 (CatModel.lift F)⦄) ≃
-      (F ⟶ G.toFunctor)
+/-- **The terms of `G a` in context `a : A ▹ x : F a` are the natural transformations
+`⟦F⟧ ⟶ ⟦G⟧`.** -/
+recall ComprehensionCategory.OverCat.natPiEquiv (F G : Tm(emptyCtx, copresheafTy emptyCtx A)) :
+    Tm(emptyCtx ▹ CatModel.constTy emptyCtx A ▹ app F, (app G)⦃𝐩 (app F)⦄) ≃
+      ((appDisc F).toFunctor ⟶ (appDisc G).toFunctor)
 
-/-- The component at `γ` sends `x` to the value of `θ` at `(γ, x)`. -/
+/-- The component at `a` sends `x` to the value of `θ` at `(a, x)`. -/
 recall ComprehensionCategory.OverCat.natPiEquiv_app_obj
-    (θ : Tm(Γ ▹ CatModel.lift F, (CatModel.lift G.toFunctor)⦃𝐩 (CatModel.lift F)⦄)) (γ : Γ)
-    (x : F.obj γ) :
-    ((natPiEquiv F G θ).app γ).toFunctor.obj x = ULift.down ((CatModel.Tm.toSection θ).obj
-      ((∫ (CatModel.lift F)).tot (a := γ) (ULift.up.{v + 1} x)))
-
-/-- The bijection is natural in `Γ`. -/
-recall ComprehensionCategory.OverCat.natPiEquiv_pull {Δ : Cat.{v + 1, v + 1}} (σ : Δ ⟶ Γ)
-    (θ : Tm(Γ ▹ CatModel.lift F, (CatModel.lift G.toFunctor)⦃𝐩 (CatModel.lift F)⦄)) :
-    natPiEquiv (σ.toFunctor ⋙ F) (SmallIDisc.pull σ G) θ⦃𝐪(σ, CatModel.lift F)⦄ =
-      Functor.whiskerLeft σ.toFunctor (natPiEquiv F G θ)
+    (θ : Tm(emptyCtx ▹ CatModel.constTy emptyCtx A ▹ app F, (app G)⦃𝐩 (app F)⦄))
+    (a : (emptyCtx ▹ CatModel.constTy emptyCtx A : Cat.{v + 1, v + 1}))
+    (x : (appDisc F).toFunctor.obj a) :
+    ((natPiEquiv F G θ).app a).toFunctor.obj x = ULift.down ((CatModel.Tm.toSection θ).obj
+      ((∫ (CatModel.lift (appDisc F).toFunctor)).tot (a := a) (ULift.up.{v + 1} x)))
 
 end NatPi
 
@@ -213,19 +213,19 @@ recall ComprehensionCategory.OverCat.yonedaFun_yonedaInv (k : Tm(Γ, appAt F a�
 
 /-- `j(f, θ*) ≡ θ`, by Hom-Elim into `Hom_{F b}(θ, j(f, θ*))` with the premise `Refl_{θ*}`, and
 Hom-Disc. -/
-recall ComprehensionCategory.OverCat.yonedaInv_yonedaFun (hE : EmptyUnique.{v + 1})
+recall ComprehensionCategory.OverCat.yonedaInv_yonedaFun
     (θ : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄)) : yonedaInv (yonedaFun θ) = θ
 
 /-- **The lemma before the Yoneda corollary**: for `A` a type in the empty context, `F : A → U_s`
 and `a₀ : A`, the terms of `F b` over the context of Hom-Elim are those of `F a₀`, if empty types
 are unique. -/
 recall ComprehensionCategory.OverCat.yonedaEquiv (F : Tm(Γ, copresheafTy Γ A))
-    (a₀ : Tm(Γ, CatModel.constTy Γ A)) (hE : EmptyUnique.{v + 1}) :
+    (a₀ : Tm(Γ, CatModel.constTy Γ A)) :
     Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄) ≃ Tm(Γ, appAt F a₀)
 
 /-- The bijection is the substitution along the reflexivity. -/
-example (hE : EmptyUnique.{v + 1}) (θ : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄)) :
-    yonedaEquiv F a₀ hE θ = θ⦃homElimR a₀⦄ :=
+example (θ : Tm(homElimCtx a₀, (app F)⦃homElimCod a₀⦄)) :
+    yonedaEquiv F a₀ θ = θ⦃homElimR a₀⦄ :=
   rfl
 
 end Yoneda
@@ -244,8 +244,8 @@ recall ComprehensionCategory.OverCat.emptyCtxTmEquiv (X : ICatLax.{v + 1, v + 1}
     Tm(emptyCtx, X) ≃ X.obj star
 
 /-- **The Yoneda corollary**: the natural transformations `hom(a₀, -) ⟶ F` are the elements of
-`F a₀`, if empty types are unique. -/
+`F a₀`. -/
 recall ComprehensionCategory.OverCat.yonedaCorollary {A : Cat.{v, v}} (a₀ : A) (F : A ⥤ Type v)
-    (hE : EmptyUnique.{v + 1}) : (coyoneda.obj (Opposite.op a₀) ⟶ F) ≃ F.obj a₀
+    : (coyoneda.obj (Opposite.op a₀) ⟶ F) ≃ F.obj a₀
 
 end YonedaCorollary

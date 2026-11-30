@@ -17,27 +17,28 @@ the covariant ones, the functors `ctx₀ ⥤ Cat`: the two types are equal (`ty_
 (`swapTy`, inverse to `unswapTy`, `swapTyEquiv`), and `swapTy` is the identity across it
 (`swapTy_heq`).
 
-The fibres of the category model and of the contravariant one over `ctx₀` are isomorphic, and the
-comprehensions agree on them:
+The comprehensions agree on these types, and so do the terms:
 
-* `swapFiber : ICatLax.Fiber ctx₀ ⥤ ICatOpLax.Fiber ctx₀` is `swapTy` on objects, and sends a lax
-  transformation to the one with the same components: its 2-cells are at the morphisms of `ctx₀`,
-  which are identities, where they are identities. It is bijective on objects and fully faithful
-  (`swapFiberFullyFaithful`), so it is an isomorphism of categories.
-* The context extensions are isomorphic over `ctx₀` (`swapExtIso`, `swapExtIso_hom_proj`): both
-  have the pairs `(⟨⟩, x)` of an object of `A ⟨⟩` as objects, and the morphisms of `A ⟨⟩` as
-  morphisms, which the covariant model writes `A f x ⟶ y` and the contravariant one `x ⟶ A f y`.
-  The isomorphism is natural in the morphisms of the fibre (`swapExtIso_naturality`).
-* So the terms are the same (`swapTmEquiv`): this is ◇-Swap-Tm.
+* The unstraightenings `∫⁻ (swapTy A)` and `∫ A` are equal (`unstraighten_swapTy`): both have the
+  objects of `A ⟨⟩` over `⟨⟩`, and the morphisms of `A ⟨⟩` over the only morphism of `ctx₀`, which
+  the covariant model writes `A f x ⟶ y` and the contravariant one `x ⟶ A f y`, `A f` being the
+  identity. So the comprehensions are equal, `CatOpModel.compr.obj (swapTy A) =
+  CatModel.compr.obj A` (`compr_swapTy`).
+* The context extensions are also isomorphic over `ctx₀` by a computing isomorphism, the identity
+  on objects (`swapExtIso`, `swapExtIso_hom_proj`), so the terms are the same (`swapTmEquiv`): this
+  is ◇-Swap-Tm.
+* The fibres are isomorphic: `swapFiber : ICatLax.Fiber ctx₀ ⥤ ICatOpLax.Fiber ctx₀` is `swapTy` on
+  objects, and sends a lax transformation to the one with the same components, its 2-cells, at the
+  identity of `ctx₀`, being identities. It is bijective on objects and fully faithful
+  (`swapFiberFullyFaithful`), and `swapExtIso` is natural in its morphisms
+  (`swapExtIso_naturality`). The fibres are not equal: the morphisms of the category model are lax
+  transformations (`Opfibration.Straightening.LaxTrans`), and those of the contravariant model
+  oplax ones (`Fibration.Straightening.LaxTrans`), different structures.
 
-The paper has the fibres equal. Their objects are (`ty_ctx₀_eq`), but not their morphisms: those
-of the category model are lax transformations (`Opfibration.Straightening.LaxTrans`), and those of
-the contravariant model oplax ones (`Fibration.Straightening.LaxTrans`), different structures,
-which only agree over `ctx₀` because their 2-cells are identities there. Nor are the context
-extensions equal by `rfl`: `A.map f` is the identity for
-every morphism `f` of `ctx₀`, which is `𝟙 ⟨⟩` by eta, but the rule `Functor.map_id` only rewrites
-`A.map (𝟙 ⟨⟩)`, and the rules rewrite `A.map (𝟙 ⟨⟩)` before the elaborator can compare it with
-`A.map f`. So the definitions take the objects of `ctx₀` apart and rewrite `f` to `𝟙 ⟨⟩`
+None of these equalities hold by `rfl`: `A.map f` is the identity for every morphism `f` of `ctx₀`,
+which is `𝟙 ⟨⟩` by eta, but the rule `Functor.map_id` only rewrites `A.map (𝟙 ⟨⟩)`, and the rules
+rewrite `A.map (𝟙 ⟨⟩)` before the elaborator can compare it with `A.map f`. So the proofs and
+definitions take the objects of `ctx₀` apart and rewrite `f` to `𝟙 ⟨⟩`
 (`discrete'_hom_ext`), after which the rules apply: in the data, through `eqToHom` and the
 transports `flipHom` and `unflipHom` between `A f x ⟶ y` and `x ⟶ A f y`. For the same reason,
 `unswapTy (swapTy A)` and `A` agree componentwise by `rfl`, but the kernel does not compare them as
@@ -241,6 +242,64 @@ def swapTmEquiv : Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A) :=
   (Tm.secEquiv A).trans (Tm.equivOfIso (swapExtIso A) (swapExtIso_hom_proj A))
 
 end Ext
+
+/-! ## The comprehensions -/
+
+section Compr
+
+variable (A : ICatLax.{u, u}.Ty ctx₀)
+
+/-- The morphisms of the unstraightenings of `swapTy A` and of `A` are the same: over the identity,
+the only morphism of `ctx₀`, both are the morphisms of `A ⟨⟩`. -/
+theorem unstraighten_swapTy_hom : @(∫⁻ (swapTy A)).Hom = @(∫ A).Hom := by
+  funext a a' f x y
+  cases a; cases a'
+  obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
+  rfl
+
+/-- **The unstraightenings of `swapTy A` and of `A` are equal**: they have the same objects and
+morphisms (`unstraighten_swapTy_hom`), and the same identities and composites, which over the
+identity of `ctx₀` are those of `A ⟨⟩`. -/
+theorem unstraighten_swapTy : ∫⁻ (swapTy A) = ∫ A := by
+  refine Displayed.ext_heq rfl (heq_of_eq (unstraighten_swapTy_hom A)) ?_ ?_
+  · refine Function.hfunext rfl fun a a' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun x x' h => ?_
+    obtain rfl := eq_of_heq h
+    cases a
+    exact HEq.rfl
+  · refine Function.hfunext rfl fun a a' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun b b' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun c c' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun f f' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun g g' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun x x' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun y y' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun z z' h => ?_
+    obtain rfl := eq_of_heq h
+    cases a; cases b; cases c
+    obtain rfl : f = 𝟙 _ := discrete'_hom_ext _ _
+    obtain rfl : g = 𝟙 _ := discrete'_hom_ext _ _
+    refine Function.hfunext rfl fun φ φ' h => ?_
+    obtain rfl := eq_of_heq h
+    refine Function.hfunext rfl fun ψ ψ' h => ?_
+    obtain rfl := eq_of_heq h
+    exact HEq.rfl
+
+/-- **The comprehensions agree on the types in the empty context**: the comprehension of the
+contravariant model at `swapTy A` is that of the category model at `A`, both the projection of the
+total category of the same displayed category (`unstraighten_swapTy`). -/
+theorem compr_swapTy : CatOpModel.compr.obj (swapTy A) = CatModel.compr.obj A :=
+  congrArg DisplayedCat.total.obj (unstraighten_swapTy A)
+
+end Compr
 
 /-! ## The fibres -/
 

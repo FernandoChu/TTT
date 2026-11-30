@@ -10,10 +10,10 @@ The opposite `opFunctor'.obj C` of a discrete category `C` is discrete
 
 A discrete category need not be its own opposite: its morphisms `x ⟶ y` and `y ⟶ x` are
 subsingletons inhabited exactly when `x = y`, so equivalent types, but not equal in general. When
-`x ≠ y`, both are empty, and two empty types are not provably equal. They are if empty types are
-unique (`EmptyUnique`, in `Logic/EmptyUnique`), and then every discrete category is its own
-opposite (`opFunctor'_obj_of_isDiscrete`), and so is every functor into discrete categories
-(`comp_opFunctor'_of_isDiscrete`).
+`x ≠ y`, both are empty, and two empty types are not provably equal from Lean's axioms. They are
+by uniqueness of empty types (the axiom `emptyUnique`, in `Logic/EmptyUnique`), and so every
+discrete category is its own opposite (`opFunctor'_obj_of_isDiscrete`), and so is every functor
+into discrete categories (`comp_opFunctor'_of_isDiscrete`).
 
 Two category structures on the same objects are equal if their morphisms are, provided that these
 are subsingletons (`category_eq_of_hom_eq`), and functors into categories with subsingleton
@@ -56,28 +56,28 @@ theorem catHom_heq_of_obj {S T : Type u} {c c' : Category.{v} S} {d d' : Categor
   subst hc hd
   exact heq_of_eq (Cat.Hom.ext (Functor.ext hobj fun _ _ _ => Subsingleton.elim _ _))
 
-/-- **If empty types are unique, a discrete category is its own opposite**: its morphisms `y ⟶ x`
+/-- **A discrete category is its own opposite**, by uniqueness of empty types: its morphisms `y ⟶ x`
 and `x ⟶ y` are those of `x` if `x = y`, and empty types otherwise. -/
-theorem opCategory'_eq_of_isDiscrete (hE : EmptyUnique.{v}) (C : Cat.{v, u}) [IsDiscrete C] :
+theorem opCategory'_eq_of_isDiscrete (C : Cat.{v, u}) [IsDiscrete C] :
     opCategory' (Cat.str C) = Cat.str C :=
   category_eq_of_hom_eq _ _ fun x y => by
     by_cases h : x = y
     · subst h
       rfl
-    · exact hE _ _ ⟨fun f => h (IsDiscrete.eq_of_hom (C := C) f).symm⟩
+    · exact emptyUnique _ _ ⟨fun f => h (IsDiscrete.eq_of_hom (C := C) f).symm⟩
         ⟨fun f => h (IsDiscrete.eq_of_hom (C := C) f)⟩
 
-theorem opFunctor'_obj_of_isDiscrete (hE : EmptyUnique.{v}) (C : Cat.{v, u}) [IsDiscrete C] :
+theorem opFunctor'_obj_of_isDiscrete (C : Cat.{v, u}) [IsDiscrete C] :
     opFunctor'.obj C = C :=
-  congrArg (@Cat.of C) (opCategory'_eq_of_isDiscrete hE C)
+  congrArg (@Cat.of C) (opCategory'_eq_of_isDiscrete C)
 
-/-- **If empty types are unique, a functor into discrete categories is its own opposite**: the
+/-- **A functor into discrete categories is its own opposite**, by uniqueness of empty types: the
 opposite of each functor between discrete categories is that functor, as they agree on objects. -/
-theorem comp_opFunctor'_of_isDiscrete (hE : EmptyUnique.{v}) {Γ : Type u₁} [Category.{v₁} Γ]
+theorem comp_opFunctor'_of_isDiscrete {Γ : Type u₁} [Category.{v₁} Γ]
     (A : Γ ⥤ Cat.{v, u}) (hA : ∀ γ, IsDiscrete (A.obj γ)) : A ⋙ opFunctor' = A :=
-  Functor.hext (fun γ => @opFunctor'_obj_of_isDiscrete hE (A.obj γ) (hA γ)) fun γ γ' f =>
-    @catHom_heq_of_obj _ _ _ _ _ _ (@opCategory'_eq_of_isDiscrete hE (A.obj γ) (hA γ))
-      (@opCategory'_eq_of_isDiscrete hE (A.obj γ') (hA γ'))
+  Functor.hext (fun γ => @opFunctor'_obj_of_isDiscrete (A.obj γ) (hA γ)) fun γ γ' f =>
+    @catHom_heq_of_obj _ _ _ _ _ _ (@opCategory'_eq_of_isDiscrete (A.obj γ) (hA γ))
+      (@opCategory'_eq_of_isDiscrete (A.obj γ') (hA γ'))
       (fun x y => (hA γ').subsingleton x y) (opFunctor'.map (A.map f)) (A.map f) fun _ => rfl
 
 end CategoryTheory

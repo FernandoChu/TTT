@@ -46,8 +46,8 @@ every folder. Keep it up to date when a folder's content changes.
   `open scoped Displayed` (or `DoubleDisplayed`).
 - No `sorry`, no new axioms, no `noncomputable`. Factorizations are data (as in `IsOpcartesian`)
   rather than `∃!` so that constructions from them compute and reduce. The one axiom,
-  `emptyUnique` (`Logic/EmptyUniqueAxiom`), makes op-Disc a rule in `OverCat/Shared/OpDisc`, and
-  only that file imports it; elsewhere uniqueness of empty types is a hypothesis `hE`. Only
+  `emptyUnique` (`Logic/EmptyUnique`), uniqueness of empty types as in the paper, is used directly
+  where needed, never as a hypothesis. It makes op-Disc a rule in `OverCat/Shared/OpDisc`. Only
   `OverCat/Shared/TwistDisc`, `OverCat/Applications/Yoneda`, `OverCat/Applications/YonedaCorollary`
   and the `Readme`s see these rules: they break constructions that look into the opposite of a
   discrete type (see the docstring of `OpDisc`).
