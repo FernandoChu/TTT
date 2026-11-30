@@ -205,6 +205,14 @@ theorem unstraighten_comp_straighten :
         obtain rfl := eq_of_heq hs
         exact HEq.rfl)
 
+/-- **Straightening–unstraightening is an isomorphism of categories over `Cat`**: the
+unstraightening and the straightening are inverse to each other. -/
+def straighteningIso : VertIso IProf.{u, v₁, u₁} DisplayedCat.{u, u, v₁, u₁} where
+  hom := unstraighten
+  inv := straighten
+  hom_inv_id := unstraighten_comp_straighten
+  inv_hom_id := straighten_comp_unstraighten
+
 /-- **The total categories are isomorphic**: the functors of `straighteningEquivTotal` are inverse
 to each other. -/
 theorem straighteningEquivTotal_functor_comp_inverse :

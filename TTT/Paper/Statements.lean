@@ -99,14 +99,12 @@ def definition6 :
   ⟨DiscreteModel.fullSplitComprehension, CatModel.fullSplitComprehension,
     CatOpModel.fullSplitComprehension, DisplayedModel.fullSplitComprehension⟩
 
-/-- **Remark 7**, its last sentence: `DispCat(A)` is, up to isomorphism, the category of
-displayed categories over `A`: straightening and unstraightening are inverse vertical functors. -/
-theorem remark7 :
-    Straightening.straighten ⋙ᵥ Straightening.unstraighten =
-        VertFunctor.id DisplayedCat.{u, u, v₁, u₁} ∧
-      Straightening.unstraighten ⋙ᵥ Straightening.straighten =
-        VertFunctor.id IProf.{u, v₁, u₁} :=
-  ⟨Straightening.straighten_comp_unstraighten, Straightening.unstraighten_comp_straighten⟩
+/-- **Remark 7**, its last sentence: the fibre of `𝒯_d` over a category `A` is isomorphic to the
+category of displayed categories over `A`. Here `𝒯_d`, `IProf`, and the displayed categories,
+`DisplayedCat`, are isomorphic over `Cat`, by straightening and unstraightening
+(`Straightening.straighteningIso`), so their fibres are. -/
+def remark7 : VertIso IProf.{u, v₁, u₁} DisplayedCat.{u, u, v₁, u₁} :=
+  Straightening.straighteningIso
 
 /-- **Definition 8**: for `k = s, +, -, d`, the presheaves `Ty_k` and `Tm_k` of types and terms of
 the CwF on `Cat` of the discrete, covariant, contravariant and displayed category models: `Ty_k(Γ)`

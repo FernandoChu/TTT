@@ -17,6 +17,9 @@ on each displayed hom-type, as data) with chosen preimages `F (G y) ≅ y` of ev
 equivalence over the base (`VertEquivalence.ofFullyFaithful`). The inverse sends `ψ` to the
 preimage of `ψ` conjugated by these isomorphisms.
 
+An *isomorphism over `A`* (`VertIso`) is a pair of vertical functors inverse to each other, up to
+equality of vertical functors.
+
 The induced equivalence of total categories is `VertEquivalence.total` in
 `Displayed/Displayed/Total.lean`, and the transfer of cleavages along a vertical equivalence is in
 `Displayed/Fibration/` and `Displayed/Opfibration/`.
@@ -44,6 +47,18 @@ structure VertEquivalence (D : Displayed.{v₂, u₂} A) (E : Displayed.{v₃, u
   unitIso : VertFunctor.id D ≅ functor ⋙ᵥ inverse
   /-- The counit. -/
   counitIso : inverse ⋙ᵥ functor ≅ VertFunctor.id E
+
+/-- An isomorphism of categories over `A`: vertical functors in both directions, inverse to each
+other. -/
+structure VertIso (D : Displayed.{v₂, u₂} A) (E : Displayed.{v₃, u₃} A) : Type _ where
+  /-- The functor. -/
+  hom : VertFunctor D E
+  /-- The inverse functor. -/
+  inv : VertFunctor E D
+  /-- The functor, then its inverse, is the identity. -/
+  hom_inv_id : hom ⋙ᵥ inv = VertFunctor.id D
+  /-- The inverse, then the functor, is the identity. -/
+  inv_hom_id : inv ⋙ᵥ hom = VertFunctor.id E
 
 /-- The identity equivalence of a displayed category. -/
 def VertEquivalence.refl (D : Displayed.{v₂, u₂} A) : VertEquivalence D D where

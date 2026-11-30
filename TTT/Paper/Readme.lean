@@ -93,13 +93,9 @@ recall Paper.definition6 :
     FullSplitComprehension IDisc.{u, u, u, u} × FullSplitComprehension ICatLax.{u, u, u, u} ×
       FullSplitComprehension ICatOpLax.{u, u, u, u} × FullSplitComprehension IProf.{u, u, u}
 
-/-- **Remark 7**, its last sentence: `DispCat(A)` is isomorphic to the category of displayed
-categories over `A`. -/
-recall Paper.remark7 :
-    Straightening.straighten ⋙ᵥ Straightening.unstraighten =
-        VertFunctor.id DisplayedCat.{u, u, v₁, u₁} ∧
-      Straightening.unstraighten ⋙ᵥ Straightening.straighten =
-        VertFunctor.id IProf.{u, v₁, u₁}
+/-- **Remark 7**, its last sentence: the fibre of `𝒯_d` over `A` is isomorphic to the category of
+displayed categories over `A`, as `𝒯_d` and `DisplayedCat` are isomorphic over `Cat`. -/
+recall Paper.remark7 : VertIso IProf.{u, v₁, u₁} DisplayedCat.{u, u, v₁, u₁}
 
 /-- **Definition 8**: the presheaves `Ty_k` and `Tm_k` of types and terms of the CwFs on `Cat` of
 the four category models. -/

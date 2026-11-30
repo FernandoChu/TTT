@@ -16,7 +16,8 @@ import Displayed.Displayed.Codomain
   morphisms (`VertFunctor.eq_of_map_cast`).
 * `DisplayedCat`: the displayed categories and displayed functors, displayed over `Cat`, and
   reindexing. Its equivalence with `cod Cat` is in `CodCatEquiv/`.
-* `Equivalence`: equivalences over the base (`VertEquivalence`), which are fully faithful.
+* `Equivalence`: equivalences over the base (`VertEquivalence`), which are fully faithful, and
+  isomorphisms over the base (`VertIso`).
 * `Total`: the total category `D.Total`, `π`, `ι`, and the functors that displayed functors induce
   between total categories, as well as the natural transformations and equivalences that vertical
   ones induce.

@@ -28,7 +28,8 @@ The files give its ingredients:
 * `Straighten`: the functor `straighten`, sending `D` to the lax normal functor
   `op a ↦ D.Fiber a`, with the profunctors `(y, x) ↦ (x ⟶[f] y)` of the morphisms of `D` over each
   `f`.
-* `Equivalence`: the unit and counit, the equivalence `straighteningEquiv`, and the isomorphism.
+* `Equivalence`: the unit and counit, the equivalence `straighteningEquiv`, and the isomorphism
+  `straighteningIso`.
   The counit is the identity: `unstraightenObj (straightenObj D)` is `D` by `rfl`. The unit is the
   identity propositionally: `straightenObj (unstraightenObj F) = F`.
 -/
@@ -46,11 +47,8 @@ recall Displayed.Straightening.straighteningEquiv :
 /-- **Straightening–unstraightening is an isomorphism of categories over `Cat`**: the two vertical
 functors are inverse to each other, on the nose in one direction and propositionally in the
 other. -/
-recall Displayed.Straightening.straighten_comp_unstraighten :
-    straighten ⋙ᵥ unstraighten = VertFunctor.id DisplayedCat.{u, u, v₁, u₁}
-
-recall Displayed.Straightening.unstraighten_comp_straighten :
-    unstraighten ⋙ᵥ straighten = VertFunctor.id IProf.{u, v₁, u₁}
+recall Displayed.Straightening.straighteningIso :
+    VertIso IProf.{u, v₁, u₁} DisplayedCat.{u, u, v₁, u₁}
 
 /-- On objects. -/
 recall Displayed.Straightening.unstraightenObj_straightenObj {A : Cat.{v₁, u₁}}
