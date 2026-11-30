@@ -148,6 +148,8 @@ instance ICatLax.preSplitFib : PreSplitFib ICatLax.{v, u, v₁, u₁} where
   clift u G := ICatLax.clift u G
   isCartesianClift u G := ICatLax.isCartesianClift u G
 
+/-- `ICatLax` is a split fibration: its chosen lifts, identity transformations, are strictly
+functorial, by `rfl`. -/
 instance ICatLax.splitFib : SplitFib ICatLax.{v, u, v₁, u₁} := {}
 
 end Displayed

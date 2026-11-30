@@ -42,6 +42,8 @@ instance displayedCatComprehension : Comprehension DisplayedCat.{u, u, u, u} :=
 /-- **The displayed categories** form a full split comprehension category over `Cat`. -/
 instance displayedCatSplitComprehension : SplitComprehension DisplayedCat.{u, u, u, u} where
 
+/-- The comprehension of displayed categories is full: taking total categories is fully faithful
+(`DisplayedCat.totalFullyFaithful`). -/
 @[instance_reducible]
 instance displayedCatFullComprehension : FullComprehension DisplayedCat.{u, u, u, u} where
   comprFullyFaithful := DisplayedCat.totalFullyFaithful
@@ -61,6 +63,8 @@ instance splitOpfibComprehension : Comprehension SplitOpfibLax.{u, u, u, u} :=
 /-- **The split opfibration model** is a full split comprehension category over `Cat`. -/
 instance splitOpfibSplitComprehension : SplitComprehension SplitOpfibLax.{u, u, u, u} where
 
+/-- The split opfibration model is full: forgetting the opcleavage is fully faithful, and so is
+taking total categories. -/
 @[instance_reducible]
 instance splitOpfibFullComprehension : FullComprehension SplitOpfibLax.{u, u, u, u} where
   comprFullyFaithful := SplitOpfibLax.forgetFullyFaithful.comp DisplayedCat.totalFullyFaithful
@@ -80,6 +84,8 @@ instance splitFibComprehension : Comprehension SplitFibLax.{u, u, u, u} :=
 /-- **The split fibration model** is a full split comprehension category over `Cat`. -/
 instance splitFibSplitComprehension : SplitComprehension SplitFibLax.{u, u, u, u} where
 
+/-- The split fibration model is full: forgetting the cleavage is fully faithful, and so is taking
+total categories. -/
 @[instance_reducible]
 instance splitFibFullComprehension : FullComprehension SplitFibLax.{u, u, u, u} where
   comprFullyFaithful := SplitFibLax.forgetFullyFaithful.comp DisplayedCat.totalFullyFaithful
@@ -99,6 +105,8 @@ instance discOpfibComprehension : Comprehension DiscOpfibCat.{u, u, u, u} :=
 /-- **The discrete opfibration model** is a full split comprehension category over `Cat`. -/
 instance discOpfibSplitComprehension : SplitComprehension DiscOpfibCat.{u, u, u, u} where
 
+/-- The discrete opfibration model is full: forgetting the discreteness and the opcleavage is fully
+faithful, and so is taking total categories. -/
 @[instance_reducible]
 instance discOpfibFullComprehension : FullComprehension DiscOpfibCat.{u, u, u, u} where
   comprFullyFaithful := DiscOpfibCat.forgetFullyFaithful.comp

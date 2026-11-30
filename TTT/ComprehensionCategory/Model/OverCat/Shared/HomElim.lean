@@ -64,7 +64,8 @@ Hom-type is `homElimCtx a₀⦃σ⦄`, and the morphisms `𝐪` of the comprehen
 ## The proof, through the AWFS
 
 As in the paper, Hom-Elim is the chosen lift of the comma AWFS on `Cat`, the AWFS of split
-opfibrations (`TwoCategory.Cat.splitOpfibAWFS`, `TwoCategory.AWFS.lift`):
+opfibrations (`CategoryTheory.TwoCategory.Cat.splitOpfibAWFS`,
+`CategoryTheory.TwoCategory.AWFS.lift`):
 
 * `r` is a left adjoint right inverse, hence an `L`-coalgebra (`Arr.Lari.toLCoalg`). As in the
   paper, this is shown on `a₀/A` (`cosliceLari`): the functor `r : Γ ⥤ a₀/A`,

@@ -10,9 +10,9 @@ numbered definitions and results, one declaration each, which the paper links to
 documentation.
 
 The fork is [FernandoChu/lean4](https://github.com/FernandoChu/lean4), on the branch
-[`local-rewrite-rules`](https://github.com/FernandoChu/lean4/tree/local-rewrite-rules), based on
-Lean v4.36.0-rc2. Its README describes the rules, and
-[`src/Lean/RewriteRules.lean`](https://github.com/FernandoChu/lean4/blob/local-rewrite-rules/src/Lean/RewriteRules.lean)
+[`local-rewrite-rules-TTT`](https://github.com/FernandoChu/lean4/tree/local-rewrite-rules-TTT),
+based on Lean v4.36.0-rc2. Its README describes the rules, and
+[`src/Lean/RewriteRules.lean`](https://github.com/FernandoChu/lean4/blob/local-rewrite-rules-TTT/src/Lean/RewriteRules.lean)
 documents where they fire, which left-hand sides are allowed, and what is not checked
 (confluence, termination).
 

@@ -192,6 +192,7 @@ def StrictComprehensionMap.id : StrictComprehensionMap (𝟭 C) D D where
   toPre.isCartesianMap H := H
   toPre.compr_obj _ := rfl
 
+omit [Fib E] [Comprehension E] [Fib E'] [Comprehension E'] in
 /-- A displayed functor respects heterogeneous equality of morphisms with equal domains. -/
 theorem DispFunctor.map_heq_of_dom (H : DispFunctor G E E') {a a' : C'} {f : a ⟶ a'}
     {x x' : E.Ob a} {y : E.Ob a'} (hx : x = x') {φ : x ⟶[f] y} {φ' : x' ⟶[f] y} (h : φ ≍ φ') :

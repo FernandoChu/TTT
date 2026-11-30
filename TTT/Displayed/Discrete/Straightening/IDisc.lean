@@ -95,6 +95,8 @@ instance IDisc.preSplitFib : PreSplitFib IDisc.{v₂, u₂, v₁, u₁} where
   clift u X := IDisc.clift u X
   isCartesianClift u X := IDisc.isCartesianClift u X
 
+/-- `IDisc` is a split fibration: its chosen lifts, those of `ICatLax`, are strictly functorial, by
+`rfl`. -/
 instance IDisc.splitFib : SplitFib IDisc.{v₂, u₂, v₁, u₁} := {}
 
 /-- **Forgetting the discreteness**, a vertical cartesian functor `IDisc ⟶ ICatLax`: the inclusion

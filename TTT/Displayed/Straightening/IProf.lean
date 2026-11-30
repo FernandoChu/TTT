@@ -333,6 +333,8 @@ instance IProf.preSplitFib : PreSplitFib IProf.{u, v₁, u₁} where
   clift u G := IProf.pullbackLift u G
   isCartesianClift u G := IProf.isCartesianPullbackLift u G
 
+/-- `IProf` is a split fibration: its chosen lifts, the pullbacks, are strictly functorial, by
+`rfl`. -/
 instance IProf.splitFib : SplitFib IProf.{u, v₁, u₁} := {}
 
 end Displayed

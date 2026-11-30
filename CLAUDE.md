@@ -9,8 +9,8 @@ every folder. Keep it up to date when a folder's content changes.
 ## Toolchain and building
 
 - `lean-toolchain` names `rewrite-v4.36.0-rc2`, the fork in `../lean4` (branch
-  `local-rewrite-rules`) linked in elan. Plain Lean does not know `@[rewrite_rule]`, and most proofs
-  here only hold with the rules.
+  `local-rewrite-rules-TTT`) linked in elan. Plain Lean does not know `@[rewrite_rule]`, and most
+  proofs here only hold with the rules.
 - Mathlib is a git dependency at its `v4.36.0-rc2` tag. Its cache (`lake exe cache get`) does not
   apply to the patched compiler. Run any `lake update` with `MATHLIB_NO_CACHE_ON_UPDATE=1`.
 - `lake build` from the repo root builds everything. `lake build Displayed.Opfibration.Basic`
