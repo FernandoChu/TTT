@@ -3,36 +3,16 @@ import DoubleDisplayed.D2SFib.Category
 import DoubleDisplayed.D2SFib.Straightening.Fiber
 
 /-!
-# Street's equivalence between profunctors and two-sided fibrations
+# Two-sided fibrations are D2SFibs over constant families
 
-The paper's remark on Street's two-sided fibrations, as a commutative square of equivalences:
+The category `TwoSidedFibCat A B` of split two-sided fibrations in Street's sense
+(`D2SFib/TwoSided`), with the functors over `A × B` preserving the chosen pushforwards and pullbacks
+and their lifts (`TwoSidedFibMap`), is equivalent to the category of D2SFibs over
+`∫ (constCat A B)` (`twoSidedEquiv`): a two-sided fibration is the same category, by `ofProd` and
+`toProd`, with the same chosen lifts (`splitD2SFibEquiv`).
 
-```
-Prof(A, B) ≃ 2SFib(A, B)
-    ≃            ≃
-DProf(const_B) ≃ D2SFib(A ⋉ const_B)
-```
-
-* `Prof(A, B)` is the category of functors `A × Bᵒᵖ ⥤ Cat` and natural transformations.
-* `2SFib(A, B)` is the category `TwoSidedFibCat A B` of split two-sided fibrations in Street's
-  sense (`D2SFib/TwoSided`), with the functors over `A × B` preserving the chosen pushforwards and
-  pullbacks and their lifts (`TwoSidedFibMap`).
-* The bottom row is the straightening of D2SFibs (`straighteningEquiv`) restricted to the fibres
-  over `constCat A B` and `∫ (constCat A B)` (`fiberEquiv`).
-* The left side precomposes with the isomorphism `prodOpIso : A ⋉ (const_B)ᵒᵖ ≅ A × Bᵒᵖ`
-  (`profEquiv`), and the right side sees a two-sided fibration as a D2SFib over
-  `∫ (constCat A B)` (`twoSidedEquiv`): the same category, by `ofProd` and `toProd`, with the same
-  chosen lifts (`splitD2SFibEquiv`).
-
-**Street's equivalence** `Prof(A, B) ≃ 2SFib(A, B)` is the composite (`streetEquiv`). Its functor is
-Street's unstraightening of profunctors, `twoSidedUnstraightening`, by `rfl`
-(`streetEquiv_functor_obj`), and the square commutes, as an equation of functors
-(`streetEquiv_square`). Seeing a D2SFib `C` as a two-sided fibration and back gives `C` with its
-chosen lifts, but rebuilds the structures that make them cartesian, which are equal, being unique,
-but not definitionally: `ofD2SFib ⋙ toD2SFib = 𝟭` is proved by extensionality
-(`ofD2SFib_comp_toD2SFib`).
-
-The fibred version of the remark, over `Cat × Cat`, is in `D2SFib/TwoSidedFibred`.
+The paper's remark on Street's two-sided fibrations, a commutative square of equivalences fibred
+over `Cat × Cat`, is in `D2SFib/TwoSidedFibred`.
 -/
 
 universe v₃ u₃ v₄ u₄ v₅ u₅ v₁ u₁ v₂ u₂ v₆ u₆ v₇ u₇ v₈ u₈ v₉ u₉
@@ -213,60 +193,5 @@ def twoSidedEquiv : TwoSidedFibCat.{v₃, u₃} A B ≌ D2SFibCat.{v₃, u₃} (
       hom_inv_id := rfl
       inv_hom_id := rfl }) fun _ => rfl
   functor_unitIso_comp _ := rfl
-
-/-! ## Profunctors are dependent profunctors over constant families -/
-
-/-- **Profunctors are the dependent profunctors over `constCat A B`**, by precomposition with
-`prodOpIso`, whose composites are identities by `rfl`. -/
-def profEquiv :
-    (A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) ≌ ((∫ (constCat A B ⋙ opFunctor')).Total ⥤ Cat.{v₃, u₃}) where
-  functor := (Functor.whiskeringLeft _ _ _).obj (prodOpIso A B).hom.toFunctor
-  inverse := (Functor.whiskeringLeft _ _ _).obj (prodOpIso A B).inv.toFunctor
-  unitIso := NatIso.ofComponents (fun _ => Iso.refl _) fun _ => rfl
-  counitIso := NatIso.ofComponents (fun _ => Iso.refl _) fun _ => rfl
-  functor_unitIso_comp _ := rfl
-
-/-! ## Street's equivalence -/
-
-/-- **Street's equivalence between profunctors and split two-sided fibrations**, the composite of
-`profEquiv`, the straightening of D2SFibs over `constCat A B` and `twoSidedEquiv`. -/
-def streetEquiv : (A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) ≌ TwoSidedFibCat.{v₃, u₃} A B :=
-  (profEquiv A B).trans ((D2SFib.Straightening.fiberEquiv (constCat A B)).trans
-    (twoSidedEquiv A B).symm)
-
-/-- The functor of Street's equivalence is Street's unstraightening of profunctors. -/
-theorem streetEquiv_functor_obj (P : A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) :
-    ((streetEquiv A B).functor.obj P).E = twoSidedUnstraightening P :=
-  rfl
-
-/-- Morphisms of `D2SFibCat` between equal D2SFibs are heterogeneously equal when their doubly
-displayed functors are. -/
-theorem d2sFibCat_hom_hext {E₁ E₂ E₁' E₂' : D2SFibCat.{v₃, u₃} (∫ (constCat A B))}
-    (hE : E₁ = E₂) (hE' : E₁' = E₂') {Φ : E₁ ⟶ E₁'} {Ψ : E₂ ⟶ E₂'}
-    (h : D2SFibMap.toDDFunctor Φ ≍ D2SFibMap.toDDFunctor Ψ) : Φ ≍ Ψ := by
-  subst hE hE'
-  exact heq_of_eq (D2SFibMap.ext (eq_of_heq h))
-
-/-- A split D2SFib over `∫ (constCat A B)`, seen as a two-sided fibration and back, is itself: the
-same category, and the same chosen lifts, whose cartesian structures are unique. -/
-theorem toD2SFib_obj_ofD2SFib_obj (C : D2SFibCat.{v₃, u₃} (∫ (constCat A B))) :
-    (toD2SFib A B).obj ((ofD2SFib A B).obj C) = C :=
-  D2SFibCat.ext rfl (heq_of_eq (SplitD2SFib.ext (D2SFib.ext rfl HEq.rfl rfl HEq.rfl)))
-
-/-- **Seeing a split D2SFib over `∫ (constCat A B)` as a two-sided fibration and back is the
-identity**, on the nose. -/
-theorem ofD2SFib_comp_toD2SFib : ofD2SFib A B ⋙ toD2SFib A B = 𝟭 _ :=
-  Functor.hext (toD2SFib_obj_ofD2SFib_obj A B) fun C C' _ =>
-    d2sFibCat_hom_hext A B (toD2SFib_obj_ofD2SFib_obj A B C)
-      (toD2SFib_obj_ofD2SFib_obj A B C') HEq.rfl
-
-/-- **The square of the remark commutes**: Street's equivalence followed by the inclusion of
-two-sided fibrations into D2SFibs is the inclusion of profunctors into dependent profunctors
-followed by the straightening of D2SFibs over `constCat A B`. -/
-theorem streetEquiv_square :
-    (streetEquiv A B).functor ⋙ (twoSidedEquiv A B).functor =
-      (profEquiv A B).functor ⋙ (D2SFib.Straightening.fiberEquiv (constCat A B)).functor :=
-  congrArg (((profEquiv A B).functor ⋙
-    (D2SFib.Straightening.fiberEquiv (constCat A B)).functor) ⋙ ·) (ofD2SFib_comp_toD2SFib A B)
 
 end DoubleDisplayed

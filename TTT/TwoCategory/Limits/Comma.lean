@@ -1,4 +1,4 @@
-import TwoCategory.Limits.Pullback
+import TwoCategory.Basic
 import Mathlib.CategoryTheory.Category.Cat
 import Mathlib.CategoryTheory.Comma.Basic
 
@@ -36,17 +36,6 @@ the 2-dimensional one, `lift₂ φ ▷ s.left ↦ φ.left` and `lift₂ φ ▷ s
 The apexes of two comma objects over the same cospan are isomorphic in the underlying 1-category
 (`IsComma.apexIso`), compatibly with the cones. `HasCommas B` chooses a comma object of every
 cospan.
-
-Pasting a pullback (`TwoCategory.Limits.Pullback`) on the left of a comma object gives a comma
-object (`IsComma.pasteLeft`): if `s` is a comma object of `f` and `g`, and `t` is a pullback of
-`s.left` along `h : a' ⟶ a`, then `s.pasteLeft t` is a comma object of `h ≫ f` and `g`:
-```
-   q ──t.snd───▶ p ──s.right──▶ b
-   │              │       ⇗      │
- t.fst          s.left           g
-   ▼              ▼              ▼
-   a' ────h────▶ a ──────f─────▶ c
-```
 
 In `Cat`, Mathlib's comma category `Comma L R` is a comma object of `L` and `R`
 (`Comma.isComma`).
@@ -301,89 +290,6 @@ theorem precomposing_apexIso_hom : (t.precomposing p).obj (hs.apexIso ht).hom = 
   ht.fac s
 
 end IsComma
-
-/-! ## Pasting a pullback on the left -/
-
-namespace CommaCone
-
-variable {a' : B} (h : a' ⟶ a)
-
-/-- Comma cones over `h ≫ f` and `g` as comma cones over `f` and `g`, by composing the left leg
-with `h`. -/
-@[simps]
-def compLeft (x : B) : CommaCone (h ≫ f) g x ⥤ CommaCone f g x where
-  obj r :=
-    { left := r.left ≫ h
-      right := r.right
-      hom := r.hom }
-  map φ := homMk (φ.left ▷ h) φ.right φ.w
-  map_id _ := rfl
-  map_comp _ _ := rfl
-
-variable {h}
-
-/-- A comma cone over `h ≫ f` and `g` is determined by its left leg and its composite with `h`. -/
-theorem ext_of_compLeft {x : B} {r r' : CommaCone (h ≫ f) g x} (e₁ : r.left = r'.left)
-    (e : (compLeft h x).obj r = (compLeft h x).obj r') : r = r' := by
-  obtain ⟨r₁, r₂, r₃⟩ := r
-  obtain ⟨r₁', r₂', r₃'⟩ := r'
-  cases e₁
-  injection e with _ e₂ e₃
-  cases e₂
-  cases eq_of_heq e₃
-  rfl
-
-variable {p : B}
-
-/-- A pullback cone of the left leg of `s` along `h : a' ⟶ a`, pasted on the left of `s`. -/
-@[simps]
-def pasteLeft (s : CommaCone f g p) (t : Limits.PullbackCone h s.left) :
-    CommaCone (h ≫ f) g t.pt where
-  left := t.fst
-  right := t.snd ≫ s.right
-  hom := t.snd ◁ s.hom
-
-theorem compLeft_obj_precomposing_pasteLeft (s : CommaCone f g p)
-    (t : Limits.PullbackCone h s.left) {x : B} (u : x ⟶ t.pt) :
-    (compLeft h x).obj (((s.pasteLeft t).precomposing x).obj u) =
-      (s.precomposing x).obj (u ≫ t.snd) :=
-  rfl
-
-theorem compLeft_map_precomposing_pasteLeft (s : CommaCone f g p)
-    (t : Limits.PullbackCone h s.left) {x : B} {u v : x ⟶ t.pt} (θ : u ⟶ v) :
-    (compLeft h x).map (((s.pasteLeft t).precomposing x).map θ) =
-      (s.precomposing x).map (θ ▷ t.snd) :=
-  rfl
-
-end CommaCone
-
-/-- Pasting a pullback on the left of a comma object gives a comma object: if `s` is a comma
-object of `f` and `g`, and `t` is a pullback of `s.left` along `h`, then `s.pasteLeft t` is a comma
-object of `h ≫ f` and `g`. -/
-def IsComma.pasteLeft {a' : B} {h : a' ⟶ a} {p : B} {s : CommaCone f g p}
-    {t : Limits.PullbackCone h s.left} (hs : IsComma s) (ht : IsPullback t) :
-    IsComma (s.pasteLeft t) where
-  lift r := Limits.PullbackCone.IsLimit.lift ht.toIsLimit r.left
-    (hs.lift ((compLeft h _).obj r)) (hs.lift_comp_left ((compLeft h _).obj r)).symm
-  fac r := ext_of_compLeft rfl (hs.fac ((compLeft h _).obj r))
-  uniq _ _ e := ht.hom_ext (congrArg Comma.left e)
-    (hs.uniq _ _ (congrArg (compLeft h _).obj e))
-  lift₂ {_ u v} φ :=
-    let ψ : (s.precomposing _).obj (u ≫ t.snd) ⟶ (s.precomposing _).obj (v ≫ t.snd) :=
-      (compLeft h _).map φ
-    ht.lift₂ φ.left (hs.lift₂ ψ) (by kernel_rfl)
-  fac₂ {_ u v} φ :=
-    let ψ : (s.precomposing _).obj (u ≫ t.snd) ⟶ (s.precomposing _).obj (v ≫ t.snd) :=
-      (compLeft h _).map φ
-    Comma.hom_ext _ _ (ht.lift₂_fst _ _ _)
-      ((congrArg (· ▷ s.right) (ht.lift₂_snd φ.left (hs.lift₂ ψ) _)).trans
-        (hs.lift₂_whiskerRight_right ψ))
-  uniq₂ {_ u v} φ _ e :=
-    let ψ : (s.precomposing _).obj (u ≫ t.snd) ⟶ (s.precomposing _).obj (v ≫ t.snd) :=
-      (compLeft h _).map φ
-    ht.hom_ext₂ ((congrArg CommaMorphism.left e).trans (ht.lift₂_fst _ _ _).symm)
-      ((hs.uniq₂ ψ _ (congrArg (compLeft h _).map e)).trans
-        (ht.lift₂_snd φ.left (hs.lift₂ ψ) _).symm)
 
 /-! ## Chosen comma objects -/
 

@@ -2,7 +2,6 @@ import Rules.Category
 import Rules.Functor
 import Rules.OpFunctor
 import Rules.Bicategory
-import Rules.Pullback
 import Rules.StrictPseudofunctor
 
 /-!
@@ -16,6 +15,5 @@ Rules on Mathlib's lemmas are declared only here, and each file imports only tho
 * `OpFunctor`: the functor laws for functors out of the strictly involutive opposite `Op' C`,
   applied to the identities and composites of `C` (`Functor.mapOp`).
 * `Bicategory`: the laws of locally discrete bicategories and strictly unitary lax functors.
-* `Pullback`: the laws of pullback cones and chosen pullbacks.
 * `StrictPseudofunctor`: the laws of Mathlib's strict pseudofunctors.
 -/

@@ -1,22 +1,13 @@
 import TwoCategory.Factorization.SplitOpfib.AWFS
-import TwoCategory.Monad.ColaxIdempotent
+import TwoCategory.Monad.ComonadLaws
+import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 
 /-!
-# `L` is colax idempotent; `L`-coalgebras are LARIs
+# `L`-coalgebras are LARIs
 
 Let `f : A ⟶ B` be a 1-cell of a 2-category with comma objects, factored as `f = Lf ≫ Rf` through
 `f/B` (`TwoCategory.Factorization.SplitOpfib.Basic`), with legs `q_f : f/B ⟶ A` and
 `Rf : f/B ⟶ B` and universal 2-cell `ν_f : q_f ≫ f ⟶ Rf`.
-
-## `L` is colax idempotent
-
-The 2-comonad `L` is colax idempotent (`lColaxIdempotent`, see `TwoCategory.Monad.ColaxIdempotent`),
-with `θ_f = (𝟙, ξ_f) : L(ε_f) ⟶ ε_{Lf}`. Here `L(ε_f) = (𝟙, commaMap ε_f)`, where
-`commaMap ε_f : Lf/(f/B) ⟶ f/B` sends `(a, x, φ : Lf a ⟶ x)` to `(a, Rf x, Rf φ)`, and
-`ε_{Lf} = (𝟙, R(Lf))` sends it to `x`; `ξ_f` is induced by `ν_{Lf} ▷ q_f`, the first component of
-`φ`, and the identity. The laws of `θ` hold by the universal property of `f/B`, in the kernel; the
-naturality of `ε` mapped by `commaMap` is made a rule (`commaMap_L_map_comp_commaMap_ε`), as
-`commaMap_comp` splits its two sides differently.
 
 ## LARIs
 
@@ -41,11 +32,6 @@ coalgebra is that coalgebra since `s` is induced by its own cone.
 A square `(u, v) : f' ⟶ f` between LARIs commuting with the retractions, `v ≫ r = r' ≫ u`, and
 with the counits, `v ◁ ε = ε' ▷ v`, is a morphism of LARIs (`Lari.Hom`, with the equations as rules,
 in two layers), hence of the corresponding `L`-coalgebras (`Lari.Hom.toLCoalgHom`).
-
-The adjunction `f ⊣ r` lives in `B`, while colax idempotence gives `ε_f ⊣ (𝟙, s)` in `Arr B`, whose
-codomain component is `Rf ⊣ s`. Their units do not compare componentwise by the rules: the
-composite `commaMap (𝟙, s) ≫ commaMap ε_f` of the components of the type of the latter is not
-identified with `𝟙`, so the two forms are related through the coalgebras only.
 -/
 open CategoryTheory Bicategory
 
@@ -160,52 +146,6 @@ end Lari
 end Arr
 
 variable [HasCommas B]
-
-namespace Arr
-
-variable (f : Arr B)
-
-/-! ## The 2-cell `ξ_f` -/
-
-/-- The 2-cell `ξ_f : commaMap ε_f ⟶ R(Lf)` of `f/B`, between the two 1-cells
-`Lf/(f/B) ⟶ f/B` sending `(a, x, φ : Lf a ⟶ x)` to `(a, Rf x, Rf φ)` and to `x`: induced by
-`ν_{Lf} ▷ q_f : q_{Lf} ⟶ R(Lf) ≫ q_f` and the identity of `R(Lf) ≫ Rf`. -/
-def counitMapCell :
-    commaMap (lComonad.ε f) ⟶ (commaCone (L.obj f).hom (𝟙 (L.obj f).cod)).right :=
-  (isComma f.hom (𝟙 f.cod)).lift₂ (u := commaMap (lComonad.ε f))
-    (v := (commaCone (L.obj f).hom (𝟙 (L.obj f).cod)).right)
-    (CommaCone.homMk
-      ((commaCone (L.obj f).hom (𝟙 (L.obj f).cod)).hom ▷ (commaCone f.hom (𝟙 f.cod)).left)
-      (𝟙 _)
-      (by kernel_exact (whisker_exchange (commaCone (L.obj f).hom (𝟙 (L.obj f).cod)).hom
-        (commaCone f.hom (𝟙 f.cod)).hom).symm))
-
-/-- The naturality of the counit `ε_f = (𝟙, Rf)`, on the codomains of the squares: `commaMap`
-of the two sides of `L m ≫ ε_g = ε_f ≫ m`. The rule `commaMap_comp` splits `commaMap` of each side
-into a different composite, which this rule identifies. -/
-@[rewrite_rule]
-theorem commaMap_L_map_comp_commaMap_ε {g : Arr B} (m : f ⟶ g) :
-    commaMap (L.map m) ≫ commaMap (lComonad.ε g) = commaMap (lComonad.ε f) ≫ commaMap m := by
-  comma_ext; kernel_rfl
-
-@[rewrite_rule]
-theorem commaMap_L_map_comp_commaMap_ε_assoc {g : Arr B} (m : f ⟶ g) {z : B}
-    (k : g.commaObj ⟶ z) :
-    commaMap (L.map m) ≫ commaMap (lComonad.ε g) ≫ k = commaMap (lComonad.ε f) ≫ commaMap m ≫ k :=
-  by kernel_exact congrArg (· ≫ k) (f.commaMap_L_map_comp_commaMap_ε m)
-
-/-- The 2-cell `θ_f = (𝟙, ξ_f) : L(ε_f) ⟶ ε_{Lf}` of squares. -/
-def counitMapHom₂ : lComonad.T.map (lComonad.ε f) ⟶ lComonad.ε (lComonad.T.obj f) :=
-  ⟨𝟙 (𝟙 f.dom), f.counitMapCell, by comma_ext₂ <;> kernel_rfl⟩
-
-end Arr
-
-/-- **`L` is colax idempotent**, with `θ_f = (𝟙, ξ_f) : L(ε_f) ⟶ ε_{Lf}`. -/
-def lColaxIdempotent : (lComonad (B := B)).ColaxIdempotent where
-  θ f := f.counitMapHom₂
-  θ_naturality := by arr_ext
-  δ_whiskerLeft_θ := by arr_ext
-  θ_whiskerRight_ε := by arr_ext
 
 omit [HasCommas B] in
 /-- Comma cones with the same legs and equal 2-cells are equal. -/

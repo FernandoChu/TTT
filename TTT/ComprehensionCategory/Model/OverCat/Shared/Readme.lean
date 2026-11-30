@@ -93,13 +93,9 @@ their conclusion a type of another, in a context of the first.
 * `EmptySwap`: ◇-Swap. The empty context `ctx₀`, the category with one object, is its own
   opposite, `Op' ctx₀ = ctx₀`, by `propext`, so the contravariant types in it are the covariant
   ones: the two types are equal (◇-Swap-Ty, `ty_ctx₀_eq`), and `swapTy`, with the same values, is
-  the identity across the equality (`swapTyEquiv`, `swapTy_heq`). The comprehensions agree on
-  them: the unstraightenings of `swapTy A` and of `A` are equal (`unstraighten_swapTy`), and so are
-  their comprehensions (`compr_swapTy`). The context extensions are also isomorphic over `ctx₀` by a
-  computing isomorphism (`swapExtIso`), so the terms are the same (◇-Swap-Tm, `swapTmEquiv`). The
-  fibres of the category model and of the contravariant one over `ctx₀` are isomorphic, through the
-  fully faithful `swapFiber`, which keeps the components of lax transformations, but not equal, as
-  lax and oplax transformations are different structures; `swapExtIso` is natural in them.
+  the identity across the equality (`swapTy_heq`). The comprehensions agree on them: the
+  unstraightenings of `swapTy A` and of `A` are equal (`unstraighten_swapTy`), and so are their
+  comprehensions (`compr_swapTy`), also across the equality (`compr_cast_ty_ctx₀`).
 -/
 
 universe u
@@ -415,20 +411,3 @@ recall ComprehensionCategory.OverCat.compr_swapTy (A : ICatLax.{u, u}.Ty ctx₀.
 /-- The comprehensions agree across the equality of types. -/
 recall ComprehensionCategory.OverCat.compr_cast_ty_ctx₀ (A : ICatLax.{u, u}.Ty ctx₀.{u}) :
     CatOpModel.compr.obj (cast ty_ctx₀_eq.symm A) = CatModel.compr.obj A
-
-/-- **◇-Swap-Ty**: the covariant and the contravariant types in the empty context are the same. -/
-recall ComprehensionCategory.OverCat.swapTyEquiv :
-    ICatLax.{u, u}.Ty ctx₀ ≃ ICatOpLax.{u, u}.Ty ctx₀
-
-/-- The fibres over the empty context are isomorphic: `swapFiber` is fully faithful. -/
-recall ComprehensionCategory.OverCat.swapFiberFullyFaithful : swapFiber.{u}.FullyFaithful
-
-/-- The isomorphism of context extensions is natural in the fibres over the empty context. -/
-recall ComprehensionCategory.OverCat.swapExtIso_naturality {A B : ICatLax.{u, u}.Fiber ctx₀}
-    (α : A ⟶ B) :
-    ICatLax.extMap α ≫ (swapExtIso B).hom =
-      (swapExtIso A).hom ≫ ICatOpLax.extMap (swapFiber.map α)
-
-/-- **◇-Swap-Tm**: the terms in the empty context are the same in both models. -/
-recall ComprehensionCategory.OverCat.swapTmEquiv (A : ICatLax.{u, u}.Ty ctx₀) :
-    Tm(ctx₀, A) ≃ Tm(ctx₀, swapTy A)

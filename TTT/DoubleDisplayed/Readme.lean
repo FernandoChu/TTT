@@ -23,10 +23,9 @@ The files are:
   of objects of `B` and `C`.
 * `Functor`: doubly displayed functors over a displayed functor `H : B ⟶ B'` (`DDFunctor`), and
   the reindexing `C'.reindex H` of a category doubly displayed over `B'`.
-* `Equivalence`: vertical natural transformations and equivalences over `B`, and their
-  reindexing.
+* `Equivalence`: equivalences over an equivalence `B ≃ B'` of the bases (`EquivalenceOver`).
 * `Fibration`: fibrations over `B`, with cartesian lifts of all the morphisms of `B` (`DDFib`,
-  `SplitDDFib`), cartesian functors between them, and their reindexing.
+  `SplitDDFib`), and their reindexing.
 * `FibredEquivalence`: fibred equivalences over an equivalence `B ≃ B'`, whose functors preserve
   cartesian morphisms (`FibredEquivalenceOver`). Every equivalence over the identity of `B` is
   one, through the categories displayed over the total category of `B`.

@@ -17,14 +17,12 @@ Strict bicategories, whose laws are rules and hold by `rfl`. Each folder has a `
   instance would not occur in their left-hand sides.) `Cat` is a 2-category (`Cat.twoCategory`).
 * `StrictPseudofunctor`: the whiskered forms of the laws of strict pseudofunctors, as rules.
 * `Constructions/`: the arrow 2-category `Arr B` and the strict slice `Slice b`.
-* `Limits/`: 2-pullbacks and comma objects.
-* `Monad/`: strict 2-monads with their 2-categories of algebras, pseudo-algebras, colax
-  idempotent 2-comonads, whose strict coalgebras are right adjoints of the counits, and
+* `Limits/`: comma objects.
+* `Monad/`: strict 2-monads and 2-comonads with their 2-categories of (co)algebras, and
   distributive laws of a 2-comonad over a 2-monad.
 * `Factorization/`: AWFSs, with their chosen diagonal fillers, functorial in coalgebras and
   algebras, and in `SplitOpfib/` the comma factorization `f = Lf ≫ Rf` through `f/B`, an AWFS whose
-  2-comonad `L` is colax idempotent, with coalgebras the left adjoint right inverses; on `Cat`,
-  through comma categories.
+  coalgebras are the left adjoint right inverses; on `Cat`, through comma categories.
 -/
 
 universe v u

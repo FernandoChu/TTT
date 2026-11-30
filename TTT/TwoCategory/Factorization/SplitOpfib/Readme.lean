@@ -7,8 +7,8 @@ import TwoCategory.Factorization.SplitOpfib.Cat
 # The comma factorization
 
 In a 2-category `B` with comma objects, every 1-cell factors as `f = Lf ≫ Rf` through `f/B`, the
-comma object of `f` and `𝟙 B`. This is an AWFS, whose 2-comonad `L` is colax idempotent. The
-folder is named after its `R`-algebras: in `Cat` they are the split opfibrations
+comma object of `f` and `𝟙 B`. This is an AWFS, whose `L`-coalgebras are the left adjoint right
+inverses. The folder is named after its `R`-algebras: in `Cat` they are the split opfibrations
 (`Displayed/Opfibration/RAlgebraEquiv`).
 
 * `Basic`: the factorization, as strict 2-functors `L R : Arr B ⥤ Arr B` (Mathlib's
@@ -23,10 +23,10 @@ folder is named after its `R`-algebras: in `Cat` they are the split opfibrations
   2-categories of strict (co)algebras are `RAlg B` and `LCoalg B`. The laws are proved by
   extensionality into comma objects and `kernel_rfl`; a few equations about these 1- and 2-cells
   are proved first and made rules.
-* `Coalgebras`: `L` is colax idempotent (`lColaxIdempotent`), and `L`-coalgebras are the left
-  adjoint right inverses (LARIs): a retraction `r` of `f` with a counit `ε : r ≫ f ⟶ 𝟙`
-  making `f ⊣ r` with identity unit (`lcoalgEquiv`). A square commuting with the retractions and
-  the counits of two LARIs is a morphism of their coalgebras (`Arr.Lari.Hom.toLCoalgHom`).
+* `Coalgebras`: `L`-coalgebras are the left adjoint right inverses (LARIs): a retraction `r` of
+  `f` with a counit `ε : r ≫ f ⟶ 𝟙` making `f ⊣ r` with identity unit (`lcoalgEquiv`). A square
+  commuting with the retractions and the counits of two LARIs is a morphism of their coalgebras
+  (`Arr.Lari.Hom.toLCoalgHom`).
 * `Cat`: `Cat.{u, u}` has comma objects, Mathlib's comma categories (`Cat.hasCommas`), so the
   comma factorization is an AWFS on it (`Cat.splitOpfibAWFS`), through `f/B = Comma f (𝟭 B)`,
   computed by `rfl` on objects and morphisms. Its `R`-algebras are the split opfibrations
@@ -42,11 +42,6 @@ open CategoryTheory TwoCategory
 /-- The comma factorization is an AWFS. -/
 example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] : AWFS B :=
   splitOpfibAWFS B
-
-/-- `L` is a colax idempotent 2-comonad on the arrow 2-category. -/
-example {B : Type u} [TwoCategory.{w, v} B] [HasCommas B] :
-    (lComonad (B := B)).ColaxIdempotent :=
-  lColaxIdempotent
 
 /-- The comma AWFS on `Cat`. -/
 example : AWFS Cat.{u, u} :=

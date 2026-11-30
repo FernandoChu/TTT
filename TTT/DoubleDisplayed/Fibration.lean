@@ -15,12 +15,9 @@ morphisms over vertical morphisms.
   of `B`. The factorization is data.
 * `DDFib`, `PreSplitDDFib` and `SplitDDFib`: cloven, pre-split and split fibrations, as for
   displayed categories. The axioms of the pre-split and split ones are rewrite rules.
-* `DDCartesianFunctor C D`: vertical functors between fibrations preserving the chosen cartesian
-  lifts on the nose, with the preservation on objects in a separate structure, as for the cartesian
-  functors of `Displayed/Fibration/CartesianFunctor.lean`.
 
-Fibrations and cartesian functors reindex along a displayed functor `H : B ⟶ B'`: the pullback
-along `g` in `C'.reindex H` is the pullback along `H g` in `C'`.
+Fibrations reindex along a displayed functor `H : B ⟶ B'`: the pullback along `g` in
+`C'.reindex H` is the pullback along `H g` in `C'`.
 -/
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆
@@ -120,31 +117,6 @@ attribute [instance_reducible, instance] SplitDDFib.toPreSplitDDFib
 
 attribute [rewrite_rule] SplitDDFib.clift_id SplitDDFib.clift_comp
 
-/-! ## Cartesian functors -/
-
-variable (C : DoubleDisplayed.{v₃, u₃} B)
-  (D : DoubleDisplayed.{v₆, u₆} B)
-
-/-- A vertical functor preserving the chosen pullbacks on objects. This axiom is a rewrite
-rule. -/
-structure PreDDCartesianFunctor [DDFib C] [DDFib D] extends VertFunctor C D where
-  /-- Preserves the chosen pullbacks on objects. -/
-  obj_pull : ∀ {a a' : A} {f : a ⟶ a'} {b : B.Ob a} {b' : B.Ob a'} (g : b ⟶[f] b') (c' : C.Ob b'),
-    obj (DDFib.pull g c') = DDFib.pull g (obj c')
-
-attribute [rewrite_rule] PreDDCartesianFunctor.obj_pull
-
-/-- **A cartesian functor** of fibrations over `B`: a vertical functor preserving the chosen
-cartesian lifts strictly. -/
-structure DDCartesianFunctor [DDFib C] [DDFib D] where
-  /-- The underlying vertical functor, preserving the chosen pullbacks. -/
-  toPre : PreDDCartesianFunctor C D
-  /-- Preserves the chosen cartesian lifts. -/
-  map_clift : ∀ {a a' : A} {f : a ⟶ a'} {b : B.Ob a} {b' : B.Ob a'} (g : b ⟶[f] b')
-    (c' : C.Ob b'), toPre.map (DDFib.clift g c') = DDFib.clift g (toPre.obj c')
-
-attribute [rewrite_rule] DDCartesianFunctor.map_clift
-
 /-! ## Reindexing -/
 
 section Reindex
@@ -166,16 +138,6 @@ instance reindexPreSplitDDFib [PreSplitDDFib C'] : PreSplitDDFib (C'.reindex H) 
 
 /-- **The reindexing of a split fibration** is a split fibration. -/
 instance reindexSplitDDFib [SplitDDFib C'] : SplitDDFib (C'.reindex H) := {}
-
-variable {C'} {D' : DoubleDisplayed.{v₆, u₆} B'}
-
-/-- A cartesian functor over `B'`, reindexed along `H`. -/
-def DDCartesianFunctor.reindex [DDFib C'] [DDFib D'] (F : DDCartesianFunctor C' D') :
-    DDCartesianFunctor (C'.reindex H) (D'.reindex H) where
-  toPre :=
-    { toVertFunctor := F.toPre.toVertFunctor.reindex H
-      obj_pull := fun g c => F.toPre.obj_pull (H.map g) c }
-  map_clift g c := F.map_clift (H.map g) c
 
 end Reindex
 

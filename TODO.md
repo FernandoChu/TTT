@@ -82,21 +82,26 @@ When removing, update the `Readme`s, their `recall`s and `README.md`, and rebuil
 - Kept: `OverCat/Cat/Extension` and `OverCat/CatOp/Extension`. Their notations `⋉` and `⋉⁻` are
   used by the code of `Term` and `TypeFormers/Sigma`.
 
-### B. Unused parts of needed files, not in the paper: remove
+### B. Unused parts of needed files, not in the paper: removed
 
-- [ ] The isomorphism of the fibres over `ctx₀` in `OverCat/Shared/EmptySwap` (`swapFiber`,
-  `swapTyEquiv`, `swapExtIso`, `swapTmEquiv`, `unswapTy`, …), which Proposition 13 no longer uses.
-- [ ] The non-strict comprehension maps `ComprehensionMap` and `PseudoComprehensionMap`
-  (`ComprehensionCategory/Map`).
-- [ ] `streetEquiv` and `profEquiv` (`DoubleDisplayed/D2SFib/TwoSidedEquiv`): Remark 34 uses
-  `streetEquivFibred`.
-- [ ] `DDCartesianFunctor` (`DoubleDisplayed/Fibration`), and `VertEquivalence` and
-  `VertNatTrans` of doubly displayed categories (`DoubleDisplayed/Equivalence`).
-- [ ] The 2-pullbacks `IsPullback` (`TwoCategory/Limits/Pullback`).
-- [ ] The pseudo-algebras `PseudoAlg` and `NormalPseudoAlg` (`TwoCategory/Monad/PseudoAlgebra`),
-  now imported only by `TwoCategory/Monad/Readme`.
-- [ ] The colax idempotent 2-comonads and coreflections (`TwoCategory/Monad/ColaxIdempotent`), with
-  `lColaxIdempotent` (`Factorization/SplitOpfib/Coalgebras`).
+`lake build` passes and the checks of A still hold.
+
+- [x] ◇-Swap keeps only what Proposition 13 uses, `ty_ctx₀_eq` and `compr_swapTy`: the inverse
+  `unswapTy`, `swapTyEquiv`, the isomorphism of context extensions `swapExtIso`, `swapTmEquiv` and
+  the isomorphism of the fibres `swapFiber` are gone (`OverCat/Shared/EmptySwap`).
+- [x] The non-strict comprehension maps `ComprehensionMap` and `PseudoComprehensionMap`, with
+  `StrictComprehensionMap.toPseudo` (`ComprehensionCategory/Map`).
+- [x] `streetEquiv`, `profEquiv` and the square between them
+  (`DoubleDisplayed/D2SFib/TwoSidedEquiv`): Remark 34 uses `streetEquivFibred`.
+- [x] `DDCartesianFunctor` (`DoubleDisplayed/Fibration`), and the vertical natural transformations,
+  isomorphisms and equivalences of doubly displayed categories, with their reindexing
+  (`DoubleDisplayed/Equivalence`, which keeps `EquivalenceOver`).
+- [x] The 2-pullbacks `IsPullback`, with pasting a pullback on a comma object (`IsComma.pasteLeft`).
+  Nothing else used pullback cones, so `TwoCategory/Limits/Pullback` and `Rules/Pullback` are gone.
+- [x] The pseudo-algebras: `TwoCategory/Monad/PseudoAlgebra`.
+- [x] The colax idempotent 2-comonads, coreflections and `lColaxIdempotent`, with the 2-cell `ξ_f`
+  of `Factorization/SplitOpfib/Coalgebras`. What was left, the laws of 2-comonads as rules, is
+  `TwoCategory/Monad/ComonadLaws`.
 - [x] The split reflections, `SplitReflection` and `ralgEquiv`, with `Algebras` (see A).
 
 ### C. Stated in the proof of Hom-Elim, but not used: keep

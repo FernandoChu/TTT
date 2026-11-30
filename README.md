@@ -31,7 +31,7 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
 `DoubleDisplayed/D2SFib`) and `Straightening` folders.
 
 - `Rules/`: rules on Mathlib's lemmas: the category and functor laws, locally discrete
-  bicategories, pullback cones and strict pseudofunctors.
+  bicategories and strict pseudofunctors.
 - `Tactic/`: `kernel_exact`, `kernel_rfl'` and `kernel_rfl`, which check definitional equalities in
   the kernel. `kernel_rfl` first makes the implicit arguments of whiskerings canonical and, if
   needed, goes through weak head normal forms.
@@ -47,13 +47,12 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   which Example 24 of the paper is about.
 - `TwoCategory/`: 2-categories (strict bicategories), whose laws are rules, so the coherence laws
   hold by `rfl`. `Basic` has `TwoCategory`, strict pseudofunctors are at the top level, and there
-  are four folders: `Constructions/` (the arrow 2-category and strict slices), `Limits/`
-  (2-pullbacks and comma objects), `Monad/` (strict 2-monads and their algebras, pseudo-algebras,
-  colax idempotent 2-comonads, whose coalgebras are right adjoints of the counits, distributive
+  are four folders: `Constructions/` (the arrow 2-category and strict slices), `Limits/` (comma
+  objects), `Monad/` (strict 2-monads and 2-comonads with their (co)algebras, and distributive
   laws) and `Factorization/` (AWFSs, with their chosen fillers, functorial in coalgebras and
-  algebras; in `SplitOpfib/`, the comma factorization `f = Lf ≫ Rf` is an AWFS whose 2-comonad `L`
-  is colax idempotent, with `L`-coalgebras the left adjoint right inverses; it is an AWFS on `Cat`,
-  through comma categories; in `SplitFib/`, its dual through the comma objects `B/f`).
+  algebras; in `SplitOpfib/`, the comma factorization `f = Lf ≫ Rf` is an AWFS whose
+  `L`-coalgebras are the left adjoint right inverses; it is an AWFS on `Cat`, through comma
+  categories; in `SplitFib/`, its dual through the comma objects `B/f`).
 - `Displayed/`: categories displayed over a category, in six folders: `Displayed/` (displayed
   categories in general), `Opfibration/` (including the unstraightening of functors `A ⥤ Cat`, and
   the equivalence between split opfibration structures and algebras of the comma AWFS on `Cat`, and
@@ -81,8 +80,8 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   of the category model over the contravariant one, whose values are the categories of sections over
   the fibres, the terms of the opposite of a Σ-type, pairs of a term and a term of a twist, and
   those of the twisted function type `Ā → B`, the terms of `B` in context `Γ ▹ a : A`, both
-  naturally in `Γ`. In the empty context, the fibres of the category model and of the contravariant
-  one are isomorphic, with isomorphic context extensions and the same terms (◇-Swap). The paper's
+  naturally in `Γ`. In the empty context, the types of the category model and of the contravariant
+  one are the same, and their comprehensions agree (◇-Swap). The paper's
   applications use them (`Model/OverCat/Applications/`): directed univalence, a natural isomorphism
   between the function type into a discrete type and the Hom-type of the universe, and its twisted
   form, a natural bijection between the terms of `Ā → B` and of `Hom_U(Ā, B)`, the natural
@@ -92,14 +91,15 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   fibrations, the displayed categories, split (op)fibrations and discrete opfibrations with their
   total categories as comprehension, are full split comprehension categories.
 - `DoubleDisplayed/`: categories doubly displayed over a displayed category, their functors,
-  equivalences and fibrations, fibred equivalences (every equivalence over the identity is one), and
+  equivalences over an equivalence of the bases and fibrations, fibred equivalences (every
+  equivalence over the identity is one), and
   dependent 2-sided fibrations with their straightening: an equivalence between dependent
   profunctors over `ICatStr` and D2SFibs over `SplitOpfibStr`, over the
   straightening–unstraightening equivalence `ICatStr ≃ SplitOpfibStr`, a fibred equivalence over
   `ICatStr` as in the paper, and its restriction to one indexed category. Street's split two-sided
   fibrations are the D2SFibs over constant families, and Street's equivalence between them and
-  profunctors is that restriction, over a constant family; fibred over `Cat × Cat`, it commutes with
-  the inclusions into dependent profunctors and D2SFibs. For given pushforwards, the D2SFibs are the
+  profunctors, fibred over `Cat × Cat`, commutes with the inclusions into dependent profunctors and
+  D2SFibs. For given pushforwards, the D2SFibs are the
   split fibrations in the 2-category of split opfibrations, the algebras of the dual comma AWFS.
 - `Paper/`: the paper. `Statements.lean` states its numbered definitions and results, in the paper's
   order, each as one declaration named after its number (`Paper.proposition35`), which the paper

@@ -31,10 +31,10 @@ Comprehension categories as displayed categories, their type formers, and models
   the variable `Tm.var A : Tm(Γ ▹ A, A⦃𝐩 A⦄)`, the term of the identity of `Γ ▹ A`, and the
   extension `consSec` as pairing: every `s : Δ ⟶ Γ ▹ A` is the extension of `s ≫ 𝐩 A` by the
   variable substituted along `s` (`consSec_var_pull`).
-* `Map`: maps of comprehension categories over a functor of the bases, with a comparison
-  `F.obj (Γ ▹ A) ⟶ F.obj Γ ▹ M.obj A`, and their pseudo and strict versions. Strict maps preserve
-  the chosen lifts and send terms to terms, and over the identity, the terms of `A` are those of
-  `M.obj A` (`tmEquiv`), compatibly with substitution (`tmEquiv_pull`).
+* `Map`: strict maps of comprehension categories over a functor of the bases, with which the
+  comprehension functors commute. They preserve the chosen lifts and send terms to terms, and over
+  the identity, the terms of `A` are those of `M.obj A` (`tmEquiv`), compatibly with substitution
+  (`tmEquiv_pull`).
 * `TypeFormers/`: what it means to have a (strict) type former.
   * `Pi`: Π-types `Π[A] B` of `E` over `D`, for `A` a type of `D` and `B` one of `E` in context
     `Γ ▹ A`, with abstraction and application `Tm(Γ ▹ A, B) ≃ Tm(Γ, Π[A] B)`, stable under
@@ -69,8 +69,9 @@ Comprehension categories as displayed categories, their type formers, and models
       Hom-Comp), based at a term and stable under substitution,
       by the chosen lifts of the comma AWFS on `Cat`; the Π-types of the category model over the
       contravariant one, of sections over the fibres; the terms of the opposite of a Σ-type and
-      of the twisted function type `Ā → B`, through twists; ◇-Swap, the isomorphism of the fibres
-      of the category model and of the contravariant one over the empty context.
+      of the twisted function type `Ā → B`, through twists; ◇-Swap, the equality of the types of
+      the category model and of the contravariant one in the empty context, on which their
+      comprehensions agree.
     * `Applications/`: the paper's applications: directed univalence and its twisted form,
       natural transformations as terms of twisted Hom-types and of discrete types in an extended
       context, the bijection of the lemma before the Yoneda corollary, by Hom-Elim, and the

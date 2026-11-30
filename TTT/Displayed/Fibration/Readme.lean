@@ -43,7 +43,7 @@ in the namespace `Displayed.Fibration`.
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v u
 
-open CategoryTheory Limits Displayed
+open CategoryTheory Displayed
 
 open scoped Displayed
 
