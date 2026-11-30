@@ -72,7 +72,9 @@ their conclusion a type of another, in a context of the first.
 * `OpSigma`: the opposite of a Σ-type. For `B` in context `Γ ▹ A`, the context extension by the
   twist of `Bᵒᵖ`, written `Bᵒᵖ[ā/a]` in the paper, is that by `(Σ[A] B)ᵒᵖ`, over `Γ`, so the terms
   of `(Σ[A] B)ᵒᵖ` are the pairs of a term `x` of `Aᵒᵖ` and a term of the twist of `Bᵒᵖ` at `x`,
-  naturally in `Γ`.
+  naturally in `Γ`. At `Bᵒᵖ` and `Cᵒᵖ`, this is the paper's definition of the unstraightening of a
+  dependent profunctor `C` over `B : A ⥤ Cat`: its total category is `A ⊳ (Σ_{b:Bᵒᵖ} Cᵒᵖ)ᵒᵖ`
+  (`unstraighteningIso`).
 * `FunTwist`: the twist `Γ ▹ X : U ▹ Y : U ⊢ Ȳ → X` of the function type
   `Γ ▹ X : U ▹ Y : Uᵒᵖ ⊢ Y → X`, a Π-type, at level `v + 1`. Substituted by the codes of two types
   `A` and `B` of level `v`, its terms are those of `B` in context `Γ ▹ a : A`: a section over `γ`
@@ -291,6 +293,12 @@ recall ComprehensionCategory.OverCat.opSigmaEquiv (A : ICatLax.{u, u}.Ty Γ)
 recall ComprehensionCategory.OverCat.opSigmaIso (A : ICatLax.{u, u}.Ty Γ)
     (B : ICatLax.{u, u}.Ty (Γ ▹ A)) :
     (Γ ▹ Aᵒᵖ ▹ twist (B := Aᵒᵖ) (Bᵒᵖ) : Cat.{u, u}) ≅ Γ ▹ (Σ[A] B)ᵒᵖ
+
+/-- The unstraightening of a dependent profunctor `C` over `B` is `A ⊳ (Σ_{b:Bᵒᵖ} Cᵒᵖ)ᵒᵖ`. -/
+recall ComprehensionCategory.OverCat.unstraighteningIso {A : Cat.{u, u}} (B : ICatLax.{u, u}.Ty A)
+    (C : ICatLax.{u, u}.Ty (A ▹ Bᵒᵖ)) :
+    Cat.of (DoubleDisplayed.D2SFib.Straightening.Unstraightening (B := B) C).overTotal.Total ≅
+      (A ▹ (Σ[Bᵒᵖ] Cᵒᵖ)ᵒᵖ : Cat.{u, u})
 
 /-- The bijection is natural in `Γ`. -/
 recall ComprehensionCategory.OverCat.opFst_pull {A : ICatLax.{u, u}.Ty Γ}

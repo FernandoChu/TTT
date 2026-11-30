@@ -44,7 +44,7 @@ The files are:
   dependent profunctors over `constCat A B` (`prodOpIso`), and their unstraightenings are split
   two-sided fibrations.
 * `TwoSidedEquiv`: Street's equivalence between profunctors and split two-sided fibrations
-  (`streetEquiv`), whose functor is the two-sided Grothendieck construction: the straightening of
+  (`streetEquiv`), whose functor is Street's unstraightening of profunctors: the straightening of
   D2SFibs over `constCat A B`, through the equivalence between split two-sided fibrations and split
   D2SFibs over `∫ (constCat A B)` (`twoSidedEquiv`), with which it forms a commutative square
   (`streetEquiv_square`), on the nose.
@@ -80,10 +80,28 @@ recall DoubleDisplayed.D2SFib.ralg {A : Type u₁} [Category.{v₁} A] {B : Spli
     (C : DoubleDisplayed.{u, u} B.D) [DoubleDisplayed.SplitD2SFib C] :
     TwoCategory.SplitFib.RAlg (SplitOpfibStr₂.{u} A)
 
+/-- **Profunctors are dependent profunctors over constant families**: the index category of the
+dependent profunctors over `constCat A B` is `A × Bᵒᵖ`. -/
+recall DoubleDisplayed.prodOpIso (A : Type u₁) [Category.{v₁} A] (B : Type u₂) [Category.{v₂} B] :
+    Cat.of (∫ (DoubleDisplayed.constCat A B ⋙ opFunctor')).Total ≅ Cat.of (A × Bᵒᵖ)
+
 /-- **Street's equivalence between profunctors and split two-sided fibrations.** -/
 recall DoubleDisplayed.streetEquiv (A : Type u₁) [Category.{v₁} A] (B : Type u₂)
     [Category.{v₂} B] :
     (A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) ≌ DoubleDisplayed.TwoSidedFibCat.{v₃, u₃} A B
+
+/-- The functor of Street's equivalence is Street's unstraightening of profunctors. -/
+recall DoubleDisplayed.streetEquiv_functor_obj (A : Type u₁) [Category.{v₁} A] (B : Type u₂)
+    [Category.{v₂} B] (P : A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) :
+    ((DoubleDisplayed.streetEquiv A B).functor.obj P).E = DoubleDisplayed.twoSidedUnstraightening P
+
+/-- **Street's equivalence commutes with the straightening of D2SFibs**, over one pair `(A, B)`. -/
+recall DoubleDisplayed.streetEquiv_square (A : Type u₁) [Category.{v₁} A] (B : Type u₂)
+    [Category.{v₂} B] :
+    (DoubleDisplayed.streetEquiv.{v₃, u₃} A B).functor ⋙
+        (DoubleDisplayed.twoSidedEquiv A B).functor =
+      (DoubleDisplayed.profEquiv A B).functor ⋙
+        (DoubleDisplayed.D2SFib.Straightening.fiberEquiv (DoubleDisplayed.constCat A B)).functor
 
 /-- **D2SFibs are the fibrations in the 2-category of split opfibrations**: for given
 pushforwards, the split D2SFib structures are the algebras of the dual comma AWFS on the
@@ -99,3 +117,11 @@ recall DoubleDisplayed.D2SFib.splitD2SFibEquivRAlg {A : Type u₁} [Category.{v�
 recall DoubleDisplayed.streetEquivFibred :
     Displayed.VertEquivalence DoubleDisplayed.Prof.{v₃, u₃, v₂, u₂, v₁, u₁}
       DoubleDisplayed.TwoSidedFibStr.{v₃, u₃, v₂, u₂, v₁, u₁}
+
+/-- **Street's equivalence commutes with the straightening of D2SFibs**, fibred over `Cat × Cat`. -/
+recall DoubleDisplayed.streetFunctor_comp_twoSidedIncl :
+    DispFunctor.comp DoubleDisplayed.streetFunctor.{v₃, u₃, v₂, u₂, v₁, u₁}
+        DoubleDisplayed.twoSidedIncl.{v₃, u₃, v₂, u₂, v₁, u₁} =
+      DispFunctor.comp DoubleDisplayed.profIncl.{v₃, u₃, v₂, u₂, v₁, u₁}
+        (DoubleDisplayed.DDFunctor.overTotal
+          DoubleDisplayed.D2SFib.Straightening.unstraightenICat.{v₃, u₃, v₂, u₂, v₁, u₁})

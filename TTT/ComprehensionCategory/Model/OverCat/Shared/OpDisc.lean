@@ -11,8 +11,8 @@ with no hypothesis, and is a rewrite rule, oriented from the opposite to the typ
 contexts that Lift-Ext identifies by `rfl` stop being identified:
 
 * `comp_opFunctor'_disc`: `B.toFunctor ⋙ opFunctor' ↦ B.toFunctor`, the opposite unfolded, the form
-  in which the twist uses it (`Shared/Twist`, through the dependent 2-sided Grothendieck
-  construction). So the morphisms of `Γ ▹ Bᵒᵖ` that the twist is built from are those of `Γ ▹ B`;
+  in which the twist uses it (`Shared/Twist`, through the unstraightening of dependent
+  profunctors). So the morphisms of `Γ ▹ Bᵒᵖ` that the twist is built from are those of `Γ ▹ B`;
 * `op_disc_toFunctor`: `B.toFunctorᵒᵖ ↦ B.toFunctor`, the opposite in the category model, which
   the first rule reaches only after unfolding `CatModel.op`;
 * `op_disc_comp`: `(σ ⋙ B.toFunctor)ᵒᵖ ↦ σ ⋙ B.toFunctor`, the same for a substitution of

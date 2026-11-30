@@ -26,8 +26,8 @@ The files give its ingredients:
   laws are rules, the functor `totalMap τ` that a strict transformation `τ` induces between these
   categories, and the split fibration `DProf`, whose reindexing along `τ` sends `P'` to
   `totalMap τ ⋙ P'`.
-* `Unstraighten`: the dependent 2-sided Grothendieck construction `Unstraightening P` of a
-  dependent profunctor `P` over `F`, a split D2SFib over `∫ F`, the map of D2SFibs over
+* `Unstraighten`: the unstraightening `Unstraightening C` of a dependent profunctor `C` over `B`,
+  a split D2SFib over `∫ B`, the map of D2SFibs over
   `τ.unstraighten` of a morphism of dependent profunctors over `τ`, and the functor
   `unstraighten : DProf ⟶ D2SFibStr`.
 * `Straighten`: the straightening of a D2SFib `C` over a split opfibration `B`, the functor
@@ -41,8 +41,9 @@ The files give its ingredients:
   `fiberEquiv` between the dependent profunctors over `F`, with natural transformations, and the
   D2SFibs over `∫ F` (the unit of `ICatStr ≃ SplitOpfibStr` at `F` being the identity).
 * `OverICat`: the paper's form, over `ICat`: the D2SFibs indexed by functors `F : A ⥤ Cat`
-  (`D2SFibICat`, the reindexing of `D2SFibStr` along the unstraightening), and the equivalence
-  `straighteningEquivICat : DProf ≃ D2SFibICat` over the identity of `ICatStr`.
+  (`D2SFibICat`, the reindexing of `D2SFibStr` along the unstraightening, a split fibration), and
+  the equivalence `straighteningEquivICat : DProf ≃ D2SFibICat` over the identity of `ICatStr`,
+  fibred as every such equivalence (`EquivalenceOver.fibred`).
 
 The laws of D2SFibs are rules, so the Grothendieck construction, its `D2SFib` structure and much of
 the unit and counit hold by `rfl`. This is a rewrite of a development on Lean and Mathlib
@@ -84,4 +85,8 @@ recall DoubleDisplayed.D2SFib.Straightening.straighteningEquivICat :
     DoubleDisplayed.EquivalenceOver
       (Displayed.VertEquivalence.refl Displayed.ICatStr.{v₂, u₂, v₁, u₁})
       DoubleDisplayed.DProf.{v₃, u₃, v₂, u₂, v₁, u₁}
+      DoubleDisplayed.D2SFib.Straightening.D2SFibICat.{v₃, u₃, v₂, u₂, v₁, u₁}
+
+recall DoubleDisplayed.D2SFib.Straightening.D2SFibICat.splitDDFib :
+    DoubleDisplayed.SplitDDFib
       DoubleDisplayed.D2SFib.Straightening.D2SFibICat.{v₃, u₃, v₂, u₂, v₁, u₁}

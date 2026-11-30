@@ -34,7 +34,7 @@ morphism over `(f, g ≫ β)` through the opcartesian lift of `f` first (`isCart
 The dependent profunctors over `constCat A B` are the profunctors from `A` to `B`: the index
 category `(∫ (constCat A B ⋙ opFunctor')).Total` is isomorphic to `A × Bᵒᵖ` (`prodOpIso`). So the
 unstraightening of a profunctor `P : A × Bᵒᵖ ⥤ Cat`, as a dependent profunctor, is a split
-two-sided fibration (`twoSidedUnstraightening`, Street's two-sided Grothendieck construction).
+two-sided fibration (`twoSidedUnstraightening`, Street's unstraightening of profunctors).
 Street's equivalence between profunctors and split two-sided fibrations, with the categories of
 both, is in `D2SFib/TwoSidedEquiv`.
 -/
@@ -457,7 +457,7 @@ def prodOpIso : Cat.of (∫ (constCat A B ⋙ opFunctor')).Total ≅ Cat.of (A �
 
 variable {A B}
 
-/-- **Street's two-sided Grothendieck construction** of a profunctor `P : A × Bᵒᵖ ⥤ Cat`: the
+/-- **Street's unstraightening** of a profunctor `P : A × Bᵒᵖ ⥤ Cat`: the
 unstraightening of `P` as a dependent profunctor over `constCat A B`, a category displayed over
 `A × B`. -/
 def twoSidedUnstraightening (P : A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) : Displayed.{v₃, u₃} (A × B) :=
@@ -470,7 +470,7 @@ theorem ofProd_twoSidedUnstraightening (P : A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) :
       D2SFib.Straightening.Unstraightening ((prodOpIso A B).hom.toFunctor ⋙ P) :=
   rfl
 
-/-- **The two-sided Grothendieck construction of a profunctor is a split two-sided fibration**,
+/-- **The unstraightening of a profunctor is a split two-sided fibration**,
 through the split D2SFib of the unstraightening of a dependent profunctor. -/
 instance (P : A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) : SplitTwoSidedFib (twoSidedUnstraightening P) :=
   (splitD2SFibEquiv _).symm

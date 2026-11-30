@@ -5,8 +5,9 @@ Type Theory (TTT), in a fork of Lean 4 with user-declared rewrite rules, in the 
 `{-# REWRITE #-}` pragma (Cockx, Tabareau, Winterhalter, *The Taming of the Rew*, POPL 2021).
 Tagging a theorem or axiom `h : ∀ xs, lhs = rhs` with `@[rewrite_rule]` makes `lhs ↦ rhs` part of
 definitional equality. Here the category and functor laws, among others, are rules, so that many
-coherence laws hold by `rfl`. `TTT/Paper/Readme.lean`, the entry point, restates the paper's
-numbered definitions and results.
+coherence laws hold by `rfl`. `TTT/Paper/Statements.lean`, the entry point, states the paper's
+numbered definitions and results, one declaration each, which the paper links to in the
+documentation.
 
 The fork is [FernandoChu/lean4](https://github.com/FernandoChu/lean4), on the branch
 [`local-rewrite-rules`](https://github.com/FernandoChu/lean4/tree/local-rewrite-rules), based on
@@ -97,19 +98,22 @@ files, (op)cartesian morphisms (in `Displayed/{Opfibration,Fibration}/Basic` and
   unstraightenings from the four category models to them are strict maps preserving the chosen
   lifts.
 - `DoubleDisplayed/`: categories doubly displayed over a displayed category, their functors,
-  equivalences and fibrations, and dependent 2-sided fibrations with their straightening: an
-  equivalence between dependent profunctors over `ICatStr` and D2SFibs over `SplitOpfibStr`, over
-  the straightening–unstraightening equivalence `ICatStr ≃ SplitOpfibStr`, and its restriction to
-  one indexed category. Street's split two-sided fibrations are the D2SFibs over constant families,
-  and Street's equivalence between them and profunctors is that restriction, over a constant family;
-  fibred over `Cat × Cat`, it commutes with the inclusions into dependent profunctors and D2SFibs.
-  For given pushforwards, the D2SFibs are the split fibrations in the 2-category of split
-  opfibrations, the algebras of the dual comma AWFS.
-- `Paper/`: the paper. `Readme.lean` restates its numbered definitions and results, one `recall`
-  each, in the paper's order, those that the library splits into several declarations bundled with
-  `∧` and `×` in `Statements.lean`. `HomContexts.lean` proves that the context extended by a
-  Hom-type is the twisted arrow category. That by its twist it is the arrow category (`twistHomIso`)
-  is in the library, since Hom-Intro is defined through it.
+  equivalences and fibrations, fibred equivalences (every equivalence over the identity is one), and
+  dependent 2-sided fibrations with their straightening: an equivalence between dependent
+  profunctors over `ICatStr` and D2SFibs over `SplitOpfibStr`, over the
+  straightening–unstraightening equivalence `ICatStr ≃ SplitOpfibStr`, a fibred equivalence over
+  `ICatStr` as in the paper, and its restriction to one indexed category. Street's split two-sided
+  fibrations are the D2SFibs over constant families, and Street's equivalence between them and
+  profunctors is that restriction, over a constant family; fibred over `Cat × Cat`, it commutes with
+  the inclusions into dependent profunctors and D2SFibs. For given pushforwards, the D2SFibs are the
+  split fibrations in the 2-category of split opfibrations, the algebras of the dual comma AWFS.
+- `Paper/`: the paper. `Statements.lean` states its numbered definitions and results, in the paper's
+  order, each as one declaration named after its number (`Paper.proposition35`), which the paper
+  links to in the documentation; those that the library splits into several declarations are bundled
+  with `∧`, `×` and `×'`, and their docstrings list the components. `Readme.lean` gives an overview.
+  `HomContexts.lean` proves that the context extended by a Hom-type is the twisted arrow category.
+  That by its twist it is the arrow category (`twistHomIso`) is in the library, since Hom-Intro is
+  defined through it.
 
 ## Building
 

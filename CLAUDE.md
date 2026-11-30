@@ -28,6 +28,12 @@ every folder. Keep it up to date when a folder's content changes.
   files and subfolder Readmes). Its module docstring summarizes each file, and it restates the main
   results with `recall`, so the build checks that they keep their statements. Update it when you
   add a file or a main result.
+- `Paper/` is the exception: the paper's numbered definitions and results are declarations of
+  `Paper/Statements.lean`, `Paper.definition2`, …, `Paper.proposition55`, which the paper links to
+  in the documentation (doc-gen does not see `recall`s). Each states the paper's statement as its
+  type, with the library's declarations as its value, and a bundle of several lists its components
+  in its docstring, with their declarations in fully qualified backticks, which doc-gen links.
+  `Paper/Readme.lean` has only the overview.
 - Some folders are each other's duals and are kept in sync. `Displayed/Fibration/Basic.lean` mirrors
   `Displayed/Opfibration/Basic.lean` section by section (`pull`/`clift`/`pullMap` against
   `push`/`olift`/`pushMap`), and so do their `Straightening/` subfolders. Displayed and doubly

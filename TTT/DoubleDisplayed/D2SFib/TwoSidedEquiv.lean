@@ -25,7 +25,7 @@ DProf(const_B) ≃ D2SFib(A ⋉ const_B)
   chosen lifts (`splitD2SFibEquiv`).
 
 **Street's equivalence** `Prof(A, B) ≃ 2SFib(A, B)` is the composite (`streetEquiv`). Its functor is
-Street's two-sided Grothendieck construction, `twoSidedUnstraightening`, by `rfl`
+Street's unstraightening of profunctors, `twoSidedUnstraightening`, by `rfl`
 (`streetEquiv_functor_obj`), and the square commutes, as an equation of functors
 (`streetEquiv_square`). Seeing a D2SFib `C` as a two-sided fibration and back gives `C` with its
 chosen lifts, but rebuilds the structures that make them cartesian, which are equal, being unique,
@@ -234,7 +234,7 @@ def streetEquiv : (A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) ≌ TwoSidedFibCat.{v₃, 
   (profEquiv A B).trans ((D2SFib.Straightening.fiberEquiv (constCat A B)).trans
     (twoSidedEquiv A B).symm)
 
-/-- The functor of Street's equivalence is Street's two-sided Grothendieck construction. -/
+/-- The functor of Street's equivalence is Street's unstraightening of profunctors. -/
 theorem streetEquiv_functor_obj (P : A × Bᵒᵖ ⥤ Cat.{v₃, u₃}) :
     ((streetEquiv A B).functor.obj P).E = twoSidedUnstraightening P :=
   rfl

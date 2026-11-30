@@ -4,6 +4,7 @@ import DoubleDisplayed.Total
 import DoubleDisplayed.Functor
 import DoubleDisplayed.Equivalence
 import DoubleDisplayed.Fibration
+import DoubleDisplayed.FibredEquivalence
 import DoubleDisplayed.D2SFib.Readme
 
 /-!
@@ -26,5 +27,21 @@ The files are:
   reindexing.
 * `Fibration`: fibrations over `B`, with cartesian lifts of all the morphisms of `B` (`DDFib`,
   `SplitDDFib`), cartesian functors between them, and their reindexing.
+* `FibredEquivalence`: fibred equivalences over an equivalence `B ≃ B'`, whose functors preserve
+  cartesian morphisms (`FibredEquivalenceOver`). Every equivalence over the identity of `B` is
+  one, through the categories displayed over the total category of `B`.
 * `D2SFib/`: dependent 2-sided fibrations and their straightening.
 -/
+
+universe v₃ u₃ v₂ u₂ v₁ u₁
+
+open CategoryTheory
+
+/-! ## Main results -/
+
+/-- **Every equivalence over the identity of `B` is fibred**: its functor and inverse preserve
+cartesian morphisms. -/
+recall DoubleDisplayed.EquivalenceOver.fibred {A : Type u₁} [Category.{v₁} A]
+    {B : Displayed.{v₂, u₂} A} {C : DoubleDisplayed.{v₃, u₃} B} {D : DoubleDisplayed.{v₃, u₃} B}
+    (E : DoubleDisplayed.EquivalenceOver (Displayed.VertEquivalence.refl B) C D) :
+    DoubleDisplayed.FibredEquivalenceOver (Displayed.VertEquivalence.refl B) C D

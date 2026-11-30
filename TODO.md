@@ -105,8 +105,10 @@ and the paper's `\leanref{Paper.…}`s were renamed to match (all of its `\leanr
    (Remark 7 after Definition 6, a Section 4 header before Example 37). "Differences from the
    paper" has the new ◇-Swap wording and says that Remark 7 is only partly formalized. "Not
    restated" lists the notations, Defs 9, 11 and 42, Prop 10, Cor 43 and Remarks 15, 17 and 18.
-6. [ ] **Optional:** prove that `Unstraightening` agrees with `(Σ[Bᵒᵖ] Cᵒᵖ)ᵒᵖ`, matching Def 25 as
-   written.
+6. [x] **Optional:** prove that `Unstraightening` agrees with `(Σ[Bᵒᵖ] Cᵒᵖ)ᵒᵖ`, matching Def 26 (was
+   25) as written. Done: its total category is `A ⊳ (Σ_{b:Bᵒᵖ} Cᵒᵖ)ᵒᵖ`, over `A ⊳ B`
+   (`unstraighteningIso`, `OverCat/Shared/OpSigma`), which is `opSigmaIso` at `Bᵒᵖ` and `Cᵒᵖ`.
+   The docstring of `Unstraightening` points to it.
 
 ## Paper of Nov 30
 

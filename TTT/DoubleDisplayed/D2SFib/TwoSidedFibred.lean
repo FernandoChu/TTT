@@ -21,7 +21,7 @@ DProf ─────── ≃ ──────── D2SFib                 
   category `TwoSidedFibCat A B`, and over `(F, G)` the maps of two-sided fibrations over `F × G`,
   which preserve the chosen lifts (`TwoSidedFibMap`).
 * **Street's equivalence** `streetEquivFibred : Prof ≃ TwoSidedFibStr` over `Cat × Cat`. Its
-  functor is the two-sided Grothendieck construction (`streetFunctor`) and its inverse the
+  functor is Street's unstraightening of profunctors (`streetFunctor`) and its inverse the
   straightening (`streetInverse`). Both go through the D2SFib (un)straightening along
   `constTrans F G`, the strict transformation `constCat A B ⟶ F ⋙ constCat A' B'` with components
   `G`, and through the identification of the maps of two-sided fibrations over `F × G` with the
@@ -181,7 +181,7 @@ theorem tmor_profDProfHom_comp {Z : Cat.{v₁, u₁} × Cat.{v₂, u₂}} {FG : 
         (D2SFib.Straightening.Str.tmor (profDProfHom κ) θ) :=
   rfl
 
-/-- **Street's two-sided Grothendieck construction**, fibred over `Cat × Cat`: a profunctor goes to
+/-- **Street's unstraightening of profunctors**, fibred over `Cat × Cat`: a profunctor goes to
 its unstraightening, and a morphism over `(F, G)` to the map of D2SFibs of its components. -/
 def streetFunctor : Displayed.VertFunctor Prof.{v₃, u₃, v₂, u₂, v₁, u₁}
     TwoSidedFibStr.{v₃, u₃, v₂, u₂, v₁, u₁} where
@@ -251,7 +251,7 @@ def streetCounitIso :
         θ).symm
 
 /-- **Street's equivalence between profunctors and split two-sided fibrations, fibred over
-`Cat × Cat`**: the two-sided Grothendieck construction is an equivalence over `Cat × Cat`, with
+`Cat × Cat`**: the unstraightening of profunctors is an equivalence over `Cat × Cat`, with
 inverse the straightening. -/
 def streetEquivFibred :
     Displayed.VertEquivalence Prof.{v₃, u₃, v₂, u₂, v₁, u₁}

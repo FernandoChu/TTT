@@ -198,4 +198,24 @@ def opPair (x : Tm(Γ, Aᵒᵖ)) (y : Tm(Γ, (twist (B := Aᵒᵖ) (Bᵒᵖ))⦃
     Tm(Γ, (Σ[A] B)ᵒᵖ) :=
   (opSigmaEquiv A B).symm ⟨x, y⟩
 
+/-! ## The unstraightening of a dependent profunctor -/
+
+/-- **The unstraightening of a dependent profunctor is the paper's**: for a category `A`, a type
+`B : A ⥤ Cat` and a dependent profunctor `C : A ⊳ Bᵒᵖ → Cat`, the total category of the
+unstraightening `A ⊳ B ▶ C` (`DoubleDisplayed.D2SFib.Straightening.unstraightenObj`) is
+`A ⊳ (Σ_{b:Bᵒᵖ} Cᵒᵖ)ᵒᵖ`, the context extension by the opposite of the Σ-type, as the paper defines
+it. This is `opSigmaIso` at `Bᵒᵖ` and `Cᵒᵖ`, whose opposites are `B` and `C` by `rfl`, checked in
+the kernel, on which the elaborator times out. -/
+def unstraighteningIso {A : Cat.{u, u}} (B : ICatLax.{u, u}.Ty A)
+    (C : ICatLax.{u, u}.Ty (A ▹ Bᵒᵖ)) :
+    Cat.of (DoubleDisplayed.D2SFib.Straightening.Unstraightening (B := B) C).overTotal.Total ≅
+      (A ▹ (Σ[Bᵒᵖ] Cᵒᵖ)ᵒᵖ : Cat.{u, u}) := by
+  kernel_exact opSigmaIso Bᵒᵖ Cᵒᵖ
+
+/-- The isomorphism lies over `A ⊳ B`: it sends `(a, b, c)` to `(a, (b, c))`. -/
+theorem unstraighteningIso_proj {A : Cat.{u, u}} (B : ICatLax.{u, u}.Ty A)
+    (C : ICatLax.{u, u}.Ty (A ▹ Bᵒᵖ)) :
+    (unstraighteningIso B C).hom ≫ 𝐩 (Σ[Bᵒᵖ] Cᵒᵖ)ᵒᵖ = 𝐩 (twist (B := B) C) ≫ 𝐩 B := by
+  kernel_exact opSigmaIso_proj Bᵒᵖ Cᵒᵖ
+
 end ComprehensionCategory.OverCat

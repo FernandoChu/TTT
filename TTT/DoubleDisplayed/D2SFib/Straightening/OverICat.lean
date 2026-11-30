@@ -11,13 +11,15 @@ displayed over `SplitOpfibStr`), and `straighteningEquiv` lies over the equivale
 
 * `D2SFibICat`, doubly displayed over `ICatStr`: over `F : A ⥤ Cat`, the split D2SFibs over `∫ F`,
   and over a strict transformation `τ`, the maps of D2SFibs over `τ.unstraighten`. It is the
-  reindexing of `D2SFibStr` along the unstraightening, by `rfl` (`D2SFibICat_eq`).
+  reindexing of `D2SFibStr` along the unstraightening, by `rfl` (`D2SFibICat_eq`), and so a split
+  fibration (`D2SFibICat.splitDDFib`).
 * `straighteningEquivICat : DProf ≃ D2SFibICat`, an equivalence lying over the identity of
   `ICatStr` (`VertEquivalence.refl`), with functors `unstraightenICat` and `straightenICat`. Its
   unit and counit are those of `straighteningEquiv`: the unit of `ICatStr ≃ SplitOpfibStr` is the
   identity, and its counit at `∫ F`, `counitStrHom`, is the identity through the rules, so the
   components of `straighteningEquiv` have the types that this equivalence asks for, which the
-  kernel checks.
+  kernel checks. As every equivalence over the identity, it is fibred
+  (`EquivalenceOver.fibred`, in `DoubleDisplayed/FibredEquivalence`).
 -/
 
 universe v₃ u₃ v₂ u₂ v₁ u₁
@@ -51,6 +53,11 @@ theorem D2SFibICat_eq :
     D2SFibICat.{v₃, u₃, v₂, u₂, v₁, u₁} = D2SFibStr.{v₃, u₃, v₂, u₂, v₁, u₁}.reindex
       unstraightenStr.{v₂, u₂, v₁, u₁} :=
   rfl
+
+/-- **The D2SFibs over `ICat` are a split fibration**, as the reindexing of `D2SFibStr`
+(`D2SFibStr.splitDDFib`): the pullback along `τ` is that along its unstraightening. -/
+instance D2SFibICat.splitDDFib : SplitDDFib D2SFibICat.{v₃, u₃, v₂, u₂, v₁, u₁} :=
+  reindexSplitDDFib unstraightenStr.{v₂, u₂, v₁, u₁} D2SFibStr
 
 /-- **The unstraightening of dependent profunctors**, into the D2SFibs over `ICat`: a dependent
 profunctor `P` over `F` goes to its unstraightening, and a morphism over `τ` to the map of D2SFibs

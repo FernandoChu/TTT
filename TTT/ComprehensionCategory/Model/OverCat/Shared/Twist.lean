@@ -69,7 +69,7 @@ variable {Γ : Cat.{u, u}}
 over `B`, displayed over the total category `Γ ▹ B` of `∫ B`. -/
 def twistDisp {B : ICatLax.{u, u}.Ty Γ} (C : ICatLax.{u, u}.Ty (Γ ▹ Bᵒᵖ)) :
     Displayed.{u, u} (Γ ▹ B : Cat.{u, u}) :=
-  (DoubleDisplayed.D2SFib.Straightening.Unstraightening (F := B) C).overTotal
+  (DoubleDisplayed.D2SFib.Straightening.Unstraightening (B := B) C).overTotal
 
 /-- **The twist of a type `C` in context `Γ ▹ Bᵒᵖ`** (Twist): the type of the displayed model of
 `twistDisp C`, in context `Γ ▹ B`. -/

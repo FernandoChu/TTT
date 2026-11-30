@@ -137,8 +137,8 @@ theorem homCtx_eq (A : ICatLax.{u, u}.Ty ctx₀) : homCtx A = homCtxConst (A.obj
     (congrArg (fun T => (_ ▹ forgetComprehensionMap.toPre.obj T : Cat.{u, u}))
       (homAt_vars (closedTy (A.obj pt₀))))
 
-/-- **Example 24**: for a type `A` in the empty context, the context
-`a : Aᵒᵖ ▹ b : A ▹ f : Hom_A(a, b)` is the twisted arrow category of `A ⟨⟩`. -/
+/-- **The context `a : Aᵒᵖ ▹ b : A ▹ f : Hom_A(a, b)` is the twisted arrow category of `A ⟨⟩`**,
+for a covariant type `A` in the empty context: the paper's Example 24 (`Paper.example24`). -/
 def twistedArrowIso (A : ICatLax.{u, u}.Ty ctx₀) :
     homCtx A ≅ Cat.of (TwistedArrow (A.obj pt₀)) :=
   eqToIso (homCtx_eq A) ≪≫ twistedArrowIsoConst (A.obj pt₀)
