@@ -8,9 +8,10 @@ every folder. Keep it up to date when a folder's content changes.
 
 ## Toolchain and building
 
-- `lean-toolchain` names `rewrite-v4.36.0-rc2`, the fork in `../lean4` (branch
-  `local-rewrite-rules-TTT`) linked in elan. Plain Lean does not know `@[rewrite_rule]`, and most
-  proofs here only hold with the rules.
+- `lean-toolchain` names `rewrite-v4.36.0-rc2`, a build of the fork of Lean
+  [FernandoChu/lean4](https://github.com/FernandoChu/lean4), branch `local-rewrite-rules-TTT`,
+  linked in elan (see `README.md`). Plain Lean does not know `@[rewrite_rule]`, and most proofs
+  here only hold with the rules.
 - Mathlib is a git dependency at its `v4.36.0-rc2` tag. Its cache (`lake exe cache get`) does not
   apply to the patched compiler. Run any `lake update` with `MATHLIB_NO_CACHE_ON_UPDATE=1`.
 - `lake build` from the repo root builds everything. `lake build Displayed.Opfibration.Basic`
@@ -161,7 +162,9 @@ implicit 1-cells of whiskerings and compares weak head normal forms, for equatio
 # Writing rules
 
 How rewrite rules work (where they fire, which left-hand sides are allowed, what is not checked) is
-documented in the fork, in `../lean4/src/Lean/RewriteRules.lean`. Rules are declared with
+documented in the fork, in `src/Lean/RewriteRules.lean`
+(<https://github.com/FernandoChu/lean4/blob/local-rewrite-rules-TTT/src/Lean/RewriteRules.lean>,
+or a local clone of the branch). Rules are declared with
 `@[rewrite_rule]` on a theorem, or `attribute [rewrite_rule]` on a structure field (often both
 `simp` and `rewrite_rule`). The module docstring of each file lists its rules and their
 orientation. Some lessons learned in `TTT/`:
